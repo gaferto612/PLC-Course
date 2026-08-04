@@ -49,13 +49,24 @@ flowchart LR
 
 ## ⚡ Sourcing vs. Sinking (PNP vs. NPN)
 
-| | Sourcing (PNP) | Sinking (NPN) |
-|--|---------------|---------------|
-| Where current flows | Out of the sensor into the input | From the input into the sensor |
-| Common in | Europe, modern Siemens | Asia, older Allen-Bradley |
-| Wiring rule of thumb | Switch on the +24 V side | Switch on the 0 V side |
+Always name the **sensor**, never just "the input" — the same wire is described
+in opposite words depending on which end you stand at.
 
-⚠️ **Mixing them up will silently invert your input or fry the module.** Always match the sensor type to the input module.
+| | PNP = *sourcing sensor* | NPN = *sinking sensor* |
+|--|------------------------|------------------------|
+| What it switches | The **+24 V** side | The **0 V** side |
+| Current direction | Flows **out of** the sensor **into** the PLC terminal | Flows **out of** the PLC terminal **into** the sensor |
+| So the PLC input must… | **sink** that current (module is a *sinking input*) | **source** that current (module is a *sourcing input*) |
+| Sold/labelled as | "PNP-compatible" input module | "NPN-compatible" input module |
+| Common in | Europe, modern Siemens | Asia, older Allen-Bradley |
+
+⚠️ **The naming inverts across the terminal.** A PNP (sourcing) sensor needs a
+*sinking* input module. Many datasheets label the module by the sensor it
+accepts rather than by what the module itself does, so read the wiring diagram,
+not just the word.
+
+⚠️ **Mixing them up will silently invert your input or damage the module.**
+Always match the sensor type to the input module.
 
 ## 🎯 Common Field Devices
 

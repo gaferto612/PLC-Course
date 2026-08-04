@@ -1,31 +1,32 @@
 (*
    Lab 05 — Burner Start-Up Sequence
+   Save as solution.st before submitting.
+
+   Phase: 0=Standby, 1=Purge, 2=Pilot, 3=Main, 4=PostPurge, 5=Lockout
+
+   This is the first lab where the abort state is NOT idle. A broken safety
+   chain, a trial-for-ignition timeout, or a lost flame must all land in
+   LOCKOUT (5), which only a deliberate Reset clears. Getting the ORDER of
+   the branches right is most of the work.
 *)
 
-(* Phase transitions *)
-IF NOT EStop AND Phase <> 0 THEN
+(* -- Phase transitions --------------------------------- *)
+(* TODO: implement the transition list from README.md.
+   Order matters: the E-stop branch must be evaluated before any normal
+   transition, and the flame-loss branch before the Stop branch, or a
+   running burner with no flame would post-purge instead of locking out. *)
+
+IF FALSE THEN
     Phase := 5;
-ELSIF Phase = 0 AND Start AND EStop THEN
-    Phase := 1;
-ELSIF Phase = 1 AND T_Purge_Done THEN
-    Phase := 2;
-ELSIF Phase = 2 AND Flame_OK THEN
-    Phase := 3;
-ELSIF Phase = 2 AND T_TFI_Done THEN
-    Phase := 5;
-ELSIF Phase = 3 AND NOT Flame_OK THEN
-    Phase := 5;
-ELSIF Phase = 3 AND Stop THEN
-    Phase := 4;
-ELSIF Phase = 4 AND T_PostPurge_Done THEN
-    Phase := 0;
-ELSIF Phase = 5 AND Reset THEN
-    Phase := 0;
 END_IF;
 
-(* Outputs *)
-Y_Fan := (Phase = 1) OR (Phase = 2) OR (Phase = 3) OR (Phase = 4);
-Y_Pilot := (Phase = 2) OR (Phase = 3);
-Y_Main := Phase = 3;
-Y_Igniter := Phase = 2;
-Alarm := Phase = 5;
+(* -- Outputs ------------------------------------------- *)
+(* TODO: see the Output Rules table in README.md. Note that the fan runs
+   through several phases and the pilot valve stays open once the main
+   flame is established. *)
+
+Y_Fan     := FALSE;
+Y_Pilot   := FALSE;
+Y_Main    := FALSE;
+Y_Igniter := FALSE;
+Alarm     := FALSE;

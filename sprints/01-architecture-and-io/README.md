@@ -24,7 +24,7 @@ By the end of this week you will be able to:
 | Section | Pages | Why |
 |---------|-------|-----|
 | Ch. 1 — Programmable Logic Controllers | full chapter | Core architecture and history |
-| Ch. 2 — Input-Output Devices | full chapter | The catalog of sensors and actuators |
+| Ch. 2 — Input/Output Devices | full chapter | The catalog of sensors and actuators |
 | Ch. 4 — I/O Processing | first half | Scan cycle deep-dive |
 
 You'll come back to Ch. 4 in Sprint 2 for the digital details.

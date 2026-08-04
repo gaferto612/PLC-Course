@@ -1,7 +1,7 @@
 # Sprint 6 — Program Design, Safety & Fault Diagnosis
 
 > **Bolton chapters:** 13–14
-> **Time budget:** 6–8 hours
+> **Time budget:** 7–9 hours
 > **Core concept:** Working PLC code is the easy part — *safe, debuggable, maintainable* code is what separates a hobbyist from a control engineer.
 
 ---
@@ -19,7 +19,7 @@
 
 ## 📚 Bolton Reading
 
-- Ch. 13 — Designing Programs (full)
+- Ch. 13 — Designing Systems (full)
 - Ch. 14 — Programs (full — case studies)
 
 ---
@@ -29,17 +29,18 @@
 - 📄 [Cheat sheet](cheatsheet.md)
 - 🛡️ [Workbook: FMEA for a tank-fill system](../../workbooks/06-safety-fmea.ipynb)
 - 🚗 [Car Factory Simulator](../../interactive-tools/car-factory-simulator/index.html) — press its E-Stop and watch the latched-alarm / fail-safe pattern in action
-- 🧪 [Lab 06: Emergency Stop with Safety Relay](../../challenge-labs/lab-06-emergency-stop/README.md)
+- 🧪 [Lab 05: Boiler Burner Start-Up Sequence](../../challenge-labs/lab-05-burner-sequence/README.md) — latching lockout; the dry run for the Capstone
+- 🧪 [Lab 06: Emergency Stop with Safety Relay](../../challenge-labs/lab-06-emergency-stop/README.md) — Category 1 stop logic
 
 ---
 
 ## 📋 Sprint Plan
 
-**Day 1** — Read Ch. 13. Pick a small system (something from your life — coffee maker, dishwasher cycle, garage door). Write a one-page design doc.
+**Day 1** — Read Ch. 13 (*Designing Systems*). Pick a small system (something from your life — coffee maker, dishwasher cycle, garage door). Write a one-page design doc.
 **Day 2** — Read Ch. 14 case studies. Annotate each: *what would I do differently?*
 **Day 3** — FMEA workbook for the tank-fill system.
 **Day 4** — Lab 06: emergency stop with safety relay. Submit PR.
-**Day 5** — Review. Update sprint Issue. Prepare for the Capstone.
+**Day 5** — Lab 05: burner start-up sequence — the dry run for the Capstone. Submit PR, then draft your Capstone scope and update your sprint Issue.
 
 ---
 
@@ -48,5 +49,7 @@
 - [ ] Bolton Ch. 13 + 14 read
 - [ ] Personal design doc written (1 page minimum)
 - [ ] FMEA workbook completed
-- [ ] Lab 06 submitted
+- [ ] Lab 05 + Lab 06 submitted (auto-grader green)
+- [ ] Flashcards reviewed
 - [ ] Capstone scope drafted
+- [ ] Sprint Issue updated

@@ -18,7 +18,7 @@
 
 ## 📚 Bolton Reading
 
-- Ch. 3 — Digital Systems (full)
+- Ch. 3 — Number Systems (full)
 - Ch. 4 — I/O Processing (second half: addressing, remote I/O)
 
 ---

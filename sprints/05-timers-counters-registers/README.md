@@ -1,4 +1,4 @@
-# Sprint 5 — Timers, Counters, Shift Registers, Sequencers, Data Handling
+# Sprint 5 — Timers, Counters, Shift Registers, Data Handling
 
 > **Bolton chapters:** 7–12
 > **Time budget:** 7–9 hours
@@ -58,3 +58,4 @@ This is the longest reading load in the course. Pace it across the whole week.
 - [ ] Workbook completed
 - [ ] Lab 03 + Lab 04 submitted (auto-grader green)
 - [ ] Flashcards reviewed
+- [ ] Sprint Issue updated

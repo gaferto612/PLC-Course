@@ -6,6 +6,20 @@
     {"name": "Start → running", "scans": [{"inputs": {"EStop_OK": true, "Reset": false, "Start": true, "Drive_AtZero": false, "T_Decel_Done": false, "State": 1}, "expect": {"State": 2, "Drive_Run_Cmd": true}}]},
     {"name": "EStop while running → stopping", "scans": [{"inputs": {"EStop_OK": false, "Reset": false, "Start": false, "Drive_AtZero": false, "T_Decel_Done": false, "State": 2}, "expect": {"State": 3, "Drive_Run_Cmd": false, "Drive_Stop_Cmd": true, "Power_Permit": true}}]},
     {"name": "Decel done → faulted", "scans": [{"inputs": {"EStop_OK": false, "Reset": false, "Start": false, "Drive_AtZero": true, "T_Decel_Done": true, "State": 3}, "expect": {"State": 0, "Power_Permit": false}}]},
-    {"name": "Cannot reset while drive moving", "scans": [{"inputs": {"EStop_OK": true, "Reset": true, "Start": false, "Drive_AtZero": false, "T_Decel_Done": false, "State": 0}, "expect": {"State": 0, "Ready": false}}]}
+    {"name": "Cannot reset while drive moving", "scans": [{"inputs": {"EStop_OK": true, "Reset": true, "Start": false, "Drive_AtZero": false, "T_Decel_Done": false, "State": 0}, "expect": {"State": 0, "Ready": false}}]},
+    {"name": "EStop while merely Ready → faulted, power permit dropped", "scans": [{"inputs": {"EStop_OK": false, "Reset": false, "Start": false, "Drive_AtZero": true, "T_Decel_Done": false, "State": 1}, "expect": {"State": 0, "Ready": false, "Power_Permit": false, "Drive_Run_Cmd": false}}]},
+    {"name": "Start is refused while the chain is open", "scans": [{"inputs": {"EStop_OK": false, "Reset": false, "Start": true, "Drive_AtZero": true, "T_Decel_Done": false, "State": 1}, "expect": {"State": 0, "Drive_Run_Cmd": false, "Power_Permit": false}}]},
+    {"name": "Cat 1 end-to-end: power held for the whole decel, then dropped", "scans": [
+      {"inputs": {"EStop_OK": true, "Reset": true, "Start": false, "Drive_AtZero": true, "T_Decel_Done": false, "State": 0}, "expect": {"State": 1, "Power_Permit": true}},
+      {"inputs": {"Reset": false, "Start": true, "Drive_AtZero": false}, "expect": {"State": 2, "Drive_Run_Cmd": true, "Power_Permit": true}},
+      {"inputs": {"EStop_OK": false}, "expect": {"State": 3, "Drive_Stop_Cmd": true, "Power_Permit": true}},
+      {"inputs": {}, "expect": {"State": 3, "Power_Permit": true, "Drive_Run_Cmd": false}},
+      {"inputs": {"T_Decel_Done": true}, "expect": {"State": 0, "Power_Permit": false, "Drive_Stop_Cmd": false}}
+    ]},
+    {"name": "After a fault the drive must be at zero before Reset is accepted", "scans": [
+      {"inputs": {"EStop_OK": false, "Reset": false, "Start": false, "Drive_AtZero": false, "T_Decel_Done": true, "State": 3}, "expect": {"State": 0, "Power_Permit": false}},
+      {"inputs": {"EStop_OK": true, "Reset": true}, "expect": {"State": 0, "Ready": false}},
+      {"inputs": {"Drive_AtZero": true}, "expect": {"State": 1, "Ready": true, "Power_Permit": true}}
+    ]}
   ]
 }

@@ -42,6 +42,36 @@ python grader.py --report /tmp/report.md
 python grader.py --labs "challenge-labs/lab-01-traffic-light" --report /tmp/report.md
 ```
 
+The grader looks for `solution.st`, then `main.st`, in each lab folder. A lab
+with neither is reported as *no solution* and does not fail the run — that is
+the normal state of a freshly cloned repo.
+
+### Self-test — proving the vectors are honest
+
+Every lab also ships a worked answer at `tests/reference.st`, deliberately
+**outside** the normal search path so an empty submission can never grade the
+reference by accident. `--self-test` grades those instead:
+
+```bash
+python grader.py --self-test --report /tmp/self-test.md
+```
+
+This is the check that keeps a lab's README and its `cases.json` from drifting
+apart: if you change a spec or a vector without changing the other, the
+reference stops passing and CI goes red. A missing `reference.st` is also a
+failure in this mode. Run it before opening a PR that touches any lab.
+
+### Supported ST subset
+
+The interpreter covers assignments, `IF/ELSIF/ELSE/END_IF`, `VAR…END_VAR`
+blocks (skipped, not type-checked), the operators `AND OR XOR NOT MOD`,
+comparisons, `+ - * /`, and `TRUE`/`FALSE`/numeric literals. Operator
+precedence follows the table in
+[`reference/iec-61131-3-quickref.md`](../../reference/iec-61131-3-quickref.md) —
+notably `NOT` binds tighter than every binary operator. `CASE`, `FOR`, `WHILE`
+and function blocks are **not** supported; treat this subset as the contract
+for what a lab may require.
+
 ## 🪜 Ladder Playground (`index.html`)
 
 A single-file, dependency-free ladder-logic playground that runs in any browser.

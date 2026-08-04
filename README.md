@@ -8,7 +8,7 @@
 
 ## 📜 Why This Repo Exists
 
-Bolton's book is a fantastic foundation — 398 pages covering architecture, the five IEC 61131-3 languages, timers, counters, safety, and fault diagnosis. But reading isn't doing. This repo turns the book into:
+Bolton's book is a fantastic foundation — fourteen chapters covering architecture, I/O, number systems, the five IEC 61131-3 languages, timers, counters, safety, and fault diagnosis. But reading isn't doing. This repo turns the book into:
 
 - **6 sprints** of structured study (one per week)
 - **Cheat sheets** that compress each chapter to one page
