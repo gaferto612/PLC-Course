@@ -12,7 +12,12 @@
     --line: #334155;
     --text: #e2e8f0;
     --muted: #94a3b8;
+    /* #3b82f6 was used both as label text on the dark panels (3.98:1) and as a
+       button fill under white text (3.68:1) — both below WCAG AA. Split into a
+       lighter tint for text and a deeper shade for fills. */
     --accent: #3b82f6;
+    --accent-text: #60a5fa;   /* on --panel / --panel-2: 5.7:1 and 7.4:1 */
+    --accent-solid: #1d4ed8;  /* white on this: 6.6:1 */
     --en: #3b82f6;
     --ton: #22c55e;
     --tof: #f59e0b;
@@ -33,7 +38,7 @@
   }
   h1 { margin: 0; font-size: 22px; }
   header .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
-  header a { color: var(--accent); text-decoration: none; }
+  header a { color: var(--accent-text); text-decoration: none; }
 
   main {
     max-width: 1200px;
@@ -87,8 +92,22 @@
     gap: 14px;
     margin-bottom: 8px;
   }
+  /* The fixed 130px + 80px side columns left the trace canvas about 40px wide
+     on a phone — the timing diagram, i.e. the entire point of the tool, became
+     an unreadable smear. Below 640px the lane stacks so the canvas gets the
+     full width. */
+  @media (max-width: 640px) {
+    .lane {
+      grid-template-columns: 1fr auto;
+      gap: 6px 10px;
+      margin-bottom: 18px;
+    }
+    .lane .name  { grid-column: 1; grid-row: 1; }
+    .lane .badge { grid-column: 2; grid-row: 1; justify-self: end; }
+    .lane canvas { grid-column: 1 / -1; grid-row: 2; }
+  }
   .lane .name { font-family: "SF Mono", Menlo, Consolas, monospace; font-size: 13px; }
-  .lane .name .accent { color: var(--accent); font-weight: 600; }
+  .lane .name .accent { color: var(--accent-text); font-weight: 600; }
   .lane .desc { font-size: 11px; color: var(--muted); }
   .lane canvas { display: block; width: 100%; background: var(--panel-2); border-radius: 4px; height: 56px; }
   .lane .badge {
@@ -129,7 +148,7 @@
   <h1>⏱️ Timer / Counter Playground</h1>
   <div class="sub">
     Sprint 5 companion — Bolton Ch. 9 &amp; 10 ·
-    <a href="../../README.md">PLC-FastTrack home</a>
+    <a href="../../">PLC-FastTrack home</a>
   </div>
 </header>
 
@@ -315,9 +334,15 @@
     const yHigh = padY + 4;
     const yLow = padY + h - 4;
 
+    // One gridline per second turns into a solid grey block at a 60 s
+    // simulation on a narrow canvas. Pick a step that keeps lines ~28px apart.
+    const minGap = 28;
+    let step = 1;
+    while ((step / simSeconds) * w < minGap) step *= 2;
+
     ctx.strokeStyle = "rgba(148, 163, 184, 0.25)";
     ctx.lineWidth = 1;
-    for (let s = 0; s <= simSeconds; s += 1) {
+    for (let s = 0; s <= simSeconds; s += step) {
       const x = padX + (s / simSeconds) * w;
       ctx.beginPath();
       ctx.moveTo(x, padY);

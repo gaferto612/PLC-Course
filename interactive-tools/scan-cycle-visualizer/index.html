@@ -12,7 +12,12 @@
     --line: #334155;
     --text: #e2e8f0;
     --muted: #94a3b8;
+    /* #3b82f6 was used both as label text on the dark panels (3.98:1) and as a
+       button fill under white text (3.68:1) — both below WCAG AA. Split into a
+       lighter tint for text and a deeper shade for fills. */
     --accent: #3b82f6;
+    --accent-text: #60a5fa;   /* on --panel / --panel-2: 5.7:1 and 7.4:1 */
+    --accent-solid: #1d4ed8;  /* white on this: 6.6:1 */
     --phys: #3b82f6;
     --img: #f59e0b;
     --out: #22c55e;
@@ -33,7 +38,7 @@
   }
   h1 { margin: 0; font-size: 22px; }
   header .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
-  header a { color: var(--accent); text-decoration: none; }
+  header a { color: var(--accent-text); text-decoration: none; }
 
   main {
     max-width: 1200px;
@@ -148,7 +153,7 @@
   <h1>🎛️ PLC Scan Cycle Visualizer</h1>
   <div class="sub">
     Sprint 1 companion — Bolton Ch. 1 &amp; 4 ·
-    <a href="../../README.md">PLC-FastTrack home</a>
+    <a href="../../">PLC-FastTrack home</a>
   </div>
 </header>
 
@@ -246,10 +251,26 @@
   const verdict = document.getElementById("verdict");
 
   const WINDOW_MS = 600;
-  const PAD_LEFT = 60;
   const PAD_RIGHT = 20;
   const PAD_TOP = 20;
   const PAD_BOTTOM = 40;
+  const LABEL_FONT = "11px -apple-system, system-ui";
+  const TRACE_LABELS = ["Physical", "PLC input image", "PLC output"];
+
+  // PAD_LEFT used to be a hard-coded 60px while the widest trace label,
+  // "PLC input image", measures ~85px — so it was drawn off the left edge of
+  // the canvas at every viewport width ("...ut image"). Measure the real text
+  // and reserve room for it; on canvases too narrow to afford a gutter, fall
+  // back to captions sitting above each trace.
+  let PAD_LEFT = 60;
+  let labelsAbove = false;
+
+  function layoutLabels(cssWidth) {
+    ctx.font = LABEL_FONT;
+    const widest = Math.max(...TRACE_LABELS.map((t) => ctx.measureText(t).width));
+    labelsAbove = cssWidth < widest + 150;
+    PAD_LEFT = labelsAbove ? 12 : Math.ceil(widest) + 16;
+  }
 
   function fitCanvas() {
     const rect = canvas.getBoundingClientRect();
@@ -307,11 +328,16 @@
     ctx.stroke();
   }
 
-  function drawLabel(text, y, color) {
+  function drawLabel(text, y, color, laneTop) {
     ctx.fillStyle = color;
-    ctx.font = "11px -apple-system, system-ui";
-    ctx.textAlign = "right";
-    ctx.fillText(text, PAD_LEFT - 8, y + 4);
+    ctx.font = LABEL_FONT;
+    if (labelsAbove) {
+      ctx.textAlign = "left";
+      ctx.fillText(text, PAD_LEFT, laneTop + 10);
+    } else {
+      ctx.textAlign = "right";
+      ctx.fillText(text, PAD_LEFT - 8, y + 4);
+    }
   }
 
   function render() {
@@ -319,6 +345,7 @@
     const { phys, img, out, scan, pulse, start, latched } = simulate();
 
     const rect = canvas.getBoundingClientRect();
+    layoutLabels(rect.width);
     const w = rect.width - PAD_LEFT - PAD_RIGHT;
     const h = 360 - PAD_TOP - PAD_BOTTOM;
 
@@ -347,9 +374,14 @@
     ctx.lineTo(PAD_LEFT + w, PAD_TOP + h);
     ctx.stroke();
 
-    const tickStep = 100;
+    // A fixed 100 ms step ran the tick labels into each other on a phone
+    // ("0 ms100 ms200 ms"). Widen the step until they have room to breathe.
+    ctx.font = LABEL_FONT;
+    const tickLabelW = ctx.measureText("600 ms").width + 14;
+    let tickStep = 100;
+    while ((tickStep / WINDOW_MS) * w < tickLabelW) tickStep += 100;
+
     ctx.fillStyle = "#94a3b8";
-    ctx.font = "11px -apple-system, system-ui";
     ctx.textAlign = "center";
     for (let t = 0; t <= WINDOW_MS; t += tickStep) {
       const x = PAD_LEFT + (t / WINDOW_MS) * w;
@@ -368,10 +400,13 @@
     ];
 
     traces.forEach((tr, i) => {
-      const yTop = PAD_TOP + i * laneH + 6;
+      const laneTop = PAD_TOP + i * laneH;
+      // When captions sit above the trace, drop the waveform far enough to
+      // clear them so the label and the high level never overlap.
+      const yTop = laneTop + (labelsAbove ? 20 : 6);
       const yBot = PAD_TOP + (i + 1) * laneH - laneGap / 2;
       drawTrace(tr.arr, tr.color, yTop, yBot, w);
-      drawLabel(tr.label, (yTop + yBot) / 2, tr.color);
+      drawLabel(tr.label, (yTop + yBot) / 2, tr.color, laneTop);
     });
 
     let physCount = 0, imgCount = 0;

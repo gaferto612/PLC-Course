@@ -11,7 +11,12 @@
     --rail: #475569;
     --energized: #22c55e;
     --de-energized: #475569;
+    /* #3b82f6 was used both as label text on the dark panels (3.98:1) and as a
+       button fill under white text (3.68:1) — both below WCAG AA. Split into a
+       lighter tint for text and a deeper shade for fills. */
     --accent: #3b82f6;
+    --accent-text: #60a5fa;   /* on --panel / --panel-2: 5.7:1 and 7.4:1 */
+    --accent-solid: #1d4ed8;  /* white on this: 6.6:1 */
     --text: #e2e8f0;
     --muted: #94a3b8;
   }
@@ -162,8 +167,8 @@
     font-family: inherit;
   }
   button.primary {
-    background: var(--accent);
-    border-color: var(--accent);
+    background: var(--accent-solid);
+    border-color: var(--accent-solid);
     cursor: pointer;
   }
   button.primary:hover { filter: brightness(1.1); }

@@ -37,6 +37,7 @@ hide:
 
 <h2 class="plc-section-title">The Sprint Roadmap</h2>
 <div class="plc-rail" markdown="0"><span class="plc-rail__fill"></span></div>
+<small class="plc-rail__label">8 steps · tick one off as you finish it</small>
 
 <div class="plc-roadmap plc-reveal" markdown="0">
   <a class="plc-step" data-sprint-id="s0" href="../sprints/00-orientation/README.md">
@@ -73,7 +74,7 @@ hide:
   </a>
 </div>
 
-> 💡 **Tip** · `Alt`-click any step above to mark it complete. Your progress lives in the browser so the rail stays accurate across visits.
+> 💡 **Tip** · Tap the ○ on any step to mark it complete (`Alt`-click the card works too). Your progress lives in this browser's local storage, so the rail above stays accurate across visits — it never leaves your machine.
 
 <h2 class="plc-section-title">How a PLC Thinks — in 4 steps</h2>
 
