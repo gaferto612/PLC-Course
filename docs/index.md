@@ -10,7 +10,7 @@ hide:
     <h1>Become a PLC engineer in <span class="plc-hero__accent">6 sprints</span>, not 6 months.</h1>
     <p>PLC-FastTrack turns Bolton's <em>Programmable Logic Controllers</em> into an interactive curriculum — animated infographics, in-browser simulators that run real Structured Text on a virtual factory floor, auto-graded labs, and a boiler burner-management capstone.</p>
     <div class="plc-hero__actions">
-      <a class="plc-btn plc-btn--primary" href="../sprints/00-orientation/README.md">▶ Start Sprint 0</a>
+      <a class="plc-btn plc-btn--primary" href="../sprints/00-orientation/">▶ Start Sprint 0</a>
       <a class="plc-btn plc-btn--ghost" href="../interactive-tools/car-factory-simulator/index.html">🚗 Try the factory sim</a>
     </div>
   </div>
@@ -40,35 +40,35 @@ hide:
 <small class="plc-rail__label">8 steps · tick one off as you finish it</small>
 
 <div class="plc-roadmap plc-reveal" markdown="0">
-  <a class="plc-step" data-sprint-id="s0" href="../sprints/00-orientation/README.md">
+  <a class="plc-step" data-sprint-id="s0" href="../sprints/00-orientation/">
     <span class="plc-step__title">Orientation</span>
     <span class="plc-step__meta">Pre-assessment · Tooling</span>
   </a>
-  <a class="plc-step" data-sprint-id="s1" href="../sprints/01-architecture-and-io/README.md">
+  <a class="plc-step" data-sprint-id="s1" href="../sprints/01-architecture-and-io/">
     <span class="plc-step__title">Architecture &amp; I/O</span>
     <span class="plc-step__meta">Bolton Ch. 1–2</span>
   </a>
-  <a class="plc-step" data-sprint-id="s2" href="../sprints/02-digital-foundations/README.md">
+  <a class="plc-step" data-sprint-id="s2" href="../sprints/02-digital-foundations/">
     <span class="plc-step__title">Digital Foundations</span>
     <span class="plc-step__meta">Bolton Ch. 3–4</span>
   </a>
-  <a class="plc-step" data-sprint-id="s3" href="../sprints/03-ladder-and-fbd/README.md">
+  <a class="plc-step" data-sprint-id="s3" href="../sprints/03-ladder-and-fbd/">
     <span class="plc-step__title">Ladder &amp; FBD</span>
     <span class="plc-step__meta">Bolton Ch. 5</span>
   </a>
-  <a class="plc-step" data-sprint-id="s4" href="../sprints/04-iec-61131-languages/README.md">
+  <a class="plc-step" data-sprint-id="s4" href="../sprints/04-iec-61131-languages/">
     <span class="plc-step__title">IEC 61131-3 Languages</span>
     <span class="plc-step__meta">Bolton Ch. 6</span>
   </a>
-  <a class="plc-step" data-sprint-id="s5" href="../sprints/05-timers-counters-registers/README.md">
+  <a class="plc-step" data-sprint-id="s5" href="../sprints/05-timers-counters-registers/">
     <span class="plc-step__title">Timers · Counters · Registers</span>
     <span class="plc-step__meta">Bolton Ch. 7–12</span>
   </a>
-  <a class="plc-step" data-sprint-id="s6" href="../sprints/06-program-design-and-safety/README.md">
+  <a class="plc-step" data-sprint-id="s6" href="../sprints/06-program-design-and-safety/">
     <span class="plc-step__title">Design &amp; Safety</span>
     <span class="plc-step__meta">Bolton Ch. 13–14</span>
   </a>
-  <a class="plc-step plc-step--capstone" data-sprint-id="cap" href="../sprints/07-capstone/README.md">
+  <a class="plc-step plc-step--capstone" data-sprint-id="cap" href="../sprints/07-capstone/">
     <span class="plc-step__title">Capstone — Burner Sequence</span>
     <span class="plc-step__meta">Synthesis · SFC</span>
   </a>
@@ -176,7 +176,7 @@ hide:
     <span class="plc-card__body">TON · TOF · TP · CTU side-by-side on the same pulse train. The IEC 61131-3 timing diagram you wish your textbook had.</span>
     <span class="plc-card__cta">Run a pulse</span>
   </a>
-  <a class="plc-card" href="../challenge-labs/lab-01-traffic-light/README.md">
+  <a class="plc-card" href="../challenge-labs/lab-01-traffic-light/">
     <span class="plc-card__icon">🧪</span>
     <span class="plc-card__title">Challenge Labs</span>
     <span class="plc-card__body">Six structured-text labs from traffic lights to a full burner sequence — auto-graded against test vectors by our ST interpreter.</span>
