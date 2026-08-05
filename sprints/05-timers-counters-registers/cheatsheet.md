@@ -2,38 +2,58 @@
 
 ## ⏱️ Timer Family
 
-| Timer | Behavior | When done bit (Q) goes high |
-|-------|----------|-----------------------------|
-| **TON** (on-delay) | Accumulator counts up while EN is true | When ACC ≥ PT (preset time) |
-| **TOF** (off-delay) | Accumulator counts up while EN is **false** (after EN goes true→false) | While timing — drops when ACC ≥ PT |
-| **TP** (pulse) | Fixed-duration pulse triggered by EN rising edge | For exactly PT seconds, regardless of EN |
-| **Retentive (RTO)** | Holds ACC across EN drops, only resets on RES | When ACC ≥ PT (across multiple enables) |
+In IEC 61131-3 the enable input is called `IN` and the elapsed time `ET`; many
+vendors say `EN` and `ACC` for the same things. This sheet uses EN/ACC to match
+Bolton, but the behaviour below is the IEC behaviour.
 
-### Timing diagram (TON)
+| Timer | Behaviour of the accumulator | Q is TRUE… |
+|-------|------------------------------|------------|
+| **TON** (on-delay) | Counts up while EN is true; resets to 0 the moment EN drops | …**after** EN has been continuously true for PT — i.e. while `ACC ≥ PT` |
+| **TOF** (off-delay) | Held at 0 while EN is true; starts counting on the EN **falling** edge | …**immediately** when EN goes true, and stays true until PT has elapsed *after* EN went false |
+| **TP** (pulse) | Starts on the EN **rising** edge and runs to PT regardless of EN | …for exactly PT after that rising edge — further EN changes during the pulse are ignored |
+| **Retentive (RTO)** | Holds ACC when EN drops; only an explicit RES clears it | …while `ACC ≥ PT`, accumulated across any number of separate enables |
+
+> ⚠️ **TON and TOF are not mirror images of each other.** TON *delays the
+> turn-on*; TOF *delays the turn-off*. A TOF's Q is high for **longer** than
+> its input, which is why it is the right block for run-on fans and lube
+> pumps. Reaching PT makes a TON's Q go **high** and a TOF's Q go **low**.
+
+### Timing diagram — TON vs TOF on the same input
+
+`PT = 3`. Read down the columns; each character cell is one time unit.
 
 ```
-EN    ────┐         ┌────────
-          │         │
-          └─────────┘
-ACC   ────/┐         /┐──────
-          /│         /│
-PT  - - -/-│- - - -/-│- - -
-        /  │       /  │
-Q     ──────┐       ┌────────
-            │       │
-            └───────┘
-              (high once ACC reaches PT)
+time    0123456789.....
+EN      __▀▀▀▀▀▀▀▀__________▀▀__________
+                                          EN high 8 units, then 2 units
+
+TON.Q   _____▀▀▀▀▀______________________
+           └──┘                          delayed ON by PT=3;
+                                         drops the instant EN drops.
+                                         The 2-unit pulse never reaches
+                                         PT, so TON.Q never fires for it.
+
+TOF.Q   __▀▀▀▀▀▀▀▀▀▀▀_______▀▀▀▀▀_______
+                   └──┘                  ON with EN, then held PT=3
+                                         past the falling edge — even
+                                         for the short 2-unit pulse.
 ```
+
+**Read it as:** TON asks *"has this been true long enough?"*, TOF asks
+*"how long since this stopped being true?"*
 
 ## 🔢 Counter Family
 
-| Counter | Increment trigger | Reset |
-|---------|-------------------|-------|
-| **CTU** | Rising edge of CU input | When RES is true |
-| **CTD** | Rising edge of CD input | When LD (load preset) is true |
-| **CTUD** | Up on CU↑, down on CD↑ | RES or LD |
+| Counter | Counts | Trigger | Reload / reset | Q is TRUE when |
+|---------|--------|---------|----------------|----------------|
+| **CTU** | **up** from 0 | Rising edge of CU | `R` (reset) → CV := 0 | `CV ≥ PV` |
+| **CTD** | **down** from PV | Rising edge of CD | `LD` (load) → CV := PV | `CV ≤ 0` |
+| **CTUD** | both | CU↑ up, CD↑ down | `R` → 0, `LD` → PV | `QU` when `CV ≥ PV`; `QD` when `CV ≤ 0` |
 
-**Done bit (Q):** high when ACC ≥ PV.
+> ⚠️ **A down-counter's done bit is not "ACC ≥ PV".** CTD is preloaded to PV
+> and counts *down*; its Q asserts at **zero**. CTUD therefore has two outputs,
+> `QU` and `QD` — one for each end of the count. Assuming every counter
+> finishes at PV is one of the most common porting bugs between vendors.
 
 ## 🚂 Shift Register (SHR / SHL)
 
@@ -84,16 +104,27 @@ Each shift, every bit moves one position; the new bit-in enters at one end, the 
 
 ### Common scaling formula
 
-For a 4–20 mA signal mapped to 0–100% in a 16-bit raw word (0–32767 counts for 4–20 mA on Siemens):
+The general two-point linear map, valid for any vendor:
 
 ```
-percent = (raw - raw_min) * (eng_max - eng_min) / (raw_max - raw_min) + eng_min
+eng = (raw - raw_min) * (eng_max - eng_min) / (raw_max - raw_min) + eng_min
 ```
 
-In ST:
+**Know your raw range — it is not the same on every platform:**
+
+| Platform | 4–20 mA maps to | Notes |
+|----------|-----------------|-------|
+| Siemens S7 | **0 … 27648** | The *nominal* range. Counts run on to 32767 in the over-range band, and negative below 4 mA, so a broken wire is detectable |
+| Allen-Bradley (typical) | 0 … 32767, or engineering units directly | Configurable per channel in the module profile |
+| CODESYS / generic | Whatever the card's datasheet says | Always check |
+
+In ST — do the arithmetic in `REAL`, then convert once at the end. Dividing
+two `INT`s first would truncate and quantise the result:
 
 ```pascal
-Percent := REAL_TO_INT((Raw - 0) * 100 / 32767);
+(* Siemens S7: 4–20 mA nominal 0…27648 raw → 0.0…100.0 % *)
+Percent_Real := INT_TO_REAL(Raw) * 100.0 / 27648.0;
+Percent      := REAL_TO_INT(Percent_Real);
 ```
 
 ## 🏗️ Common Patterns You'll Reuse
@@ -114,14 +145,21 @@ END_IF;
 Last_Button := Button;
 ```
 
-**Watchdog timer:**
+**Self-resetting blink / heartbeat generator** (a 1 s square wave):
 
 ```pascal
-Heartbeat_Timer(IN := NOT Heartbeat_Timer.Q, PT := T#1s);
-IF Heartbeat_Timer.Q THEN
+Blink_Timer(IN := NOT Blink_Timer.Q, PT := T#1s);
+IF Blink_Timer.Q THEN
     Heartbeat := NOT Heartbeat;
 END_IF;
 ```
+
+> ⚠️ This is **not** a watchdog. A watchdog is a *CPU* facility: firmware
+> faults the processor and drives outputs to their safe state if the scan
+> overruns its configured limit. You configure it in the hardware settings,
+> you don't write it in ST. The block above is the classic *heartbeat*
+> pattern — a bit that toggles so an HMI or supervisory PLC can tell that
+> this PLC is still scanning.
 
 ## 🐛 Watch out for
 

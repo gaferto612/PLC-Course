@@ -2,6 +2,7 @@
 
 > **Sprint:** 6 — Design & Safety (preview of Capstone)
 > **Time:** ~2 hours
+> **Difficulty:** ★★★★☆ · **New in this lab:** a **latching fault state**. Faults no longer return to idle, and three of the transitions only behave correctly in one particular order.
 >
 > 🔗 **This lab is a stepping stone to the Capstone.** It implements a simplified version of the burner start-up. The Capstone adds full safety logic, FMEA, and documentation.
 
@@ -34,15 +35,48 @@ Implement a simplified burner start-up sequence:
 
 ## 🚦 Transitions
 
-- 0 → 1: Start AND EStop
-- 1 → 2: T_Purge_Done
-- 2 → 3: Flame_OK
-- 2 → 5: T_TFI_Done AND NOT Flame_OK (LOCKOUT — no flame in time)
-- 3 → 5: NOT Flame_OK (flame loss during run = lockout)
-- 3 → 4: Stop
-- 4 → 0: T_PostPurge_Done
-- 5 → 0: Reset (only path out of lockout)
-- Any active phase → 5: NOT EStop (E-stop forces lockout, not idle)
+Implement as one `IF … ELSIF` chain **in this order** — the ordering *is* the
+safety logic:
+
+| # | From → To | Condition |
+|---|-----------|-----------|
+| 1 | any phase ≠ 0 → 5 | `NOT EStop` — E-stop forces lockout, never a quiet return to idle |
+| 2 | 0 → 1 | `Start AND EStop` |
+| 3 | 1 → 2 | `T_Purge_Done` |
+| 4 | 2 → 3 | `Flame_OK` — pilot proved |
+| 5 | 2 → 5 | `T_TFI_Done` — trial-for-ignition expired without flame |
+| 6 | 3 → 5 | `NOT Flame_OK` — flame lost while firing |
+| 7 | 3 → 4 | `Stop` — normal shutdown |
+| 8 | 4 → 0 | `T_PostPurge_Done` |
+| 9 | 5 → 0 | `Reset` — the only path out of lockout |
+
+Two ordering constraints the grader exercises:
+
+- **Row 4 before row 5.** If the flame establishes on the same scan the TFI
+  timer expires, the burner must light, not lock out.
+- **Row 6 before row 7.** A running burner that loses flame must lock out even
+  if the operator is pressing Stop at that moment — post-purging a firebox
+  that may be filling with unburned gas is exactly the wrong response.
+
+## 🛡️ Output Rules
+
+| Output | Expression |
+|--------|------------|
+| `Y_Fan` | `(Phase = 1) OR (Phase = 2) OR (Phase = 3) OR (Phase = 4)` |
+| `Y_Pilot` | `(Phase = 2) OR (Phase = 3)` |
+| `Y_Main` | `Phase = 3` |
+| `Y_Igniter` | `Phase = 2` |
+| `Alarm` | `Phase = 5` |
+
+Two of these are worth pausing on:
+
+- **`Y_Fan` is *not* on during lockout (phase 5).** In a real burner
+  management system the post-lockout fan run is a separate, supervised
+  decision — you do not want a fault condition to silently keep pushing air
+  through a firebox. Here the fan simply drops with the fault.
+- **`Y_Pilot` stays open in MAIN.** The pilot keeps the main flame anchored;
+  only the *igniter* (the spark) is dropped once flame is proven. Closing the
+  pilot at main-valve open is a classic beginner error.
 
 ## 🛡️ Safety Note
 

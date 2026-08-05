@@ -1,22 +1,24 @@
 (*
    Lab 04 — Batch Mixer
+   Save as solution.st before submitting.
+
+   Phase: 0=Idle, 1=Water, 2=Sugar, 3=Mix, 4=Drain
+
+   Same phase-machine shape as Lab 03, one more step and two analog
+   thresholds. README.md has the transitions and the Output Rules.
 *)
 
-IF Stop OR NOT EStop THEN
-    Phase := 0;
-ELSIF Phase = 0 AND Start THEN
-    Phase := 1;
-ELSIF Phase = 1 AND Flow_Total >= 50 THEN
-    Phase := 2;
-ELSIF Phase = 2 AND Weight_Total >= 25 THEN
-    Phase := 3;
-ELSIF Phase = 3 AND Mix_Done THEN
-    Phase := 4;
-ELSIF Phase = 4 AND Tank_Empty THEN
+(* -- Phase transitions --------------------------------- *)
+(* TODO: abort branch first, then Idle -> Water -> Sugar -> Mix -> Drain -> Idle *)
+
+IF FALSE THEN
     Phase := 0;
 END_IF;
 
-Y_Water := Phase = 1;
-Y_Sugar := Phase = 2;
-Mixer_Run := Phase = 3;
-Y_Drain := Phase = 4;
+(* -- Outputs ------------------------------------------- *)
+(* TODO: one valve/contactor per phase. *)
+
+Y_Water   := FALSE;
+Y_Sugar   := FALSE;
+Mixer_Run := FALSE;
+Y_Drain   := FALSE;

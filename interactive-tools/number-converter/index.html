@@ -12,7 +12,12 @@
     --line: #334155;
     --text: #e2e8f0;
     --muted: #94a3b8;
+    /* #3b82f6 was used both as label text on the dark panels (3.98:1) and as a
+       button fill under white text (3.68:1) — both below WCAG AA. Split into a
+       lighter tint for text and a deeper shade for fills. */
     --accent: #3b82f6;
+    --accent-text: #60a5fa;   /* on --panel / --panel-2: 5.7:1 and 7.4:1 */
+    --accent-solid: #1d4ed8;  /* white on this: 6.6:1 */
     --on: #22c55e;
     --off: #475569;
     --warn: #f59e0b;
@@ -32,7 +37,7 @@
   }
   h1 { margin: 0; font-size: 22px; }
   header .sub { color: var(--muted); font-size: 13px; margin-top: 4px; }
-  header a { color: var(--accent); text-decoration: none; }
+  header a { color: var(--accent-text); text-decoration: none; }
 
   main {
     max-width: 1100px;
@@ -57,9 +62,14 @@
 
   .input-row {
     display: grid;
-    grid-template-columns: 2fr 1fr;
+    /* Was 2fr 1fr, which starved the base <select> on narrow screens and
+       clipped its longest option ("Denary (decimal)") to "Denar…". */
+    grid-template-columns: 1fr minmax(11rem, 0.7fr);
     gap: 12px;
     align-items: end;
+  }
+  @media (max-width: 460px) {
+    .input-row { grid-template-columns: 1fr; }
   }
   label { display: block; font-size: 12px; color: var(--muted); margin-bottom: 6px; }
   input[type="text"], select {
@@ -93,15 +103,28 @@
     font-family: "SF Mono", Menlo, Consolas, monospace;
     font-size: 20px;
     margin-top: 4px;
-    word-break: break-all;
+    /* `word-break: break-all` split the binary value mid-nibble — "1010 110"
+       then a lone "1" on the next line — which is exactly the grouping the
+       tool exists to teach. Keep each value on one line and let it scroll. */
+    white-space: nowrap;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scrollbar-width: thin;
   }
 
+  /* Bit patterns and BCD digits read left-to-right, MSB first. Wrapping them
+     onto a second line silently reorders what the learner sees, so both rows
+     scroll horizontally instead of wrapping. */
   .bits {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 10px;
     justify-content: flex-start;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
   }
+  .bits > *, .bcd-row > * { flex: 0 0 auto; }
   .nibble {
     display: flex;
     flex-direction: column;
@@ -166,8 +189,11 @@
 
   .bcd-row {
     display: flex;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
     gap: 12px;
+    overflow-x: auto;
+    padding-bottom: 6px;
+    scrollbar-width: thin;
   }
   .bcd-digit {
     display: flex;
@@ -178,7 +204,7 @@
   .bcd-digit .digit-label {
     font-family: "SF Mono", Menlo, Consolas, monospace;
     font-size: 16px;
-    color: var(--accent);
+    color: var(--accent-text);
     font-weight: 600;
   }
   .bcd-digit .nibble-display {
@@ -211,7 +237,7 @@
   <h1>🔢 Number Base Converter</h1>
   <div class="sub">
     Sprint 2 companion — Bolton Ch. 3 ·
-    <a href="../../README.md">PLC-FastTrack home</a>
+    <a href="../../">PLC-FastTrack home</a>
   </div>
 </header>
 

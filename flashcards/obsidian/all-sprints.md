@@ -4,32 +4,61 @@ A consolidated set of flashcards covering all six sprints. Import into Obsidian 
 
 Tags: `#plc-fasttrack`. Per-sprint tag e.g. `#sprint-1`.
 
+> **This file is the single source of truth for the deck.**
+> `sprints/01-architecture-and-io/flashcards.md` is a per-sprint *extract* of
+> the Sprint 1 section below, kept for learners who want to review one sprint
+> in isolation. The wording is identical in both — import **one** of them, not
+> both, or you will get duplicate cards with the same answers.
+
 ---
 
 ## Sprint 1 — Architecture & I/O
 
 What are the four phases of a PLC scan cycle, in order?
 ?
-1. Read inputs (input image table is updated)
-2. Execute program (rung-by-rung evaluation)
-3. Update outputs (output image table written to physical outputs)
+1. Read inputs (input image table is updated from the physical inputs)
+2. Execute program (rung-by-rung evaluation against the input image)
+3. Update outputs (output image table written to the physical outputs)
 4. Housekeeping (diagnostics, comms, watchdog reset)
 
 What are the five core hardware blocks of a PLC?
 ?
-Power supply, CPU + memory, I/O modules, programming device, field devices.
+Power supply, CPU + memory, I/O modules, programming device, field devices (sensors/actuators).
 
-What is the difference between sourcing (PNP) and sinking (NPN) inputs?
+What is the difference between a PNP (sourcing) and an NPN (sinking) sensor, and what does each need from the PLC input module?
 ?
-Sourcing supplies current to the input from the sensor (sensor pulls high when active). Sinking sinks current to the sensor (sensor pulls low when active). They cannot be mixed on the same input card.
+A **PNP / sourcing** sensor switches the **+24 V** side: current flows out of the sensor into the PLC terminal, so the module must **sink** it (a sinking input, usually sold as "PNP-compatible").
+An **NPN / sinking** sensor switches the **0 V** side: current flows out of the PLC terminal into the sensor, so the module must **source** it (a sourcing input, "NPN-compatible").
+The naming inverts across the terminal — always say which end you mean. Mixing the two on one card gives inverted logic or damages the module.
 
-Why is a 4-20 mA signal preferred over 0-10 V for industrial transmitters?
+What does a 4–20 mA signal represent and why is it preferred over 0–10 V for industrial transmitters?
 ?
-Live-zero (4 mA = 0%, so 0 mA detects a broken wire), better noise immunity, and minimal voltage drop over long cable runs.
+A continuous analog value where 4 mA = 0% and 20 mA = 100%. The "live zero" at 4 mA lets the system detect a broken wire (0 mA = fault). Current loops are also far less susceptible to noise and voltage drop over long cable runs than voltage signals.
 
 Why can a 5 ms input pulse be invisible to a PLC with a 50 ms scan time?
 ?
-The PLC samples physical inputs once per scan, during the Read Inputs phase. If the pulse rises and falls between two samples, the input image never sees it.
+Because the PLC only samples physical inputs once per scan, during the "Read Inputs" phase. If the pulse rises and falls entirely between two read phases, the input image never sees it. Solutions: faster scan, latching circuit, or a dedicated high-speed input module.
+
+Give one discrete sensor and one analog sensor commonly found in industrial applications.
+?
+Discrete: limit switch, push button, inductive proximity sensor, photoelectric sensor.
+Analog: thermocouple, RTD, pressure transducer, ultrasonic level sensor.
+
+What is the difference between an inductive and a capacitive proximity sensor?
+?
+Inductive sensors detect metal targets only, using a magnetic field. Capacitive sensors detect almost any material including liquids, plastics, and solids, using changes in capacitance. Inductive sensors are more selective and immune to environmental contamination; capacitive are more versatile.
+
+What is the difference between a relay output and a transistor output module?
+?
+Relay outputs use mechanical contacts — flexible (AC or DC, wide voltage range), but slow (~10 ms switching), and wear out. Transistor outputs are solid-state — DC only, fast (~microseconds), high cycle life, but more sensitive to surges and limited current.
+
+What is "scan time" and why does it matter for control engineers?
+?
+Scan time is the time it takes to complete one full PLC loop (read inputs → execute → update outputs → housekeeping). It determines the responsiveness of the system, the minimum detectable input pulse width, and the worst-case delay between an input change and an output reaction. Typical values are 1–50 ms.
+
+Where in the scan cycle does the PLC actually communicate with the programming device or other PLCs over a network?
+?
+During the housekeeping phase (sometimes called overhead or service phase) at the end of each scan. Communications run between scans, not during program execution, so heavy comms traffic can extend the overall scan time.
 
 ---
 
@@ -56,6 +85,23 @@ How do you represent -5 in 8-bit two's complement?
 Why is the octal addressing on older Mitsubishi/Allen-Bradley a trap?
 ?
 Bit numbers jump from 7 to 10 (octal), not 7 to 8. So X10 is the 9th input, not the 11th.
+
+Name the five PLC data widths from smallest to largest, with their bit counts and unsigned ranges.
+?
+Bit (1, 0–1) · Nibble (4, 0–15) · Byte (8, 0–255) · Word (16, 0–65 535) · Double word (32, 0–4 294 967 295).
+A nibble is exactly one hex digit or one BCD digit — which is why both notations exist.
+
+What is the difference between mass I/O copy, continuous update, and immediate I/O?
+?
+**Mass I/O copy** — all inputs read at scan start, all outputs written at scan end. Deterministic and the default on most PLCs; costs up to one scan of latency.
+**Continuous update** — I/O accessed directly during the scan. Lower latency for a specific signal, but less deterministic and can race.
+**Immediate I/O** — a special instruction that bypasses the image table mid-scan. Fastest reaction; reserved for safety-critical or fast-loop signals only.
+
+Why does converting 173 to BCD give a different bit pattern than converting it to binary?
+?
+Binary encodes the *whole number* by place value: 173 = 1010 1101.
+BCD encodes *each decimal digit separately* in its own nibble: 1, 7, 3 → 0001 0111 0011.
+BCD wastes bits (six of sixteen patterns per nibble are unused) but maps directly onto thumbwheel switches and 7-segment displays.
 
 ---
 
@@ -85,6 +131,21 @@ What is a seal-in latch?
 ?
 A rung pattern where an output's own contact is paralleled with the start condition, "sealing" the output on after the start condition releases. Most common motor start/stop pattern.
 
+How do you build an XOR in ladder logic?
+?
+Two parallel branches, each a series pair: (A normally-open **in series with** B normally-closed) in parallel with (A normally-closed in series with B normally-open). The output is true when exactly one input is true.
+
+What is the difference between a seal-in latch and an SR (latch/unlatch coil) latch?
+?
+A **seal-in** uses ordinary coils and one rung — the output's own contact holds it on; losing the rung condition drops it. State lives in the rung.
+An **SR latch** uses `(L)`/`(U)` coils on two separate rungs — the set is remembered by the coil itself, so it survives even if nothing else is scanning it, and it needs an explicit unlatch path. State lives in the bit.
+The latch trap — an `(L)` with no reachable `(U)` — is unique to the second pattern.
+
+When should you reach for FBD instead of ladder, and vice versa?
+?
+**FBD** for process control (PID, scaling, filtering), reusable function blocks, and analog signal flow, where ladder becomes ugly.
+**LD** for discrete interlocks, safety-critical relay-replacement logic, and anything a maintenance electrician will have to read at 2 AM.
+
 ---
 
 ## Sprint 4 — IL, ST, SFC
@@ -113,6 +174,18 @@ What is the Siemens equivalent of SFC?
 ?
 GRAPH.
 
+What do the SFC action qualifiers N, S, R, and P mean?
+?
+**N** (Non-stored) — action is active exactly while the step is active.
+**S** (Set) — latches the action on; it keeps running after the step exits.
+**R** (Reset) — clears an action previously latched by an S.
+**P** (Pulse) — action runs for a single scan when the step becomes active.
+(L, D, SD, DS and SL add time limits and delays on top of these.)
+
+Is it normal for one PLC project to use several IEC 61131-3 languages at once?
+?
+Yes — that is what the standard was designed for. A typical program: SFC for the overall sequence, LD or FBD for the per-step interlocks, ST for math-heavy function blocks, LD for safety logic because it audits well. Each POU picks its own language.
+
 ---
 
 ## Sprint 5 — Timers, Counters, Registers
@@ -132,6 +205,27 @@ A timer that holds its accumulator value when EN goes false. Only a separate RES
 How does a CTU counter work?
 ?
 Counts rising edges of CU input. ACC increments each rising edge. Q goes high when ACC ≥ PV. Reset via RES.
+
+At what value does a CTD (down-counter) assert its output, and why is this a common porting bug?
+?
+At **zero** — CTD is preloaded to PV by its `LD` input and counts *down*, so `Q` is true when `CV ≤ 0`. It is **not** "ACC ≥ PV" like a CTU. CTUD therefore exposes two outputs, `QU` (CV ≥ PV) and `QD` (CV ≤ 0). Assuming every counter finishes at PV silently breaks logic ported from an up-counter.
+
+What is an internal relay and when should you create one?
+?
+A software-only memory bit with no physical wiring (M in Siemens/Mitsubishi, B3 in Allen-Bradley SLC). Use one whenever the same long Boolean expression appears in more than about two rungs: compute it once into the internal relay, then reference that bit. Also used for status flags, one-shots, and step markers.
+
+Write the one-shot (rising-edge detector) pattern in Structured Text.
+?
+```
+Pulse := Input AND NOT Last_Input;
+Last_Input := Input;
+```
+`Pulse` is true for exactly one scan on each false→true transition. Order matters — capturing `Last_Input` before computing `Pulse` would make it permanently false.
+
+How do you scale a raw analog word into engineering units, and what is the trap?
+?
+`eng = (raw - raw_min) * (eng_max - eng_min) / (raw_max - raw_min) + eng_min`.
+Two traps: (1) the raw range is platform-specific — Siemens S7 maps 4–20 mA to a *nominal* 0…27648, not 0…32767; (2) do the arithmetic in REAL and convert to INT once at the end, or integer division truncates and quantises the result.
 
 What is a shift register and where is it useful?
 ?
@@ -168,6 +262,23 @@ A force overrides the actual program logic, so the system behaves differently fr
 What does ISO 13849 measure for safety functions?
 ?
 Performance Levels (PL a through e), based on category, MTTFd, DC, and CCF. PL e is the highest integrity.
+
+What is a Category 2 stop and when would you use it instead of Cat 0 or Cat 1?
+?
+A **controlled stop with power retained** — the machine is brought to rest but the drives stay energized. Used where removing power would itself cause damage or a process upset (holding a heated web, maintaining position against gravity, keeping a pump primed). Cat 0 and Cat 1 both end with power removed; Cat 2 does not, so it is *not* sufficient on its own for a guarded hazard.
+
+What are the seven stages of the top-down PLC design workflow?
+?
+1. Spec (plain English) → 2. I/O list (your contract with the electrician) → 3. State diagram / SFC → 4. Code → 5. Test (simulate, force, observe) → 6. Document → 7. Commission (FAT → SAT → handover).
+Writing code before stage 3 is the single most common cause of unmaintainable programs.
+
+Why does every I/O list need a "fail-safe state" column?
+?
+Because the design question is not "what does this do when it works?" but "where does it land when the wire breaks, the air fails, or power drops?" Recording it forces the choice up front: E-stops and stop buttons wired NC, valve solenoids de-energize closed, analog transmitters using a 4 mA live zero so 0 mA reads as a fault rather than as 0%.
+
+What is the difference between a permissive and an interlock?
+?
+A **permissive** must be satisfied before an action is allowed to *start* (fan proven running before the gas valve opens). An **interlock** also *interrupts* an action already in progress (guard door opens → running machine stops). Every interlock is effectively a permissive too; the reverse is not true.
 
 Why is the trial-for-ignition timeout in burner control safety-critical?
 ?

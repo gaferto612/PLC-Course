@@ -12,7 +12,12 @@
     --line: #334155;
     --text: #e2e8f0;
     --muted: #94a3b8;
+    /* #3b82f6 was used both as label text on the dark panels (3.98:1) and as a
+       button fill under white text (3.68:1) — both below WCAG AA. Split into a
+       lighter tint for text and a deeper shade for fills. */
     --accent: #3b82f6;
+    --accent-text: #60a5fa;   /* on --panel / --panel-2: 5.7:1 and 7.4:1 */
+    --accent-solid: #1d4ed8;  /* white on this: 6.6:1 */
     --energized: #22c55e;
     --running: #22c55e;
     --idle: #94a3b8;
@@ -42,7 +47,7 @@
   }
   h1 { margin: 0; font-size: 22px; }
   header .sub { color: var(--muted); font-size: 13px; }
-  header a { color: var(--accent); text-decoration: none; }
+  header a { color: var(--accent-text); text-decoration: none; }
 
   .status-bar {
     display: flex;
@@ -75,6 +80,9 @@
   main {
     display: grid;
     grid-template-columns: minmax(0, 1fr) 360px;
+    /* Without this the floor panel stretched to match the much taller controls
+       column, leaving ~450px of empty panel below the diagram at 1440px. */
+    align-items: start;
     gap: 16px;
     padding: 16px 28px 28px;
   }
@@ -87,6 +95,10 @@
     border: 1px solid var(--line);
     border-radius: 10px;
     padding: 16px;
+    /* Grid items default to min-width:auto, so the 660px-wide floor diagram
+       would push the whole page into a horizontal scroll instead of scrolling
+       inside its own container. */
+    min-width: 0;
   }
   .panel h2 {
     margin: 0 0 12px;
@@ -95,7 +107,26 @@
     letter-spacing: 0.08em;
     color: var(--muted);
   }
-  .floor svg { width: 100%; height: auto; display: block; }
+  /* The floor diagram is a fixed 900-unit-wide viewBox. Letting it shrink to
+     fit a 375px screen scaled 10px station labels down to under 4px — the
+     whole diagram became an illegible smear. Give it a minimum legible width
+     and let the container scroll instead. */
+  .floor__scroll {
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+  }
+  .floor svg { width: 100%; min-width: 660px; height: auto; display: block; }
+  .floor__hint {
+    display: none;
+    margin: 6px 0 0;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  @media (max-width: 720px) {
+    .floor__hint { display: block; }
+  }
 
   .controls {
     display: flex;
@@ -115,7 +146,7 @@
     font-weight: 600;
   }
   button:hover { border-color: var(--accent); }
-  button.primary { background: var(--accent); border-color: var(--accent); color: #fff; }
+  button.primary { background: var(--accent-solid); border-color: var(--accent-solid); color: #fff; }
   button.danger { background: #7f1d1d; border-color: var(--fault); color: #fff; }
   button.danger.armed { background: var(--fault); animation: pulse 1s infinite; }
   @keyframes pulse {
@@ -176,7 +207,7 @@
     display: inline-block;
     padding: 2px 8px;
     border-radius: 4px;
-    background: var(--accent);
+    background: var(--accent-solid);
     color: #fff;
     font-weight: 700;
     font-size: 11px;
@@ -205,7 +236,9 @@
   }
   pre.code .kw { color: #f472b6; }
   pre.code .str { color: #86efac; }
-  pre.code .com { color: #64748b; font-style: italic; }
+  /* #64748b on the code panel was 3.93:1. #7d8da3 reaches 5.5:1 and still
+     reads as clearly dimmer than live code. */
+  pre.code .com { color: #7d8da3; font-style: italic; }
 
   details summary { cursor: pointer; padding: 4px 0; color: var(--muted); }
   details[open] summary { color: #fff; }
@@ -250,14 +283,14 @@
   }
   .modeswitch button:hover { color: #fff; }
   .modeswitch button.active {
-    background: var(--accent);
+    background: var(--accent-solid);
     color: #fff;
     box-shadow: 0 1px 3px rgba(0,0,0,0.35);
   }
   .modeswitch button.active[data-mode="manual"] { background: var(--warn); }
   .modeswitch button.active[data-mode="step"]   { background: #8b5cf6; }
 
-  .pill.mode-auto   strong { color: var(--accent); }
+  .pill.mode-auto   strong { color: var(--accent-text); }
   .pill.mode-manual strong { color: var(--warn); }
   .pill.mode-step   strong { color: #c4b5fd; }
 
@@ -376,7 +409,7 @@
     padding: 16px 28px 32px;
     border-top: 1px solid var(--line);
   }
-  footer a { color: var(--accent); text-decoration: none; }
+  footer a { color: var(--accent-text); text-decoration: none; }
 </style>
 </head>
 <body>
@@ -386,7 +419,7 @@
     <h1>🚗 Car Factory PLC Simulator</h1>
     <div class="sub">A worked example of a 4-station automotive assembly line driven by a Sequential Function Chart (SFC) program. Watch the live PLC outputs animate the floor.</div>
   </div>
-  <div class="sub">Part of <a href="../../README.md">PLC-FastTrack</a> · Sprint 4 / 6 companion</div>
+  <div class="sub">Part of <a href="../../">PLC-FastTrack</a> · Sprint 4 / 6 companion</div>
 </header>
 
 <div class="status-bar" id="statusBar">
@@ -405,11 +438,12 @@
 <main>
   <section class="panel floor">
     <h2>Factory Floor (live PLC outputs)</h2>
-    <svg viewBox="0 0 900 360" id="floorSvg" aria-label="Factory floor diagram">
+    <div class="floor__scroll">
+    <svg viewBox="0 0 900 310" id="floorSvg" aria-label="Factory floor diagram">
       <!-- Conveyor belt -->
       <rect x="40" y="200" width="820" height="40" fill="#1f2937" stroke="#334155" />
       <g id="beltMarks"></g>
-      <text x="40" y="195" font-size="11" fill="#94a3b8">CONVEYOR — Y_Belt</text>
+      <text x="40" y="292" font-size="11" fill="#94a3b8">CONVEYOR — Y_Belt</text>
 
       <!-- Stations -->
       <g id="stationWeld">
@@ -440,7 +474,8 @@
       <g id="stationQC">
         <rect x="670" y="110" width="120" height="80" rx="6" fill="#1e293b" stroke="#475569" />
         <text x="730" y="100" text-anchor="middle" font-size="12" fill="#86efac" font-weight="700">QUALITY CHECK</text>
-        <text x="730" y="155" text-anchor="middle" font-size="11" fill="#94a3b8">Y_QC_Pass / Y_QC_Fail</text>
+        <text x="730" y="148" text-anchor="middle" font-size="10" fill="#94a3b8">Y_QC_Pass</text>
+        <text x="730" y="161" text-anchor="middle" font-size="10" fill="#94a3b8">Y_QC_Fail</text>
         <circle id="ledQCPass" cx="715" cy="178" r="5" fill="#475569" />
         <circle id="ledQCFail" cx="745" cy="178" r="5" fill="#475569" />
         <circle id="eyeQC" cx="730" cy="220" r="4" fill="#64748b" />
@@ -460,6 +495,8 @@
       <!-- Chassis pool (positions are set in JS) -->
       <g id="chassisLayer"></g>
     </svg>
+    </div>
+    <p class="floor__hint">↔ Scroll the diagram sideways to see the whole line.</p>
 
     <div class="legend">
       <span><i style="background:#475569"></i>Sensor low</span>
@@ -575,7 +612,7 @@
 </section>
 
 <footer>
-  Built for <a href="../../README.md">PLC-FastTrack</a> · Sprint 4 (SFC + ST) and Sprint 6 (Design &amp; Safety) companion ·
+  Built for <a href="../../">PLC-FastTrack</a> · Sprint 4 (SFC + ST) and Sprint 6 (Design &amp; Safety) companion ·
   Single static file — no build, no install. Open <code>index.html</code> in any browser.
 </footer>
 

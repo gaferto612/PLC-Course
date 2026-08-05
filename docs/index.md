@@ -8,7 +8,7 @@ hide:
   <div class="plc-hero__inner">
     <span class="plc-hero__eyebrow"><span class="plc-dot"></span> RUN MODE · LIVE COURSE</span>
     <h1>Become a PLC engineer in <span class="plc-hero__accent">6 sprints</span>, not 6 months.</h1>
-    <p>PLC-FastTrack turns Bolton's <em>Programmable Logic Controllers</em> into an interactive curriculum — animated infographics, in-browser simulators, auto-graded labs, and a capstone that runs real Structured Text on a virtual factory floor.</p>
+    <p>PLC-FastTrack turns Bolton's <em>Programmable Logic Controllers</em> into an interactive curriculum — animated infographics, in-browser simulators that run real Structured Text on a virtual factory floor, auto-graded labs, and a boiler burner-management capstone.</p>
     <div class="plc-hero__actions">
       <a class="plc-btn plc-btn--primary" href="../sprints/00-orientation/README.md">▶ Start Sprint 0</a>
       <a class="plc-btn plc-btn--ghost" href="../interactive-tools/car-factory-simulator/index.html">🚗 Try the factory sim</a>
@@ -37,6 +37,7 @@ hide:
 
 <h2 class="plc-section-title">The Sprint Roadmap</h2>
 <div class="plc-rail" markdown="0"><span class="plc-rail__fill"></span></div>
+<small class="plc-rail__label">8 steps · tick one off as you finish it</small>
 
 <div class="plc-roadmap plc-reveal" markdown="0">
   <a class="plc-step" data-sprint-id="s0" href="../sprints/00-orientation/README.md">
@@ -73,7 +74,7 @@ hide:
   </a>
 </div>
 
-> 💡 **Tip** · `Alt`-click any step above to mark it complete. Your progress lives in the browser so the rail stays accurate across visits.
+> 💡 **Tip** · Tap the ○ on any step to mark it complete (`Alt`-click the card works too). Your progress lives in this browser's local storage, so the rail above stays accurate across visits — it never leaves your machine.
 
 <h2 class="plc-section-title">How a PLC Thinks — in 4 steps</h2>
 
@@ -111,7 +112,7 @@ hide:
       </div>
       <div class="plc-io" style="margin-top:.6rem">
         <button class="plc-io__btn" data-btn="Stop">STOP</button>
-        <span class="plc-io__label">I0.1 · Stop<br><span class="plc-io__sub">Momentary NC</span></span>
+        <span class="plc-io__label">I0.1 · Stop<br><span class="plc-io__sub">Momentary · bit = 1 when pressed</span></span>
       </div>
       <div class="plc-io" style="margin-top:.6rem">
         <button class="plc-io__btn" data-btn="Sensor">SENSE</button>

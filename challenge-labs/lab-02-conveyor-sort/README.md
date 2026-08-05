@@ -3,6 +3,7 @@
 > **Sprint:** 3 — Ladder & FBD (uses early shift register concept previewed)
 > **Languages allowed:** ST or LD
 > **Time:** ~90 minutes
+> **Difficulty:** ★★★☆☆ · **New in this lab:** **edge detection** and a hand-rolled **shift register**. The first lab where statement *order* changes the answer.
 
 ---
 
@@ -14,7 +15,13 @@ You need to:
 1. Detect a box at the inspection point
 2. Determine if it's tall (upper sensor active when lower also active)
 3. Track which conveyor positions hold a tall box
-4. Fire the reject solenoid for one scan when a tall box reaches the reject position
+4. Energize the reject solenoid while a tall box occupies the reject position
+
+The solenoid is a *level* output, not a one-shot: it follows the reject slot
+and therefore stays energized for as long as that slot holds a tall box —
+i.e. until the next index pulse shifts the box off the end. That is what a
+real pusher needs, since one scan (typically a few milliseconds) is far too
+short to actually move a box.
 
 ## 📋 I/O List
 
@@ -31,7 +38,7 @@ You need to:
 
 | Tag | Type | Description |
 |-----|------|-------------|
-| `Reject_Sol` | BOOL | Reject solenoid (pulse high for one scan when needed) |
+| `Reject_Sol` | BOOL | Reject solenoid — energized *while* a tall box occupies the reject position |
 | `Tall_Detected` | BOOL | Status — tall box detected at inspection point |
 
 ### Internal state
@@ -45,11 +52,27 @@ You need to:
 | `Track_P4` | BOOL | Reject position |
 | `Last_Index` | BOOL | For edge detection on Index_Pulse |
 
+## 🛡️ Output Rules
+
+The grader checks these assignments:
+
+| Signal | Rule |
+|--------|------|
+| `Tall_Detected` | `Sensor_Low AND Sensor_High` — both eyes blocked in the same scan |
+| `Track_P0` | On each rising edge of `Index_Pulse`, receives `Tall_Detected` |
+| `Track_P1..P4` | On each rising edge of `Index_Pulse`, receives the slot upstream of it |
+| `Reject_Sol` | `Track_P4` |
+| all `Track_*` and `Reject_Sol` | forced `FALSE` while `EStop` is `FALSE` |
+
 ## 💡 Hints
 
-- Use `Track_P0..P4` as a manual shift register — on the rising edge of `Index_Pulse`, shift the values along.
-- `Tall_Detected` is true only when **both** sensors are active in the same scan.
-- `Reject_Sol` should fire when `Track_P4` is true.
-- `EStop` should clear all tracking when false.
+- Use `Track_P0..P4` as a manual shift register — on the rising edge of
+  `Index_Pulse`, shift the values along.
+- **Shift from the far end backwards** (`Track_P4 := Track_P3;` first, then
+  `Track_P3 := Track_P2;` …). ST assignments execute in order, so shifting
+  forwards would copy the same value into every slot.
+- Detect the rising edge with `Index_Pulse AND NOT Last_Index`, then store
+  `Last_Index := Index_Pulse;` for the next scan.
+- Put the `EStop` clear-down **last** so it overrides everything above it.
 
 Submit your solution as `solution.st`.

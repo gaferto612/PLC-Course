@@ -51,3 +51,4 @@
 - [ ] One non-trivial SFC built and traced
 - [ ] Decision-tree exercise documented
 - [ ] Flashcards reviewed
+- [ ] Sprint Issue updated

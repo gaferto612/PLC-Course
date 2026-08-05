@@ -205,11 +205,19 @@ def truthy(v):
     return bool(v)
 
 
+# Operator precedence, low → high, mirroring the table in
+# reference/iec-61131-3-quickref.md. IEC 61131-3 binds NOT tighter than every
+# binary operator (it sits with unary minus, just under `**`), and separates the
+# ordering comparisons from the equality comparisons.
 PRECEDENCE = {
-    "OR": 1, "XOR": 2, "AND": 3, "NOT": 4,
-    "=": 5, "<>": 5, "<": 5, ">": 5, "<=": 5, ">=": 5,
+    "OR": 1,
+    "XOR": 2,
+    "AND": 3,
+    "=": 4, "<>": 4,
+    "<": 5, ">": 5, "<=": 5, ">=": 5,
     "+": 6, "-": 6,
     "*": 7, "/": 7, "MOD": 7,
+    "NOT": 8,
 }
 RIGHT_ASSOC = {"NOT"}
 
@@ -327,9 +335,18 @@ def run_st(source, inputs):
 # ══════════════════════ Grader ══════════════════════
 
 
-def grade_lab(lab_dir):
+# Files a learner may submit, in priority order.
+SUBMISSION_NAMES = ("solution.st", "main.st")
+
+# The worked solution kept alongside the vectors. It is *not* part of the normal
+# search path — otherwise an empty submission would silently grade the reference
+# — but `--self-test` runs it so CI can prove the vectors are satisfiable.
+REFERENCE_NAME = "tests/reference.st"
+
+
+def grade_lab(lab_dir, candidates=SUBMISSION_NAMES):
     solution_file = None
-    for name in ("solution.st", "main.st"):
+    for name in candidates:
         if (lab_dir / name).exists():
             solution_file = lab_dir / name
             break
@@ -424,6 +441,13 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--labs", required=False, default="")
     ap.add_argument("--report", required=True)
+    ap.add_argument(
+        "--self-test",
+        action="store_true",
+        help="Grade each lab's tests/reference.st instead of a learner submission, "
+             "to prove the published test vectors are satisfiable. Missing "
+             "references are treated as failures.",
+    )
     args = ap.parse_args()
 
     if args.labs.strip():
@@ -432,11 +456,15 @@ def main():
         root = Path(__file__).resolve().parents[2]
         lab_paths = sorted((root / "challenge-labs").glob("lab-*"))
 
-    results = [grade_lab(p) for p in lab_paths if p.exists()]
+    candidates = (REFERENCE_NAME,) if args.self_test else SUBMISSION_NAMES
+    results = [grade_lab(p, candidates) for p in lab_paths if p.exists()]
     report = make_report(results)
     Path(args.report).write_text(report)
     print(report)
     failed = any(r["status"] == "graded" and r["passed"] < r["total"] for r in results)
+    if args.self_test:
+        # A lab without a reference solution is a repo defect, not a "not graded yet".
+        failed = failed or any(r["status"] != "graded" for r in results)
     sys.exit(1 if failed else 0)
 
 

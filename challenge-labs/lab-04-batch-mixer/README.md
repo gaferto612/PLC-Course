@@ -2,6 +2,7 @@
 
 > **Sprint:** 5 — Timers, Counters, Registers (with SFC concepts from Sprint 4)
 > **Time:** ~2 hours
+> **Difficulty:** ★★★☆☆ · **New in this lab:** a longer chain with **two** analog thresholds. Consolidation, not new machinery — if Lab 03 passed, this should be quick.
 
 ---
 
@@ -15,7 +16,8 @@ Implement a 3-ingredient batch recipe:
 4. Drain (open `Y_Drain` until `Tank_Empty`)
 5. Return to idle
 
-Implement as a phase machine in ST. The `Hold_Timer_EN` for the mixer is gated by the phase.
+Implement as a phase machine in ST — the same shape as Lab 03, with one more
+step and two analog thresholds instead of one.
 
 ## I/O
 
@@ -30,10 +32,36 @@ Implement as a phase machine in ST. The `Hold_Timer_EN` for the mixer is gated b
 | `Mixer_Run` | BOOL | Mixer contactor |
 | `Phase` | INT | 0=Idle, 1=Water, 2=Sugar, 3=Mix, 4=Drain |
 
+## 🚦 Phase Transitions
+
+| From → To | Condition |
+|-----------|-----------|
+| any → 0 | `Stop OR NOT EStop` — first arm of the chain |
+| 0 → 1 | `Start` |
+| 1 → 2 | `Flow_Total >= 50` |
+| 2 → 3 | `Weight_Total >= 25` |
+| 3 → 4 | `Mix_Done` |
+| 4 → 0 | `Tank_Empty` |
+
+## 🛡️ Output Rules
+
+| Output | Expression |
+|--------|------------|
+| `Y_Water` | `Phase = 1` |
+| `Y_Sugar` | `Phase = 2` |
+| `Mixer_Run` | `Phase = 3` |
+| `Y_Drain` | `Phase = 4` |
+
+`Mix_Done` is the `.Q` of a 30 s timer whose `IN` is gated on `Phase = 3` —
+exactly the pattern `Hold_Timer_EN` uses in Lab 03. The timer instance itself
+lives outside this POU, so your code only reads `Mix_Done`.
+
 ## Test cases
 
 See `tests/cases.json`. Submit as `solution.st`.
 
 ## Hint
 
-Look at Lab 03 for the phase-machine pattern. This is the same pattern with more steps.
+Look at Lab 03 for the phase-machine pattern. This is the same pattern with
+more steps — if Lab 03 passed, the only new work here is getting the two
+threshold comparisons and the extra step in the right order.

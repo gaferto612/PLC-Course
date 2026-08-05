@@ -4,13 +4,18 @@ Format: Obsidian Spaced-Repetition plugin. Question on top, `?` separator, answe
 
 Tags: `#plc-fasttrack #sprint-1 #architecture-and-io`
 
+> ⚠️ **These ten cards are an extract** of the Sprint 1 section of
+> [`flashcards/obsidian/all-sprints.md`](../../flashcards/obsidian/all-sprints.md),
+> word for word. Import **this file or the bundle, not both** — importing both
+> gives you every Sprint 1 card twice.
+
 ---
 
 What are the four phases of a PLC scan cycle, in order?
 ?
-1. Read inputs (input image table is updated from physical inputs)
+1. Read inputs (input image table is updated from the physical inputs)
 2. Execute program (rung-by-rung evaluation against the input image)
-3. Update outputs (output image table written to physical outputs)
+3. Update outputs (output image table written to the physical outputs)
 4. Housekeeping (diagnostics, comms, watchdog reset)
 <!--SR:!2026-05-15,7,250-->
 
@@ -23,9 +28,11 @@ Power supply, CPU + memory, I/O modules, programming device, field devices (sens
 
 ---
 
-What is the difference between sourcing (PNP) and sinking (NPN) inputs?
+What is the difference between a PNP (sourcing) and an NPN (sinking) sensor, and what does each need from the PLC input module?
 ?
-Sourcing inputs receive current FROM the sensor (sensor supplies +24 V when active). Sinking inputs supply current TO the sensor (sensor pulls the line to 0 V when active). They cannot be mixed on the same input card without damage or inverted logic.
+A **PNP / sourcing** sensor switches the **+24 V** side: current flows out of the sensor into the PLC terminal, so the module must **sink** it (a sinking input, usually sold as "PNP-compatible").
+An **NPN / sinking** sensor switches the **0 V** side: current flows out of the PLC terminal into the sensor, so the module must **source** it (a sourcing input, "NPN-compatible").
+The naming inverts across the terminal — always say which end you mean. Mixing the two on one card gives inverted logic or damages the module.
 <!--SR:!2026-05-17,7,250-->
 
 ---

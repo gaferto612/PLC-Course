@@ -50,3 +50,4 @@
 - [ ] Workbook completed
 - [ ] Lab 02 submitted (auto-grader green)
 - [ ] Flashcards reviewed
+- [ ] Sprint Issue updated

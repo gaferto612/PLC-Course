@@ -1,18 +1,28 @@
 (*
    Lab 06 — Emergency Stop (Cat 1)
+   Save as solution.st before submitting.
+
+   State: 0=Faulted, 1=Ready, 2=Running, 3=Stopping
+
+   The interesting part is Power_Permit. A Category 1 stop is a *controlled*
+   stop: the drive must keep power while it decelerates, and only then may
+   the safety relay drop the contactor. Removing power immediately would be
+   a Category 0 stop and would let the load coast uncontrolled.
 *)
 
-IF State = 0 AND EStop_OK AND Reset AND Drive_AtZero THEN
-    State := 1;
-ELSIF State = 1 AND Start AND EStop_OK THEN
-    State := 2;
-ELSIF State = 2 AND NOT EStop_OK THEN
-    State := 3;
-ELSIF State = 3 AND (T_Decel_Done OR Drive_AtZero) THEN
+(* -- State transitions --------------------------------- *)
+(* TODO: implement the transition list from README.md, including the
+   branch that drops a merely-Ready system to Faulted when the safety
+   chain opens. *)
+
+IF FALSE THEN
     State := 0;
 END_IF;
 
-Drive_Run_Cmd := State = 2;
-Drive_Stop_Cmd := State = 3;
-Power_Permit := (State = 1) OR (State = 2) OR (State = 3);
-Ready := State = 1;
+(* -- Outputs ------------------------------------------- *)
+(* TODO: see the Output Rules section in README.md. *)
+
+Drive_Run_Cmd  := FALSE;
+Drive_Stop_Cmd := FALSE;
+Power_Permit   := FALSE;
+Ready          := FALSE;

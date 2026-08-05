@@ -3,6 +3,7 @@
 > **Sprint:** 1 — Architecture & I/O (with timer concepts previewed)
 > **Languages allowed:** ST or LD (this auto-grader checks ST)
 > **Time:** ~90 minutes
+> **Difficulty:** ★★☆☆☆ · **New in this lab:** your first phase machine — an `IF…ELSIF` state chain plus a mutually-exclusive output block.
 
 ---
 

@@ -8,9 +8,9 @@ Same concepts, different names. This table is your Rosetta Stone for moving betw
 |-------------|--------------------|----------------------------|---------------------|---------|
 | LD | KOP | Ladder Diagram | Ladder | LD |
 | FBD | FUP | Function Block | Function Block | FBD |
-| IL | AWL (S7-300/400 only) | (not supported) | Instruction List | IL (deprecated) |
+| IL | AWL (S7-300/400 classic only) | (not supported) | Instruction List | IL (deprecated) |
 | ST | SCL | Structured Text | Structured Text | ST |
-| SFC | GRAPH | (no native equivalent — use Add-On Instructions) | SFC | SFC |
+| SFC | GRAPH | Sequential Function Chart (native; licensed separately) | SFC | SFC |
 
 ## I/O Addressing
 

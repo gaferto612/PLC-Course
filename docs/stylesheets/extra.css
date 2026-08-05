@@ -21,8 +21,14 @@
 
   --plc-grad-hero:    linear-gradient(135deg, #1e3a8a 0%, #7c3aed 45%, #f59e0b 110%);
   --plc-grad-warm:    linear-gradient(135deg, #fef3c7 0%, #fde68a 60%, #fbbf24 100%);
-  --plc-grad-cool:    linear-gradient(135deg, #0ea5e9 0%, #1e3a8a 100%);
+  /* Starts at #0369a1 rather than #0ea5e9: this gradient always carries white
+     text (step numbers, CPU block, table headers) and the lighter cyan gave
+     only 2.8:1 against white — below WCAG AA. #0369a1 is 5.9:1. */
+  --plc-grad-cool:    linear-gradient(135deg, #0369a1 0%, #1e3a8a 100%);
   --plc-grad-card:    linear-gradient(180deg, #ffffff 0%, #fef7e8 100%);
+
+  /* CTA / link accent that has to sit on a card background. */
+  --plc-cta:          #b45309;
 
   --plc-shadow-sm:    0 1px 2px rgba(15, 23, 42, 0.06), 0 1px 3px rgba(15, 23, 42, 0.08);
   --plc-shadow-md:    0 8px 16px -6px rgba(15, 23, 42, 0.18), 0 4px 8px -4px rgba(15, 23, 42, 0.10);
@@ -36,6 +42,8 @@
   --plc-ink-soft:     #cbd5e1;
   --plc-line:         rgba(248, 250, 252, 0.10);
   --plc-grad-card:    linear-gradient(180deg, #111827 0%, #1f2937 100%);
+  /* #b45309 on the dark card is only 3.2:1; the brighter amber is 7.5:1. */
+  --plc-cta:          #fbbf24;
 }
 
 /* Light scheme primary tint */
@@ -95,8 +103,10 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   border-radius: 999px;
-  background: rgba(255,255,255,0.16);
-  border: 1px solid rgba(255,255,255,0.28);
+  /* Same problem as the ghost button: a light veil over a mid-tone gradient
+     left this at 4.4:1. */
+  background: rgba(15,23,42,0.30);
+  border: 1px solid rgba(255,255,255,0.34);
   backdrop-filter: blur(6px);
 }
 
@@ -158,17 +168,21 @@
 
 .plc-btn--primary {
   background: #fff;
-  color: var(--plc-ink) !important;
+  /* Was var(--plc-ink), which the slate scheme redefines to near-white — the
+     primary hero CTA rendered as #f8fafc text on a #fff button (1.08:1,
+     effectively invisible in dark mode). The button is always white, so its
+     label must always be dark. */
+  color: #0f172a !important;
   box-shadow: 0 10px 24px -10px rgba(0,0,0,0.4);
 }
-.plc-btn--primary:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -10px rgba(0,0,0,0.5); }
 
 .plc-btn--ghost {
-  background: rgba(255,255,255,0.10);
+  /* A white 10% veil over the hero's lighter violet band left white text at
+     4.1:1. Darkening the veil instead lifts it to ~6.3:1. */
+  background: rgba(15,23,42,0.28);
   color: #fff !important;
-  border: 1px solid rgba(255,255,255,0.35);
+  border: 1px solid rgba(255,255,255,0.45);
 }
-.plc-btn--ghost:hover { background: rgba(255,255,255,0.22); transform: translateY(-2px); }
 
 /* ============== STATS STRIP ================================================ */
 .plc-stats {
@@ -188,7 +202,6 @@
   overflow: hidden;
   transition: transform .2s ease, box-shadow .2s ease;
 }
-.plc-stat:hover { transform: translateY(-3px); box-shadow: var(--plc-shadow-md); }
 
 .plc-stat::after {
   content: "";
@@ -199,9 +212,9 @@
   opacity: 0.12;
   background: var(--plc-amber);
 }
+.plc-stat--amber::after { background: var(--plc-amber); }
 .plc-stat--blue::after  { background: var(--plc-blue); }
 .plc-stat--green::after { background: var(--plc-green); }
-.plc-stat--cyan::after  { background: var(--plc-cyan); }
 .plc-stat--violet::after{ background: var(--plc-violet); }
 
 .plc-stat__num {
@@ -240,11 +253,19 @@
 }
 
 /* ============== SPRINT ROADMAP (STEPPER) ================================== */
+/* minmax was 150px, which let two columns squeeze onto a 375px screen. After
+   the 3rem number gutter and the tick control there was ~60px left for the
+   title, so "Orientation" broke as "ntati / on". 210px forces a single column
+   on phones and still gives 5 across at 1440. */
 .plc-roadmap {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
   gap: 0.9rem;
-  counter-reset: sprint;
+  /* Start at -1 so the first increment yields 0: the roadmap badges then read
+     00..06 and match the sprint numbers used everywhere else in the course.
+     Starting at 1 labelled "Sprint 0 — Orientation" as step 01 and pushed
+     every later sprint one out of step with its own folder name. */
+  counter-reset: sprint -1;
   margin: 1.4rem 0 2.6rem;
 }
 
@@ -260,11 +281,6 @@
   box-shadow: var(--plc-shadow-sm);
   transition: transform .18s ease, box-shadow .18s ease, border-color .2s ease;
   overflow: hidden;
-}
-.plc-step:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--plc-shadow-md);
-  border-color: var(--plc-amber);
 }
 
 .plc-step::before {
@@ -303,25 +319,33 @@
   letter-spacing: 0.04em;
 }
 
-/* progress dot rail */
+/* Progress rail — width is driven by extra.js from the saved roadmap
+   progress. It used to run a decorative infinite animation, which flatly
+   contradicted the "your progress lives in the browser so the rail stays
+   accurate" tip next to it. */
 .plc-rail {
   position: relative;
   height: 6px;
-  margin: 0.4rem 0 2.2rem;
+  margin: 0.4rem 0 0.6rem;
   background: var(--plc-line);
   border-radius: 999px;
   overflow: hidden;
 }
 .plc-rail__fill {
   position: absolute;
-  inset: 0 60% 0 0;
+  inset: 0 100% 0 0;
   background: var(--plc-grad-warm);
   border-radius: 999px;
-  animation: plc-rail 6s ease-in-out infinite alternate;
+  transition: inset .45s ease;
 }
-@keyframes plc-rail {
-  from { inset: 0 80% 0 0; }
-  to   { inset: 0 10% 0 0; }
+.plc-rail__label {
+  display: block;
+  margin: 0 0 2rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--plc-ink-soft);
 }
 
 /* ============== TOOL / FEATURE GRID CARDS ================================= */
@@ -353,8 +377,6 @@
   background: var(--plc-amber);
   transition: width .25s ease;
 }
-.plc-card:hover { transform: translateY(-4px); box-shadow: var(--plc-shadow-md); }
-.plc-card:hover::before { width: 8px; }
 
 .plc-card--blue::before   { background: var(--plc-blue); }
 .plc-card--green::before  { background: var(--plc-green); }
@@ -396,12 +418,11 @@
   margin-top: 0.9rem;
   font-size: 0.85rem;
   font-weight: 700;
-  color: var(--plc-amber-deep);
+  color: var(--plc-cta);
   letter-spacing: 0.04em;
   text-transform: uppercase;
 }
 .plc-card__cta::after { content: "→"; transition: transform .2s ease; }
-.plc-card:hover .plc-card__cta::after { transform: translateX(4px); }
 
 /* ============== INFOGRAPHIC: HOW A PLC SCANS ============================== */
 .plc-flow {
@@ -515,7 +536,6 @@
   transition: background .15s ease, transform .1s ease;
 }
 [data-md-color-scheme="slate"] .plc-io__btn { background: #0b1220; color: var(--plc-ink); }
-.plc-io__btn:hover { background: var(--plc-amber); color: #1c1917; }
 .plc-io__btn:active { transform: translateY(1px); }
 .plc-io__btn.is-pressed { background: var(--plc-amber-deep); color: #fff; }
 
@@ -562,9 +582,85 @@
   background: rgba(0,0,0,0.25);
 }
 
-/* scroll-reveal */
-.plc-reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
-.plc-reveal.is-in { opacity: 1; transform: none; }
+/* ============== HOVER STATES — POINTER DEVICES ONLY ======================= */
+/* On touch screens a :hover rule latches after a tap and stays applied until
+   the user taps elsewhere, so lift/colour-change effects get stuck on the last
+   thing touched. Gate every decorative hover behind a real hovering pointer
+   and give touch users a :active / :focus-visible equivalent instead. */
+@media (hover: hover) and (pointer: fine) {
+  .plc-btn--primary:hover { transform: translateY(-2px); box-shadow: 0 14px 28px -10px rgba(0,0,0,0.5); }
+  .plc-btn--ghost:hover   { background: rgba(255,255,255,0.22); transform: translateY(-2px); }
+  .plc-stat:hover  { transform: translateY(-3px); box-shadow: var(--plc-shadow-md); }
+  .plc-step:hover  { transform: translateY(-3px); box-shadow: var(--plc-shadow-md); border-color: var(--plc-amber); }
+  .plc-card:hover  { transform: translateY(-4px); box-shadow: var(--plc-shadow-md); }
+  .plc-card:hover::before { width: 8px; }
+  .plc-card:hover .plc-card__cta::after { transform: translateX(4px); }
+  .plc-io__btn:hover { background: var(--plc-amber); color: #1c1917; }
+}
+
+/* Touch + keyboard equivalents. :active fires on tap and releases cleanly. */
+.plc-step:active,
+.plc-card:active,
+.plc-stat:active { transform: translateY(-1px); }
+
+.plc-btn:focus-visible,
+.plc-step:focus-visible,
+.plc-card:focus-visible,
+.plc-io__btn:focus-visible {
+  outline: 3px solid var(--plc-amber);
+  outline-offset: 2px;
+}
+
+/* ============== ROADMAP PROGRESS STATE ==================================== */
+/* Set by extra.js from localStorage. Without these rules marking a step
+   complete had no visible effect at all. */
+.plc-step.is-done {
+  border-color: var(--plc-green);
+  background: var(--plc-grad-card);
+}
+.plc-step.is-done::before {
+  content: "✓";
+  background: linear-gradient(135deg, #22c55e, #15803d);
+  font-size: 1rem;
+}
+.plc-step.is-done .plc-step__title { opacity: 0.72; }
+.plc-step.is-done .plc-step__title::after {
+  content: " · done";
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--plc-green);
+}
+
+/* Explicit tick control, so the feature is reachable without an Alt key. */
+.plc-step__check {
+  position: absolute;
+  right: 0.5rem; top: 0.5rem;
+  width: 1.75rem; height: 1.75rem;
+  display: grid; place-items: center;
+  padding: 0;
+  font-size: 0.9rem;
+  line-height: 1;
+  color: var(--plc-ink-soft);
+  background: transparent;
+  border: 1px solid var(--plc-line);
+  border-radius: 6px;
+  cursor: pointer;
+  z-index: 2;
+}
+.plc-step.is-done .plc-step__check { color: var(--plc-green); border-color: var(--plc-green); }
+.plc-step__check:focus-visible { outline: 3px solid var(--plc-amber); outline-offset: 2px; }
+
+/* Leave room for the tick so it never sits on the meta text. */
+.plc-step { padding-right: 2.6rem; }
+
+/* ============== SCROLL REVEAL ============================================= */
+/* Only hide content once JS has confirmed it can un-hide it. Without the
+   .plc-js gate, a blocked or failed script leaves most of the landing page
+   permanently invisible. */
+.plc-js .plc-reveal { opacity: 0; transform: translateY(14px); transition: opacity .5s ease, transform .5s ease; }
+.plc-js .plc-reveal.is-in { opacity: 1; transform: none; }
 
 /* Mermaid breathing room */
 .md-typeset .mermaid { margin: 1.2rem auto; }

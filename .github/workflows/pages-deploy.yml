@@ -47,7 +47,7 @@ jobs:
       # action.
       - name: Build site
         run: |
-          mkdocs build --config-file docs/mkdocs.yml
+          mkdocs build --strict --config-file docs/mkdocs.yml
           mv ../_site ./_site
 
       - name: Upload artifact

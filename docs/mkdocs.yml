@@ -113,6 +113,13 @@ exclude_docs: |
   /.venv/
   /docs/mkdocs.yml
   *.ipynb_checkpoints/
+  # Each interactive tool folder holds both a README.md (the GitHub landing
+  # page for that folder) and the index.html the tool actually is. MkDocs maps
+  # README.md -> index.html, so the two collide and the README loses. Excluding
+  # them explicitly keeps `--strict` clean and keeps the served page the tool
+  # itself; the READMEs still render on GitHub, and the pedagogy they carry
+  # ("Try this" walkthroughs) lives in the sprint pages.
+  /interactive-tools/*/README.md
 
 nav:
   - Home: README.md
@@ -156,3 +163,4 @@ nav:
   - Flashcards:
       - All sprints (Obsidian): flashcards/obsidian/all-sprints.md
   - Contributing: CONTRIBUTING.md
+  - Audit report: AUDIT-REPORT.md

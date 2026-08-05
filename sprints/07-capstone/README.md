@@ -52,7 +52,7 @@ flowchart TD
     S4[Step 4: RUN<br/>Modulate to setpoint<br/>Monitor all permissives] -->|PB_Stop| S5
     S4 -->|Any permissive fault| F1
     S5[Step 5: POST-PURGE<br/>Close gas valves<br/>Fan runs 60s] -->|T#60s elapsed| S0
-    F1[FAULT<br/>Close all valves<br/>Hold fan<br/>Sound alarm<br/>Lock out] -->|Manual reset ∧ fault cleared| S0
+    F1[FAULT / LOCKOUT<br/>Close all valves<br/>Fan OFF<br/>Sound alarm<br/>Manual reset only] -->|Manual reset ∧ fault cleared| S0
 
     style S0 fill:#94a3b8,color:#fff
     style S1 fill:#3b82f6,color:#fff
@@ -97,6 +97,12 @@ flowchart TD
 - The pre-purge and post-purge are not optional. Five air changes through the firebox is the standard.
 - Emergency stop is hardwired to the gas valves' shutoff coils — it does **not** rely on the PLC alone. The PLC is informed of the E-stop state but cannot override it.
 - Burner management systems in industry are usually IEC 61508 SIL 2 or SIL 3 certified. Your code is for portfolio purposes, not actual installation.
+- **Fan behaviour on lockout is a real design decision, not an oversight.** This
+  capstone drops the fan on lockout, matching [Lab 05](../../challenge-labs/lab-05-burner-sequence/README.md).
+  Some certified burner controllers instead run a supervised post-lockout purge.
+  Whichever you pick, say so explicitly in your `README.md` and justify it —
+  "the fan just kept running because I never wrote the branch" is the answer
+  that fails the review.
 
 ---
 
