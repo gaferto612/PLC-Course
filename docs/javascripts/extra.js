@@ -152,24 +152,50 @@
     rung.textContent = "Run := (Start OR Run) AND NOT Stop";
   }
 
+  /* ---------- Shared progress model ----------
+     The roadmap on the start page and the dashboard table read and write the
+     same store, so ticking a sprint in one place shows up in the other.
+     v1 held booleans (done / not done); v2 holds a status string so the
+     dashboard can express "in progress" too. v1 data is migrated on read. */
+  const PROGRESS_KEY = "plc-fasttrack-progress-v2";
+  const LEGACY_KEY = "plc-fasttrack-progress-v1";
+  const STATUSES = ["none", "progress", "done"];
+
+  function loadProgress() {
+    let raw = {};
+    try { raw = JSON.parse(localStorage.getItem(PROGRESS_KEY) || "null") || null; } catch (_) { raw = null; }
+    if (raw) return raw;
+    // Migrate the old boolean store rather than silently losing someone's ticks.
+    let legacy = {};
+    try { legacy = JSON.parse(localStorage.getItem(LEGACY_KEY) || "{}"); } catch (_) {}
+    const migrated = {};
+    Object.keys(legacy).forEach((k) => { if (legacy[k]) migrated[k] = "done"; });
+    return migrated;
+  }
+
+  function saveProgress(state) {
+    try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(state)); } catch (_) {}
+  }
+
+  function statusOf(state, id) {
+    return STATUSES.indexOf(state[id]) > 0 ? state[id] : "none";
+  }
+
   /* ---------- Progress tracker (localStorage) on roadmap ---------- */
   function initProgress() {
     const steps = document.querySelectorAll(".plc-step[data-sprint-id]");
     if (!steps.length) return;
-    const KEY = "plc-fasttrack-progress-v1";
-    let done = {};
-    try { done = JSON.parse(localStorage.getItem(KEY) || "{}"); } catch (_) {}
+    const done = loadProgress();
 
     const railFill = document.querySelector(".plc-rail__fill");
     const railLabel = document.querySelector(".plc-rail__label");
 
-    function save() {
-      try { localStorage.setItem(KEY, JSON.stringify(done)); } catch (_) {}
-    }
+    function save() { saveProgress(done); }
 
     function paintRail() {
       const total = steps.length;
-      const count = Array.prototype.filter.call(steps, (s) => done[s.dataset.sprintId]).length;
+      const count = Array.prototype.filter.call(
+        steps, (s) => statusOf(done, s.dataset.sprintId) === "done").length;
       if (railFill) railFill.style.inset = `0 ${100 - (count / total) * 100}% 0 0`;
       if (railLabel) {
         railLabel.textContent = count
@@ -179,26 +205,29 @@
     }
 
     function toggle(step, id) {
-      done[id] = !done[id];
-      step.classList.toggle("is-done", !!done[id]);
+      const isDone = statusOf(done, id) === "done";
+      if (isDone) delete done[id]; else done[id] = "done";
+      step.classList.toggle("is-done", !isDone);
       const check = step.querySelector(".plc-step__check");
       if (check) {
-        check.textContent = done[id] ? "✓" : "○";
-        check.setAttribute("aria-pressed", String(!!done[id]));
+        check.textContent = statusOf(done, id) === "done" ? "✓" : "○";
+        check.setAttribute("aria-pressed", String(statusOf(done, id) === "done"));
         check.setAttribute(
           "aria-label",
-          `${done[id] ? "Mark incomplete" : "Mark complete"}: ${
+          `${statusOf(done, id) === "done" ? "Mark incomplete" : "Mark complete"}: ${
             (step.querySelector(".plc-step__title") || {}).textContent || id
           }`
         );
       }
+      step.classList.remove("is-progress");
       save();
       paintRail();
     }
 
     steps.forEach((step) => {
       const id = step.dataset.sprintId;
-      if (done[id]) step.classList.add("is-done");
+      if (statusOf(done, id) === "done") step.classList.add("is-done");
+      else if (statusOf(done, id) === "progress") step.classList.add("is-progress");
 
       // A real, tappable control. Alt-click is a keyboard-only gesture and is
       // unreachable on a phone, which is where most of this course gets read.
@@ -206,11 +235,11 @@
         const check = document.createElement("button");
         check.type = "button";
         check.className = "plc-step__check";
-        check.textContent = done[id] ? "✓" : "○";
-        check.setAttribute("aria-pressed", String(!!done[id]));
+        check.textContent = statusOf(done, id) === "done" ? "✓" : "○";
+        check.setAttribute("aria-pressed", String(statusOf(done, id) === "done"));
         check.setAttribute(
           "aria-label",
-          `${done[id] ? "Mark incomplete" : "Mark complete"}: ${
+          `${statusOf(done, id) === "done" ? "Mark incomplete" : "Mark complete"}: ${
             (step.querySelector(".plc-step__title") || {}).textContent || id
           }`
         );
@@ -234,10 +263,75 @@
     paintRail();
   }
 
+  /* ---------- Progress dashboard table ---------- */
+  function initDashboard() {
+    const root = document.querySelector(".plc-dash");
+    if (!root) return;
+    const rows = root.querySelectorAll("tr[data-sprint-id]");
+    if (!rows.length) return;
+
+    const state = loadProgress();
+    const fill = root.querySelector(".plc-dash__fill");
+    const countEl = root.querySelector(".plc-dash__count");
+    const resetBtn = root.querySelector(".plc-dash__reset");
+
+    const LABEL = { none: "Not started", progress: "In progress", done: "Done" };
+    const ICON = { none: "⬜", progress: "🟡", done: "✅" };
+
+    function paintRow(row) {
+      const id = row.dataset.sprintId;
+      const s = statusOf(state, id);
+      const cell = row.querySelector(".plc-dash__status");
+      row.className = `is-${s}`;
+      const name = (row.querySelector("strong") || {}).textContent || id;
+      cell.innerHTML =
+        `<button type="button" class="plc-dash__btn" ` +
+        `aria-label="${name}: ${LABEL[s]}. Activate to change status.">` +
+        `<span aria-hidden="true">${ICON[s]}</span> ${LABEL[s]}</button>`;
+      cell.querySelector("button").addEventListener("click", () => {
+        const next = STATUSES[(STATUSES.indexOf(s) + 1) % STATUSES.length];
+        if (next === "none") delete state[id]; else state[id] = next;
+        saveProgress(state);
+        paintRow(row);
+        paintSummary();
+      });
+    }
+
+    function paintSummary() {
+      const total = rows.length;
+      let done = 0, prog = 0;
+      rows.forEach((r) => {
+        const s = statusOf(state, r.dataset.sprintId);
+        if (s === "done") done++;
+        else if (s === "progress") prog++;
+      });
+      if (fill) fill.style.width = `${(done / total) * 100}%`;
+      if (countEl) {
+        countEl.textContent = done === total
+          ? `All ${total} steps complete — go build something.`
+          : `${done} of ${total} complete` + (prog ? ` · ${prog} in progress` : "");
+      }
+    }
+
+    rows.forEach(paintRow);
+    paintSummary();
+
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        if (!window.confirm("Clear your saved progress for all steps?")) return;
+        Object.keys(state).forEach((k) => delete state[k]);
+        saveProgress(state);
+        rows.forEach(paintRow);
+        paintSummary();
+      });
+    }
+  }
+
   function init() {
     initReveal();
     initScanDemo();
     initProgress();
+    initDashboard();
   }
 
   /* Material's `navigation.instant` swaps page content over XHR, so

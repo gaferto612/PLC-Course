@@ -132,6 +132,7 @@ exclude_docs: |
 nav:
   - Home: README.md
   - Quick start: docs/index.md
+  - Progress dashboard: docs/progress.md
   - Sprints:
       - Sprint 0 — Orientation: sprints/00-orientation/README.md
       - Sprint 0 cheat sheet: sprints/00-orientation/cheatsheet.md
