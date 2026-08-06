@@ -1,3 +1,9 @@
+---
+title: Sprint 5 cheat sheet — timers, counters & data
+description: >-
+  The timer family with accurate TON-vs-TOF timing, counter done-bit rules including CTD at
+  zero, shift registers, analog scaling formulas and reusable ST patterns.
+---
 # Sprint 5 Cheat Sheet — Timers, Counters, Registers, Data
 
 ## ⏱️ Timer Family

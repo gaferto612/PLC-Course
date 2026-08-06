@@ -1,3 +1,9 @@
+---
+title: Manufacturer mapping — Siemens, Allen-Bradley, Mitsubishi
+description: >-
+  A Rosetta Stone for vendor documentation: language names, I/O addressing, memory areas,
+  timer and counter instructions, programming tools and fieldbus standards.
+---
 # Manufacturer Mapping
 
 Same concepts, different names. This table is your Rosetta Stone for moving between vendor documentation.

@@ -1,3 +1,9 @@
+---
+title: Sprint 6 — Program Design & Safety
+description: >-
+  Bolton Ch. 13–14: top-down design from spec to commissioning, IEC 60204-1 stop
+  categories, safety relays vs safety PLCs, fault diagnosis tooling and FMEA.
+---
 # Sprint 6 — Program Design, Safety & Fault Diagnosis
 
 > **Bolton chapters:** 13–14
@@ -53,3 +59,9 @@
 - [ ] Flashcards reviewed
 - [ ] Capstone scope drafted
 - [ ] Sprint Issue updated
+
+---
+
+## ➡️ Next
+
+Everything now points at the **[🏆 Capstone](../07-capstone/README.md)** — the burner start-up sequence, start to finish, as a portfolio piece.

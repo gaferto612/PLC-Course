@@ -1,14 +1,18 @@
+---
+title: Sprint 0 — Orientation
+description: >-
+  Set up for PLC-FastTrack: fork the repo, meet the five in-browser tools, and take the
+  20-question pre-assessment that tells you which sprints to dig into deepest.
+---
 # Sprint 0 — Orientation
 
-> Before the clock starts. Set up your tools, take the pre-assessment, and get your bearings.
+> **Bolton chapters:** Preface + Ch. 1 intro
+> **Time budget:** ~1 hour
+> **Core concept:** Before the clock starts — set up your tools, take the pre-assessment, and get your bearings.
 
 ---
 
-## ⏱️ Time Budget
-
-~1 hour
-
-## 🎯 Goals
+## 🎯 Sprint Goals
 
 By the end of Sprint 0 you should:
 
@@ -59,14 +63,17 @@ Use the `🏃 Sprint Progress Tracker` template — one Issue per sprint. This i
 
 ### 4. Install Anki (optional but recommended)
 
-Install [Anki](https://apps.ankiweb.net/). The course's flashcards live as
-markdown in `flashcards/obsidian/all-sprints.md`. Until the prebuilt
-`.apkg` ships, the simplest paths are:
+Install [Anki](https://apps.ankiweb.net/), then import the prebuilt deck:
+[`flashcards/anki/plc-fasttrack.apkg`](../../flashcards/anki/plc-fasttrack.apkg)
+— 56 cards across all six sprints, tagged so you can drill one sprint at a time
+with `tag:sprint-5`.
 
-- Open the markdown in Obsidian with the Spaced Repetition plugin, **or**
-- Paste the Q/A pairs into Anki's basic-card creator.
+Prefer Obsidian? Open
+[`flashcards/obsidian/all-sprints.md`](../../flashcards/obsidian/all-sprints.md)
+with the Spaced Repetition plugin instead — same cards, no conversion.
 
-See `flashcards/anki/README.md` for details.
+See [`flashcards/anki/README.md`](../../flashcards/anki/README.md) for how to
+rebuild the deck after editing cards.
 
 ---
 
@@ -89,6 +96,16 @@ The score tells you which sprints to dig into deepest:
 
 - Preface (pages ix–xii) — the book's own roadmap
 - Chapter 1 introduction (pages 1–6) — sets the stage for Sprint 1
+
+---
+
+## ✅ Definition of Done
+
+- [ ] Repo forked and cloned
+- [ ] Bolton's *Programmable Logic Controllers, 5th ed.* to hand
+- [ ] Pre-assessment taken and scored
+- [ ] Anki deck imported (or Obsidian set up)
+- [ ] Progress tracking chosen — the [dashboard](../../docs/progress.md), sprint Issues, or both
 
 ---
 

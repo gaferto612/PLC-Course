@@ -1,3 +1,9 @@
+---
+title: Sprint 6 cheat sheet — design & safety
+description: >-
+  The seven-stage design workflow, the I/O list template with fail-safe states, stop
+  categories, safety architecture tiers, fault-diagnosis tools and FMEA scoring.
+---
 # Sprint 6 Cheat Sheet — Design & Safety
 
 ## 🏗️ Top-Down Design Workflow

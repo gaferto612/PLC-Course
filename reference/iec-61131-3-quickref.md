@@ -1,3 +1,9 @@
+---
+title: IEC 61131-3 quick reference
+description: >-
+  The standard on one page: the five languages, elementary and derived data types, POU
+  kinds, ST operator precedence, control flow, standard function blocks and SFC qualifiers.
+---
 # IEC 61131-3 Quick Reference
 
 A handy one-page cheat sheet for the standard.

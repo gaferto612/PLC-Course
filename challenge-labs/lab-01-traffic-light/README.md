@@ -1,3 +1,9 @@
+---
+title: Lab 01 — Traffic light controller
+description: >-
+  Your first auto-graded Structured Text lab: drive a five-phase traffic light state
+  machine and its six lamp outputs from pre-computed timer flags.
+---
 # Lab 01 — Traffic Light Controller
 
 > **Sprint:** 1 — Architecture & I/O (with timer concepts previewed)

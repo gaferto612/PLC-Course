@@ -1,0 +1,39 @@
+name: 🔗 Link Check
+
+# `mkdocs build --strict` only validates links it can parse as Markdown. Links
+# written as raw HTML — the hero buttons, the roadmap cards, the progress
+# dashboard table — are invisible to it, and shipped broken twice before this
+# workflow existed. This checks the built site instead of the source.
+
+on:
+  pull_request:
+    paths:
+      - '**.md'
+      - 'docs/**'
+      - 'interactive-tools/**'
+      - '.github/workflows/link-check.yml'
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  links:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Install MkDocs Material
+        run: pip install mkdocs-material mkdocs-mermaid2-plugin
+
+      - name: Build site
+        run: |
+          mkdocs build --strict --config-file docs/mkdocs.yml
+          mv ../_site ./_site
+
+      - name: Check every internal link in the built site
+        run: python .github/scripts/check_links.py _site

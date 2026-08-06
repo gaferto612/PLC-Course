@@ -1,3 +1,9 @@
+---
+title: Sprint 1 cheat sheet — architecture & I/O
+description: >-
+  One page on PLC hardware blocks, the scan cycle, discrete vs analog signals, PNP/NPN
+  sourcing and sinking wiring, and common field devices.
+---
 # Sprint 1 Cheat Sheet — Architecture & I/O
 
 ## 🧱 The Five Core Blocks

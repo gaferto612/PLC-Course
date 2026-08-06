@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="Build and energize ladder rungs in the browser: nine presets covering all seven logic gates plus seal-in and set/reset latches, each with a live truth table. Sprint 3 companion." />
 <title>PLC-FastTrack — Ladder Playground</title>
 <style>
   :root {
@@ -204,6 +205,11 @@
     font-family: monospace;
     font-size: 11px;
   }
+  /* Rung power flow (.energized) and the coil variable's stored value
+     (.latched) are different facts — a latch coil can be powered while its
+     variable is reset by a later rung. Show both. */
+  .coil.latched { box-shadow: 0 0 0 2px var(--energized) inset; }
+  .coil.latched .label { color: var(--energized); font-weight: 700; }
 </style>
 </head>
 <body>
@@ -229,7 +235,7 @@
       <option value="xor">XOR gate</option>
       <option value="xnor">XNOR gate</option>
       <option value="seal-in">Seal-in latch (motor start/stop)</option>
-      <option value="sr">SR latch (set/reset)</option>
+      <option value="sr">Set/Reset latch (reset-dominant, RS)</option>
     </select>
     <br/><br/>
     <button class="primary" id="loadBtn">Load preset</button>
@@ -324,7 +330,7 @@ const presets = {
   },
   'seal-in': {
     name: 'Seal-in latch',
-    desc: 'Classic motor start/stop. START energizes MOTOR; the MOTOR contact in parallel "seals" it on. STOP (NC) breaks the rung. Click START once, release, then click STOP to drop out.',
+    desc: 'Classic motor start/stop. START energizes MOTOR; the MOTOR contact in parallel "seals" it on. Click START once, release — the coil holds — then click STOP to drop out. Note the toggles here are raw input BITS: STOP carries an NC instruction, so the rung breaks when the STOP bit goes high. On real hardware the button is wired NC and its bit sits high when un-pressed, which flips the symbol you would draw — see the Sprint 3 cheat sheet on field wiring vs. ladder instruction.',
     rungs: [{
       branches: [
         [{var:'START',no:true}],
@@ -337,8 +343,12 @@ const presets = {
     latched: ['MOTOR'],
   },
   'sr': {
-    name: 'SR latch (two rungs)',
-    desc: 'Two rungs use latch (L) and unlatch (U) coils. SET energizes Y; RESET drops it. Last rung wins on simultaneous activation — here RESET wins.',
+    name: 'Set/Reset latch — reset-dominant (RS)',
+    desc: 'Two rungs using latch (L) and unlatch (U) coils. SET energizes Y; RESET drops it. '
+        + 'Hold both at once and RESET wins, because it is the LAST rung and the last write in a '
+        + 'scan is the one that sticks. Careful: IEC 61131-3 names its function blocks the other '
+        + 'way round — the standard SR block is SET-dominant and RS is RESET-dominant, so this '
+        + 'rung pair behaves like an RS. Reorder the two rungs and it becomes an SR.',
     rungs: [
       { branches: [[{var:'SET',no:true}]], coil: 'Y', action: 'set' },
       { branches: [[{var:'RESET',no:true}]], coil: 'Y', action: 'reset' },
@@ -459,8 +469,16 @@ function renderRung(rung, st) {
   let coilSym = live ? '●' : '○';
   if (rung.action === 'set') coilSym = 'L';
   else if (rung.action === 'reset') coilSym = 'U';
-  const coilLive = live;
-  html += `<div class="coil${coilLive ? ' energized' : ''}"><div class="coil-symbol">${coilSym}</div><div class="label">${rung.coil}</div></div>`;
+
+  // `live` is this RUNG's power flow, which for a latch/unlatch coil is not the
+  // same thing as the coil variable's stored value: hold SET and RESET together
+  // and the L rung is powered while Y is actually reset by the later U rung.
+  // Show the stored bit alongside, or the latch demo tells you the opposite of
+  // what happened.
+  const stored = !!st[rung.coil];
+  const cls = `coil${live ? ' energized' : ''}${stored ? ' latched' : ''}`;
+  html += `<div class="${cls}"><div class="coil-symbol">${coilSym}</div>` +
+          `<div class="label">${rung.coil} = ${stored ? 1 : 0}</div></div>`;
   html += `<div class="rail-right"></div></div>`;
   return html;
 }
@@ -531,12 +549,17 @@ function renderTruthTable(preset) {
 }
 
 // ─── Wire-up ──────────────────────────────────────────────────────────────
-document.getElementById('loadBtn').addEventListener('click', () => {
+function loadPreset() {
   currentPreset = document.getElementById('preset').value;
   state = { ...FRESH_INPUTS, MOTOR: false, Y: false };
   rebuildToggles();
   render();
-});
+}
+
+// Selecting from the dropdown used to do nothing until the button was pressed,
+// which reads as a dead control. Apply on change; keep the button too.
+document.getElementById('loadBtn').addEventListener('click', loadPreset);
+document.getElementById('preset').addEventListener('change', loadPreset);
 
 rebuildToggles();
 render();

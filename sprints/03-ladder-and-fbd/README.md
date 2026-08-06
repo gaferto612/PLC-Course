@@ -1,3 +1,9 @@
+---
+title: Sprint 3 — Ladder & Function Block Diagrams
+description: >-
+  Bolton Ch. 5: write ladder rungs for all seven logic gates, build seal-in and SR latches,
+  avoid double-coiling, and choose between LD and FBD.
+---
 # Sprint 3 — Ladder Logic & Function Block Diagrams
 
 > **Bolton chapter:** 5
@@ -51,3 +57,9 @@
 - [ ] Lab 02 submitted (auto-grader green)
 - [ ] Flashcards reviewed
 - [ ] Sprint Issue updated
+
+---
+
+## ➡️ Next
+
+Once Lab 02 passes CI, head to **[Sprint 4: IEC 61131-3 Languages](../04-iec-61131-languages/README.md)**.

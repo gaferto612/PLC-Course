@@ -1,3 +1,9 @@
+---
+title: Lab 02 — Conveyor sort by height
+description: >-
+  Build a hand-rolled shift register with rising-edge detection to track tall boxes down a
+  conveyor and fire a reject solenoid at the right position.
+---
 # Lab 02 — Conveyor Sort by Height
 
 > **Sprint:** 3 — Ladder & FBD (uses early shift register concept previewed)

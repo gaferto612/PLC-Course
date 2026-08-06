@@ -1,3 +1,9 @@
+---
+title: Contributing to PLC-FastTrack
+description: >-
+  How to contribute challenge labs, manufacturer translations, flashcards and visuals to
+  PLC-FastTrack, including the Structured Text style guide and the PR checklist.
+---
 # Contributing to PLC-FastTrack
 
 First — thanks for considering a contribution. This course gets better when learners turn into teachers.

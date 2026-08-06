@@ -1,3 +1,9 @@
+---
+title: Flashcard bundle — all sprints
+description: >-
+  The complete PLC-FastTrack spaced-repetition deck covering all six sprints, in Obsidian
+  Spaced Repetition format and ready to import into Anki.
+---
 # PLC-FastTrack Flashcard Bundle (Obsidian Spaced-Repetition format)
 
 A consolidated set of flashcards covering all six sprints. Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki.

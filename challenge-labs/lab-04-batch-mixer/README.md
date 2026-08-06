@@ -1,3 +1,9 @@
+---
+title: Lab 04 — Batch mixer
+description: >-
+  A five-step batch recipe in Structured Text: dose water by flow, sugar by weight, run the
+  mixer on a timer, then drain — the Lab 03 pattern with more steps.
+---
 # Lab 04 — Batch Mixer (SFC)
 
 > **Sprint:** 5 — Timers, Counters, Registers (with SFC concepts from Sprint 4)

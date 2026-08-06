@@ -1,9 +1,12 @@
 ---
+title: PLC-FastTrack — start here
+description: >-
+  Become a PLC engineer in six sprints. Interactive roadmap, in-browser PLC simulators, a
+  live scan-cycle demo and auto-graded Structured Text labs based on Bolton.
 hide:
   - navigation
   - toc
 ---
-
 <div class="plc-hero" markdown="0">
   <div class="plc-hero__inner">
     <span class="plc-hero__eyebrow"><span class="plc-dot"></span> RUN MODE · LIVE COURSE</span>
@@ -18,8 +21,8 @@ hide:
 
 <div class="plc-stats plc-reveal" markdown="0">
   <div class="plc-stat plc-stat--blue">
-    <span class="plc-stat__num" data-count="7">0</span>
-    <span class="plc-stat__label">Sprints + Capstone</span>
+    <span class="plc-stat__num" data-count="8">0</span>
+    <span class="plc-stat__label">Steps · Sprint 0 → Capstone</span>
   </div>
   <div class="plc-stat plc-stat--amber">
     <span class="plc-stat__num" data-count="6">0</span>

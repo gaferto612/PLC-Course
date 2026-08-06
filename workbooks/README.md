@@ -1,3 +1,9 @@
+---
+title: Workbooks
+description: >-
+  Six Jupyter notebooks tied to the sprints — I/O mapping, number systems, ladder
+  translation, ST vs IL, timer state machines and a safety FMEA.
+---
 # Workbooks
 
 This folder will hold Jupyter notebooks for hands-on exercises tied to each sprint:

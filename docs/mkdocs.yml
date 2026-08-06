@@ -43,6 +43,10 @@ theme:
     - content.code.copy
     - content.code.annotate
     - content.tabs.link
+    # edit_uri alone is not enough in Material 9 — without these two actions no
+    # "Edit this page" / "View source" control is rendered at all.
+    - content.action.edit
+    - content.action.view
     - search.highlight
     - search.suggest
     - search.share
@@ -95,7 +99,6 @@ markdown_extensions:
 # Files outside of the explicit nav are still built (handy for cross-links from
 # sprint READMEs into the lab folders) but are excluded from the top-level nav.
 not_in_nav: |
-  /CONTRIBUTING.md
   /workbooks/README.md
   /flashcards/anki/README.md
 
@@ -112,6 +115,10 @@ exclude_docs: |
   /.github/
   /.venv/
   /docs/mkdocs.yml
+  # Agent instructions for this repo — not course content. It was being
+  # published and indexed by search, and it was the only page sharing the
+  # generic site description with the home page.
+  /CLAUDE.md
   *.ipynb_checkpoints/
   # Each interactive tool folder holds both a README.md (the GitHub landing
   # page for that folder) and the index.html the tool actually is. MkDocs maps
@@ -124,6 +131,7 @@ exclude_docs: |
 nav:
   - Home: README.md
   - Quick start: docs/index.md
+  - Progress dashboard: docs/progress.md
   - Sprints:
       - Sprint 0 — Orientation: sprints/00-orientation/README.md
       - Sprint 0 cheat sheet: sprints/00-orientation/cheatsheet.md

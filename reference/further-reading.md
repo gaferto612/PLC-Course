@@ -1,3 +1,9 @@
+---
+title: Further reading
+description: >-
+  Books, standards, vendor documentation and communities to continue with after
+  PLC-FastTrack, organised by topic.
+---
 # Further Reading
 
 Books, standards, and online resources to take you beyond Bolton.

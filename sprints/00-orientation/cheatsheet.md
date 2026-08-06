@@ -1,3 +1,9 @@
+---
+title: Sprint 0 cheat sheet — course map
+description: >-
+  The six pillars of the course and the mental model behind every PLC: a deterministic loop
+  that reads inputs, runs your program, writes outputs and repeats.
+---
 # Orientation Cheat Sheet
 
 A one-page map of what you're about to learn.

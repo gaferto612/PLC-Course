@@ -1,3 +1,9 @@
+---
+title: Lab 03 — Tank fill and drain
+description: >-
+  A four-phase tank cycle driven by analog level thresholds, with a hold timer and an abort
+  branch that must out-rank every normal transition.
+---
 # Lab 03 — Tank Fill/Drain with Level Control
 
 > **Sprint:** 5 — Timers, Counters, Registers

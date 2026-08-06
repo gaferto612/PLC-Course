@@ -1,3 +1,9 @@
+---
+title: Sprint 5 — Timers, Counters & Registers
+description: >-
+  Bolton Ch. 7–12: TON, TOF, TP and retentive timers, CTU/CTD/CTUD counters, shift
+  registers, jumps and subroutines, and data handling with MOV and comparisons.
+---
 # Sprint 5 — Timers, Counters, Shift Registers, Data Handling
 
 > **Bolton chapters:** 7–12
@@ -59,3 +65,9 @@ This is the longest reading load in the course. Pace it across the whole week.
 - [ ] Lab 03 + Lab 04 submitted (auto-grader green)
 - [ ] Flashcards reviewed
 - [ ] Sprint Issue updated
+
+---
+
+## ➡️ Next
+
+Once Labs 03 and 04 pass CI, head to **[Sprint 6: Design & Safety](../06-program-design-and-safety/README.md)**.

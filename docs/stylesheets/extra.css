@@ -684,3 +684,117 @@
   .plc-rail__fill { animation: none; }
   .plc-reveal { opacity: 1; transform: none; transition: none; }
 }
+
+/* ============== PROGRESS DASHBOARD ======================================== */
+.plc-dash__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 1rem;
+  margin: 1.2rem 0 1rem;
+}
+.plc-dash__bar {
+  flex: 1 1 220px;
+  min-width: 160px;
+  height: 8px;
+  background: var(--plc-line);
+  border-radius: 999px;
+  overflow: hidden;
+}
+.plc-dash__fill {
+  display: block;
+  width: 0;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--plc-green), #4ade80);
+  transition: width .4s ease;
+}
+.plc-dash__count {
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--plc-ink-soft);
+}
+.plc-dash__reset {
+  padding: 0.35rem 0.8rem;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--plc-ink-soft);
+  background: transparent;
+  border: 1px solid var(--plc-line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.plc-dash__reset:focus-visible { outline: 3px solid var(--plc-amber); outline-offset: 2px; }
+
+.plc-dash__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+.plc-dash__table th,
+.plc-dash__table td {
+  padding: 0.6rem 0.7rem;
+  text-align: left;
+  vertical-align: top;
+  border-bottom: 1px solid var(--plc-line);
+}
+.plc-dash__table th {
+  background: var(--plc-grad-cool);
+  color: #fff;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  white-space: nowrap;
+}
+.plc-dash__table th:first-child { border-top-left-radius: 10px; }
+.plc-dash__table th:last-child  { border-top-right-radius: 10px; }
+.plc-dash__table tr.is-done    { background: rgba(22, 163, 74, 0.08); }
+.plc-dash__table tr.is-progress{ background: rgba(245, 158, 11, 0.10); }
+.plc-dash__table td a { text-decoration: none; }
+.plc-dash__table td a:hover { text-decoration: underline; }
+
+.plc-dash__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  width: 100%;
+  padding: 0.35rem 0.6rem;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.78rem;
+  white-space: nowrap;
+  color: var(--plc-ink);
+  background: var(--plc-grad-card);
+  border: 1px solid var(--plc-line);
+  border-radius: 999px;
+  cursor: pointer;
+}
+.plc-dash__btn:focus-visible { outline: 3px solid var(--plc-amber); outline-offset: 2px; }
+tr.is-done     .plc-dash__btn { border-color: var(--plc-green); }
+tr.is-progress .plc-dash__btn { border-color: var(--plc-amber); }
+
+/* The roadmap cards on the start page show the in-progress state too. */
+.plc-step.is-progress { border-color: var(--plc-amber); }
+.plc-step.is-progress::before {
+  content: "…";
+  background: linear-gradient(135deg, #f59e0b, #d97706);
+}
+
+/* Below ~700px a five-column table cannot stay readable, so each row becomes
+   a stacked card with the header text supplied by data-label. */
+@media (max-width: 700px) {
+  .plc-dash__table thead { display: none; }
+  .plc-dash__table, .plc-dash__table tbody, .plc-dash__table tr, .plc-dash__table td { display: block; width: 100%; }
+  .plc-dash__table tr {
+    margin-bottom: 0.9rem;
+    border: 1px solid var(--plc-line);
+    border-radius: var(--plc-radius);
+    overflow: hidden;
+  }
+  .plc-dash__table td { border-bottom: 0; padding: 0.45rem 0.8rem; }
+  .plc-dash__table td:first-child { padding-top: 0.8rem; }
+  .plc-dash__table td:last-child  { padding-bottom: 0.8rem; }
+  .plc-dash__btn { width: auto; }
+}
