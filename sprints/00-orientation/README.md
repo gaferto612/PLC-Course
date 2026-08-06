@@ -65,14 +65,17 @@ Use the `🏃 Sprint Progress Tracker` template — one Issue per sprint. This i
 
 ### 4. Install Anki (optional but recommended)
 
-Install [Anki](https://apps.ankiweb.net/). The course's flashcards live as
-markdown in `flashcards/obsidian/all-sprints.md`. Until the prebuilt
-`.apkg` ships, the simplest paths are:
+Install [Anki](https://apps.ankiweb.net/), then import the prebuilt deck:
+[`flashcards/anki/plc-fasttrack.apkg`](../../flashcards/anki/plc-fasttrack.apkg)
+— 56 cards across all six sprints, tagged so you can drill one sprint at a time
+with `tag:sprint-5`.
 
-- Open the markdown in Obsidian with the Spaced Repetition plugin, **or**
-- Paste the Q/A pairs into Anki's basic-card creator.
+Prefer Obsidian? Open
+[`flashcards/obsidian/all-sprints.md`](../../flashcards/obsidian/all-sprints.md)
+with the Spaced Repetition plugin instead — same cards, no conversion.
 
-See `flashcards/anki/README.md` for details.
+See [`flashcards/anki/README.md`](../../flashcards/anki/README.md) for how to
+rebuild the deck after editing cards.
 
 ---
 
