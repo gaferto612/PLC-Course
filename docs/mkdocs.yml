@@ -99,7 +99,6 @@ markdown_extensions:
 # Files outside of the explicit nav are still built (handy for cross-links from
 # sprint READMEs into the lab folders) but are excluded from the top-level nav.
 not_in_nav: |
-  /CONTRIBUTING.md
   /workbooks/README.md
   /flashcards/anki/README.md
 
