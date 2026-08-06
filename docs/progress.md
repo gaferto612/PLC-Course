@@ -36,89 +36,89 @@ same data, so ticking one updates the other.
     <tbody>
       <tr data-sprint-id="s0">
         <td class="plc-dash__status"></td>
-        <td><a href="../sprints/00-orientation/"><strong>0 · Orientation</strong></a></td>
+        <td><a href="../../sprints/00-orientation/"><strong>0 · Orientation</strong></a></td>
         <td>—</td>
         <td>~1 h</td>
         <td>
-          <a href="../sprints/00-orientation/cheatsheet/">Cheat sheet</a> ·
-          <a href="../sprints/00-orientation/pre-assessment/">Pre-assessment</a>
+          <a href="../../sprints/00-orientation/cheatsheet/">Cheat sheet</a> ·
+          <a href="../../sprints/00-orientation/pre-assessment/">Pre-assessment</a>
         </td>
       </tr>
       <tr data-sprint-id="s1">
         <td class="plc-dash__status"></td>
-        <td><a href="../sprints/01-architecture-and-io/"><strong>1 · Architecture &amp; I/O</strong></a></td>
+        <td><a href="../../sprints/01-architecture-and-io/"><strong>1 · Architecture &amp; I/O</strong></a></td>
         <td>Ch. 1–2</td>
         <td>5–7 h</td>
         <td>
-          <a href="../sprints/01-architecture-and-io/cheatsheet/">Cheat sheet</a> ·
-          <a href="../sprints/01-architecture-and-io/flashcards/">Flashcards</a> ·
-          <a href="../interactive-tools/scan-cycle-visualizer/index.html">Scan visualizer</a> ·
-          <a href="../challenge-labs/lab-01-traffic-light/">Lab 01</a>
+          <a href="../../sprints/01-architecture-and-io/cheatsheet/">Cheat sheet</a> ·
+          <a href="../../sprints/01-architecture-and-io/flashcards/">Flashcards</a> ·
+          <a href="../../interactive-tools/scan-cycle-visualizer/index.html">Scan visualizer</a> ·
+          <a href="../../challenge-labs/lab-01-traffic-light/">Lab 01</a>
         </td>
       </tr>
       <tr data-sprint-id="s2">
         <td class="plc-dash__status"></td>
-        <td><a href="../sprints/02-digital-foundations/"><strong>2 · Digital Foundations</strong></a></td>
+        <td><a href="../../sprints/02-digital-foundations/"><strong>2 · Digital Foundations</strong></a></td>
         <td>Ch. 3–4</td>
         <td>5–7 h</td>
         <td>
-          <a href="../sprints/02-digital-foundations/cheatsheet/">Cheat sheet</a> ·
-          <a href="../interactive-tools/number-converter/index.html">Number converter</a>
+          <a href="../../sprints/02-digital-foundations/cheatsheet/">Cheat sheet</a> ·
+          <a href="../../interactive-tools/number-converter/index.html">Number converter</a>
         </td>
       </tr>
       <tr data-sprint-id="s3">
         <td class="plc-dash__status"></td>
-        <td><a href="../sprints/03-ladder-and-fbd/"><strong>3 · Ladder &amp; FBD</strong></a></td>
+        <td><a href="../../sprints/03-ladder-and-fbd/"><strong>3 · Ladder &amp; FBD</strong></a></td>
         <td>Ch. 5</td>
         <td>6–8 h</td>
         <td>
-          <a href="../sprints/03-ladder-and-fbd/cheatsheet/">Cheat sheet</a> ·
-          <a href="../interactive-tools/ladder-simulator/index.html">Ladder playground</a> ·
-          <a href="../challenge-labs/lab-02-conveyor-sort/">Lab 02</a>
+          <a href="../../sprints/03-ladder-and-fbd/cheatsheet/">Cheat sheet</a> ·
+          <a href="../../interactive-tools/ladder-simulator/index.html">Ladder playground</a> ·
+          <a href="../../challenge-labs/lab-02-conveyor-sort/">Lab 02</a>
         </td>
       </tr>
       <tr data-sprint-id="s4">
         <td class="plc-dash__status"></td>
-        <td><a href="../sprints/04-iec-61131-languages/"><strong>4 · IEC 61131-3 Languages</strong></a></td>
+        <td><a href="../../sprints/04-iec-61131-languages/"><strong>4 · IEC 61131-3 Languages</strong></a></td>
         <td>Ch. 6</td>
         <td>6–8 h</td>
         <td>
-          <a href="../sprints/04-iec-61131-languages/cheatsheet/">Cheat sheet</a> ·
-          <a href="../reference/iec-61131-3-quickref/">Quick reference</a> ·
-          <a href="../interactive-tools/car-factory-simulator/index.html">Factory sim</a>
+          <a href="../../sprints/04-iec-61131-languages/cheatsheet/">Cheat sheet</a> ·
+          <a href="../../reference/iec-61131-3-quickref/">Quick reference</a> ·
+          <a href="../../interactive-tools/car-factory-simulator/index.html">Factory sim</a>
         </td>
       </tr>
       <tr data-sprint-id="s5">
         <td class="plc-dash__status"></td>
-        <td><a href="../sprints/05-timers-counters-registers/"><strong>5 · Timers, Counters, Registers</strong></a></td>
+        <td><a href="../../sprints/05-timers-counters-registers/"><strong>5 · Timers, Counters, Registers</strong></a></td>
         <td>Ch. 7–12</td>
         <td>7–9 h</td>
         <td>
-          <a href="../sprints/05-timers-counters-registers/cheatsheet/">Cheat sheet</a> ·
-          <a href="../interactive-tools/timer-counter-playground/index.html">Timer playground</a> ·
-          <a href="../challenge-labs/lab-03-tank-fill-drain/">Lab 03</a> ·
-          <a href="../challenge-labs/lab-04-batch-mixer/">Lab 04</a>
+          <a href="../../sprints/05-timers-counters-registers/cheatsheet/">Cheat sheet</a> ·
+          <a href="../../interactive-tools/timer-counter-playground/index.html">Timer playground</a> ·
+          <a href="../../challenge-labs/lab-03-tank-fill-drain/">Lab 03</a> ·
+          <a href="../../challenge-labs/lab-04-batch-mixer/">Lab 04</a>
         </td>
       </tr>
       <tr data-sprint-id="s6">
         <td class="plc-dash__status"></td>
-        <td><a href="../sprints/06-program-design-and-safety/"><strong>6 · Design &amp; Safety</strong></a></td>
+        <td><a href="../../sprints/06-program-design-and-safety/"><strong>6 · Design &amp; Safety</strong></a></td>
         <td>Ch. 13–14</td>
         <td>7–9 h</td>
         <td>
-          <a href="../sprints/06-program-design-and-safety/cheatsheet/">Cheat sheet</a> ·
-          <a href="../challenge-labs/lab-05-burner-sequence/">Lab 05</a> ·
-          <a href="../challenge-labs/lab-06-emergency-stop/">Lab 06</a>
+          <a href="../../sprints/06-program-design-and-safety/cheatsheet/">Cheat sheet</a> ·
+          <a href="../../challenge-labs/lab-05-burner-sequence/">Lab 05</a> ·
+          <a href="../../challenge-labs/lab-06-emergency-stop/">Lab 06</a>
         </td>
       </tr>
       <tr data-sprint-id="cap">
         <td class="plc-dash__status"></td>
-        <td><a href="../sprints/07-capstone/"><strong>🏆 Capstone — Burner Sequence</strong></a></td>
+        <td><a href="../../sprints/07-capstone/"><strong>🏆 Capstone — Burner Sequence</strong></a></td>
         <td>Synthesis</td>
         <td>10 h+</td>
         <td>
-          <a href="../reference/glossary/">Glossary</a> ·
-          <a href="../reference/manufacturer-mapping/">Manufacturer mapping</a>
+          <a href="../../reference/glossary/">Glossary</a> ·
+          <a href="../../reference/manufacturer-mapping/">Manufacturer mapping</a>
         </td>
       </tr>
     </tbody>
