@@ -58,3 +58,9 @@ description: >-
 - [ ] Decision-tree exercise documented
 - [ ] Flashcards reviewed
 - [ ] Sprint Issue updated
+
+---
+
+## ➡️ Next
+
+With all five languages in hand, head to **[Sprint 5: Timers, Counters, Registers](../05-timers-counters-registers/README.md)**.

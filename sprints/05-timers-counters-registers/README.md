@@ -65,3 +65,9 @@ This is the longest reading load in the course. Pace it across the whole week.
 - [ ] Lab 03 + Lab 04 submitted (auto-grader green)
 - [ ] Flashcards reviewed
 - [ ] Sprint Issue updated
+
+---
+
+## ➡️ Next
+
+Once Labs 03 and 04 pass CI, head to **[Sprint 6: Design & Safety](../06-program-design-and-safety/README.md)**.

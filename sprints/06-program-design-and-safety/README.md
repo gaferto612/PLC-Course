@@ -59,3 +59,9 @@ description: >-
 - [ ] Flashcards reviewed
 - [ ] Capstone scope drafted
 - [ ] Sprint Issue updated
+
+---
+
+## ➡️ Next
+
+Everything now points at the **[🏆 Capstone](../07-capstone/README.md)** — the burner start-up sequence, start to finish, as a portfolio piece.

@@ -25,7 +25,7 @@ By the end of this week you will be able to:
 
 ---
 
-## 📚 What to Read in Bolton
+## 📚 Bolton Reading
 
 | Section | Pages | Why |
 |---------|-------|-----|
@@ -37,7 +37,7 @@ You'll come back to Ch. 4 in Sprint 2 for the digital details.
 
 ---
 
-## 🗂️ Sprint Materials
+## 🗂️ Materials
 
 - 📄 **[Cheat sheet](cheatsheet.md)** — one-page distillation
 - 🧮 **[Workbook](../../workbooks/01-io-mapping.ipynb)** — map 10 devices, classify each

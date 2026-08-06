@@ -7,6 +7,7 @@ description: >-
 # 🏆 Capstone — Industrial Boiler Burner Start-Up Sequence
 
 > **Bridges:** Sprints 4 (SFC), 5 (timers), 6 (safety) — and is directly applicable to real-world burner management systems and kedelpasser-style industrial training.
+> **Time budget:** 10 hours+ — deliberately open-ended; this is a portfolio piece, not a timed exercise.
 
 ---
 

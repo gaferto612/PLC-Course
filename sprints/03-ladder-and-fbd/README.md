@@ -57,3 +57,9 @@ description: >-
 - [ ] Lab 02 submitted (auto-grader green)
 - [ ] Flashcards reviewed
 - [ ] Sprint Issue updated
+
+---
+
+## ➡️ Next
+
+Once Lab 02 passes CI, head to **[Sprint 4: IEC 61131-3 Languages](../04-iec-61131-languages/README.md)**.

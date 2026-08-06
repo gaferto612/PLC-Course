@@ -6,15 +6,13 @@ description: >-
 ---
 # Sprint 0 — Orientation
 
-> Before the clock starts. Set up your tools, take the pre-assessment, and get your bearings.
+> **Bolton chapters:** Preface + Ch. 1 intro
+> **Time budget:** ~1 hour
+> **Core concept:** Before the clock starts — set up your tools, take the pre-assessment, and get your bearings.
 
 ---
 
-## ⏱️ Time Budget
-
-~1 hour
-
-## 🎯 Goals
+## 🎯 Sprint Goals
 
 By the end of Sprint 0 you should:
 
@@ -98,6 +96,16 @@ The score tells you which sprints to dig into deepest:
 
 - Preface (pages ix–xii) — the book's own roadmap
 - Chapter 1 introduction (pages 1–6) — sets the stage for Sprint 1
+
+---
+
+## ✅ Definition of Done
+
+- [ ] Repo forked and cloned
+- [ ] Bolton's *Programmable Logic Controllers, 5th ed.* to hand
+- [ ] Pre-assessment taken and scored
+- [ ] Anki deck imported (or Obsidian set up)
+- [ ] Progress tracking chosen — the [dashboard](../../docs/progress.md), sprint Issues, or both
 
 ---
 

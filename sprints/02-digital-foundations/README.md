@@ -56,3 +56,9 @@ description: >-
 - [ ] Mapped 5 example I/O addresses across Siemens / Allen-Bradley / Mitsubishi
 - [ ] Flashcards reviewed
 - [ ] Sprint Issue updated
+
+---
+
+## ➡️ Next
+
+With the number systems solid, head to **[Sprint 3: Ladder & FBD](../03-ladder-and-fbd/README.md)**.
