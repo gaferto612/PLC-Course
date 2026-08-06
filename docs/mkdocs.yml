@@ -43,6 +43,10 @@ theme:
     - content.code.copy
     - content.code.annotate
     - content.tabs.link
+    # edit_uri alone is not enough in Material 9 — without these two actions no
+    # "Edit this page" / "View source" control is rendered at all.
+    - content.action.edit
+    - content.action.view
     - search.highlight
     - search.suggest
     - search.share
