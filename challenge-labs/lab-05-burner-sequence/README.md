@@ -1,3 +1,9 @@
+---
+title: Lab 05 — Boiler burner start-up sequence
+description: >-
+  Implement purge, pilot trial-for-ignition, main flame and post-purge with a latching
+  lockout that only a deliberate reset clears. The dry run for the capstone.
+---
 # Lab 05 — Boiler Burner Start-Up Sequence
 
 > **Sprint:** 6 — Design & Safety (preview of Capstone)

@@ -1,3 +1,9 @@
+---
+title: Sprint 1 flashcards
+description: >-
+  Ten spaced-repetition cards on the PLC scan cycle, hardware blocks, sourcing vs sinking
+  sensors, 4–20 mA signalling and scan-time effects.
+---
 # Sprint 1 Flashcards
 
 Format: Obsidian Spaced-Repetition plugin. Question on top, `?` separator, answer below.

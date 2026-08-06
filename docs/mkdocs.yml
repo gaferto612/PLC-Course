@@ -112,6 +112,10 @@ exclude_docs: |
   /.github/
   /.venv/
   /docs/mkdocs.yml
+  # Agent instructions for this repo — not course content. It was being
+  # published and indexed by search, and it was the only page sharing the
+  # generic site description with the home page.
+  /CLAUDE.md
   *.ipynb_checkpoints/
   # Each interactive tool folder holds both a README.md (the GitHub landing
   # page for that folder) and the index.html the tool actually is. MkDocs maps

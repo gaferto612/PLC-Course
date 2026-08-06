@@ -1,3 +1,9 @@
+---
+title: Sprint 4 — IL, ST and SFC
+description: >-
+  Bolton Ch. 6: read Instruction List, write Structured Text, build Sequential Function
+  Charts, and pick the right IEC 61131-3 language for each part of a program.
+---
 # Sprint 4 — The Other Four IEC 61131-3 Languages
 
 > **Bolton chapter:** 6

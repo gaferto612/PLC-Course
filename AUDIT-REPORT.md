@@ -1,3 +1,10 @@
+---
+title: Content & design audit
+description: >-
+  Findings from a full audit of PLC-FastTrack: technical corrections, lab spec/grader
+  mismatches, accessibility contrast failures and responsive layout defects, each with its
+  fix.
+---
 # PLC-FastTrack — Content & Design Audit
 
 Full audit of `gaferto612/PLC-Course`, covering every sprint page, cheat sheet,

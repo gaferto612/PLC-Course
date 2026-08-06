@@ -1,3 +1,9 @@
+---
+title: Sprint 4 cheat sheet — IEC 61131-3 languages
+description: >-
+  All five IEC 61131-3 languages compared, Structured Text syntax and operators, SFC steps
+  and action qualifiers, plus the Siemens KOP/FUP/SCL/GRAPH/AWL translation crib.
+---
 # Sprint 4 Cheat Sheet — IL, ST, SFC
 
 ## 📜 The Five IEC 61131-3 Languages

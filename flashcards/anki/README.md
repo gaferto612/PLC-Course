@@ -1,3 +1,8 @@
+---
+title: Anki deck
+description: >-
+  How to build and import the PLC-FastTrack Anki deck from the Obsidian flashcard source.
+---
 # Anki Deck
 
 The full Anki package (`plc-fasttrack.apkg`) is generated from the Obsidian markdown source in `../obsidian/all-sprints.md`.

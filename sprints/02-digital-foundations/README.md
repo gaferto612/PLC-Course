@@ -1,3 +1,9 @@
+---
+title: Sprint 2 — Digital Foundations
+description: >-
+  Bolton Ch. 3–4: convert fluently between denary, binary, octal, hex and BCD, handle two's
+  complement, and read I/O addressing across Siemens, Allen-Bradley and Mitsubishi.
+---
 # Sprint 2 — Digital Foundations & Number Systems
 
 > **Bolton chapters:** 3–4

@@ -1,3 +1,9 @@
+---
+title: Lab 06 — Emergency stop with safety relay
+description: >-
+  PLC-side logic for an IEC 60204-1 Category 1 controlled stop: hold drive power through
+  deceleration, then drop the permit — and refuse to restart until it is safe.
+---
 # Lab 06 — Emergency Stop with Safety Relay (Cat 1 Stop)
 
 > **Sprint:** 6 — Design & Safety

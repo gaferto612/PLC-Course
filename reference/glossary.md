@@ -1,3 +1,9 @@
+---
+title: Glossary of PLC terms
+description: >-
+  Plain-English definitions of the PLC and IEC 61131-3 vocabulary used across the course,
+  from accumulator and BCD through permissive, RPN and trial-for-ignition.
+---
 # Glossary
 
 A working glossary for PLC-FastTrack. Add terms as you encounter them in Bolton.

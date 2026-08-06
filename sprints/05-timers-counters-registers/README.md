@@ -1,3 +1,9 @@
+---
+title: Sprint 5 — Timers, Counters & Registers
+description: >-
+  Bolton Ch. 7–12: TON, TOF, TP and retentive timers, CTU/CTD/CTUD counters, shift
+  registers, jumps and subroutines, and data handling with MOV and comparisons.
+---
 # Sprint 5 — Timers, Counters, Shift Registers, Data Handling
 
 > **Bolton chapters:** 7–12

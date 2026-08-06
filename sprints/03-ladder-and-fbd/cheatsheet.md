@@ -1,3 +1,9 @@
+---
+title: Sprint 3 cheat sheet — ladder & FBD
+description: >-
+  Ladder symbols, the seven logic gates as rungs, seal-in and SR latching, why field wiring
+  and ladder instruction symbols differ, and the top five ladder bugs.
+---
 # Sprint 3 Cheat Sheet — Ladder & FBD
 
 ## 🪜 Ladder Symbols

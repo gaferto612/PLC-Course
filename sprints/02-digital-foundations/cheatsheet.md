@@ -1,3 +1,9 @@
+---
+title: Sprint 2 cheat sheet — number systems
+description: >-
+  Binary, octal, hex and BCD side by side, two's complement, PLC word sizes, the octal
+  addressing trap, and mass vs continuous I/O update strategies.
+---
 # Sprint 2 Cheat Sheet — Digital Foundations
 
 ## 🔢 The Four Number Systems

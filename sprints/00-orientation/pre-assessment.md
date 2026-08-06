@@ -1,3 +1,9 @@
+---
+title: Sprint 0 — pre-assessment
+description: >-
+  Twenty questions covering PLC architecture, I/O, number systems, ladder logic, timers and
+  safety. Score yourself to find out where to focus.
+---
 # Pre-Assessment
 
 20 questions. Don't look anything up. Score yourself honestly.

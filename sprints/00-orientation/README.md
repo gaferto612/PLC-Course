@@ -1,3 +1,9 @@
+---
+title: Sprint 0 — Orientation
+description: >-
+  Set up for PLC-FastTrack: fork the repo, meet the five in-browser tools, and take the
+  20-question pre-assessment that tells you which sprints to dig into deepest.
+---
 # Sprint 0 — Orientation
 
 > Before the clock starts. Set up your tools, take the pre-assessment, and get your bearings.

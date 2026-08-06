@@ -1,3 +1,9 @@
+---
+title: Sprint 1 — Architecture & I/O
+description: >-
+  Bolton Ch. 1–2: the five hardware blocks of a PLC, the four-phase scan cycle, discrete vs
+  analog I/O, sourcing and sinking sensors, and why a 5 ms pulse can vanish.
+---
 # Sprint 1 — Architecture & I/O Reality
 
 > **Bolton chapters:** 1–2
