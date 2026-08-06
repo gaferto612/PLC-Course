@@ -323,8 +323,45 @@ def exec_stmts(stmts, env):
                 exec_stmts(stmt.else_body, env)
 
 
+class STSyntaxError(Exception):
+    """Raised for source the grader can parse past but that is clearly wrong.
+
+    The parser is deliberately forgiving — it skips what it does not recognise —
+    so a truncated or mistyped file used to grade as "every expected value came
+    back None" across every case. That tells a learner nothing. These checks
+    turn the common structural mistakes into one clear message instead.
+    """
+
+
+def check_syntax(tokens):
+    depth = 0
+    for kind, val in tokens:
+        if kind != "KW":
+            continue
+        if val == "IF":
+            depth += 1
+        elif val == "END_IF":
+            depth -= 1
+            if depth < 0:
+                raise STSyntaxError("END_IF without a matching IF")
+    if depth > 0:
+        raise STSyntaxError(
+            f"{depth} IF block(s) never closed — every IF needs a matching END_IF"
+        )
+
+    # `X := ;` and a trailing `X :=` with nothing after it.
+    for i, (kind, val) in enumerate(tokens):
+        if (kind, val) != ("OP", ":="):
+            continue
+        nxt = tokens[i + 1] if i + 1 < len(tokens) else None
+        name = tokens[i - 1][1] if i else "?"
+        if nxt is None or nxt == ("OP", ";"):
+            raise STSyntaxError(f"assignment to {name} has no value on the right of :=")
+
+
 def run_st(source, inputs):
     tokens = lex(source)
+    check_syntax(tokens)
     parser = Parser(tokens)
     program = parser.parse_program()
     env = dict(inputs)
@@ -362,6 +399,20 @@ def grade_lab(lab_dir, candidates=SUBMISSION_NAMES):
         return {"lab": lab_dir.name, "status": "no_tests", "passed": 0, "total": 0, "details": []}
 
     source = solution_file.read_text()
+
+    # Fail fast on structural errors: reporting them once is far more useful
+    # than repeating "expected X, got None" for every case in the file.
+    try:
+        check_syntax(lex(source))
+    except STSyntaxError as e:
+        return {
+            "lab": lab_dir.name,
+            "status": "syntax_error",
+            "passed": 0,
+            "total": 0,
+            "details": [{"case": f"{solution_file.name}", "result": f"💥 {e}"}],
+        }
+
     passed = 0
     total = 0
     details = []
@@ -432,6 +483,11 @@ def make_report(results):
             for d in r["details"]:
                 lines.append(f"- **{d['case']}** — {d['result']}")
             lines.append("")
+        elif r["status"] == "syntax_error":
+            lines.append(f"## 🔴 {r['lab']} — could not run: syntax error\n")
+            for d in r["details"]:
+                lines.append(f"- **{d['case']}** — {d['result']}")
+            lines.append("")
         else:
             lines.append(f"## ⚠️ {r['lab']} — {r['status'].replace('_', ' ')}\n")
     return "\n".join(lines)
@@ -461,7 +517,10 @@ def main():
     report = make_report(results)
     Path(args.report).write_text(report)
     print(report)
-    failed = any(r["status"] == "graded" and r["passed"] < r["total"] for r in results)
+    failed = any(
+        (r["status"] == "graded" and r["passed"] < r["total"]) or r["status"] == "syntax_error"
+        for r in results
+    )
     if args.self_test:
         # A lab without a reference solution is a repo defect, not a "not graded yet".
         failed = failed or any(r["status"] != "graded" for r in results)
