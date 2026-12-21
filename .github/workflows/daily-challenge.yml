@@ -17,16 +17,66 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Pick a question
-        id: pick
+      - name: Close stale challenges
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          # Skip blank lines so we never pick an empty question.
-          QUESTION=$(grep -v '^[[:space:]]*$' reference/daily-questions.txt | shuf -n 1)
-          {
-            echo "question<<__Q__"
-            echo "$QUESTION"
-            echo "__Q__"
-          } >> "$GITHUB_OUTPUT"
+          # Close open daily challenges older than 7 days so the issue list
+          # stays fresh. The first run after this change cleans up the whole
+          # backlog; later runs only ever close the previous week's leftover.
+          gh issue list --label daily-challenge --state open --limit 200 \
+            --json number,createdAt > /tmp/open-challenges.json
+          python3 - <<'PY'
+          import json, pathlib
+          from datetime import datetime, timedelta, timezone
+
+          cutoff = datetime.now(timezone.utc) - timedelta(days=7)
+          stale = []
+          for issue in json.loads(pathlib.Path("/tmp/open-challenges.json").read_text()):
+              created = datetime.fromisoformat(issue["createdAt"].replace("Z", "+00:00"))
+              if created < cutoff:
+                  stale.append(str(issue["number"]))
+          pathlib.Path("/tmp/stale-challenges.txt").write_text("\n".join(stale))
+          print(f"stale challenges to close: {len(stale)}")
+          PY
+          while read -r number; do
+            [ -n "$number" ] || continue
+            gh issue close "$number" --comment "Closing this older challenge to keep the list fresh — today's challenge is the place for new answers. Thanks to everyone who took part!" || true
+          done < /tmp/stale-challenges.txt
+
+      - name: Pick the next question in sequence
+        id: pick
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          # Deterministic rotation: the next question after the most recently
+          # published challenge. State lives in the issues themselves, so the
+          # bank never repeats a question until it has run through all of them
+          # and never skips one over a weekend.
+          LAST_TITLE=$(gh issue list --label daily-challenge --state all --limit 1 \
+            --json title --jq '.[0].title // ""')
+          export LAST_TITLE
+          python3 - <<'PY'
+          import os, pathlib
+
+          bank = [line.strip() for line in
+                  pathlib.Path("reference/daily-questions.txt").read_text().splitlines()
+                  if line.strip()]
+          if not bank:
+              raise SystemExit("question bank is empty")
+
+          last_title = os.environ.get("LAST_TITLE", "")
+          last_question = last_title.rsplit("— ", 1)[-1].strip()
+          try:
+              index = bank.index(last_question)
+              question = bank[(index + 1) % len(bank)]
+          except ValueError:
+              question = bank[0]
+
+          with open(os.environ["GITHUB_OUTPUT"], "a") as out:
+              out.write(f"question<<__Q__\n{question}\n__Q__\n")
+          print(f"picked: {question}")
+          PY
 
       - name: Compose body
         env:
