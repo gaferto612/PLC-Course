@@ -14,7 +14,7 @@ A handy one-page cheat sheet for the standard.
 |----------|---------|-------|-------------|
 | Ladder Diagram | LD | Graphical (rungs) | Discrete logic, interlocks |
 | Function Block Diagram | FBD | Graphical (blocks) | Process control, reusable functions |
-| Instruction List | IL | Textual (low-level) | Legacy — deprecated in 2013 edition |
+| Instruction List | IL | Textual (low-level) | Legacy — deprecated 2013, removed in the 2025 fourth edition |
 | Structured Text | ST | Textual (Pascal-like) | Math, loops, complex conditions |
 | Sequential Function Chart | SFC | Graphical (steps) | Sequences, batch, recipes |
 
