@@ -1,0 +1,58 @@
+name: إبداء اهتمام بالنسخة العربية
+description: أخبرنا أنك مهتم بترجمة PLC-FastTrack إلى العربية، وساعدنا نرتّب أولويات الترجمة.
+title: "[اهتمام عربي] "
+labels: ["arabic-pilot"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        ## أهلاً بك في التجربة العربية من PLC-FastTrack
+
+        شكراً لاهتمامك بترجمة الدورة إلى العربية. إجاباتك تساعدنا نقرر أي مرحلة نترجم تالياً.
+
+        **تنبيه خصوصية:** القضايا على GitHub علنية ويراها الجميع. لا تكتب أي معلومات خاصة (بريد إلكتروني، رقم هاتف، عنوان). ولتلقّي إشعار عند نشر ترجمات جديدة، فعّل زر **Watch** في صفحة المستودع.
+  - type: dropdown
+    id: level
+    attributes:
+      label: ما مستواك الحالي في PLC؟
+      description: اختر الأقرب إلى وضعك اليوم.
+      options:
+        - مبتدئ تماماً — لم أبرمج PLC من قبل
+        - عندي أساسيات كهرباء أو إلكترونيات
+        - أعمل أو أتدرب في الأتمتة الصناعية
+        - عندي خبرة عملية في PLC وأريد التعمق
+    validations:
+      required: true
+  - type: dropdown
+    id: goal
+    attributes:
+      label: ما هدفك من تعلّم PLC؟
+      options:
+        - وظيفة أو تأهيل مهني
+        - دراسة
+        - تطوير ذاتي
+    validations:
+      required: true
+  - type: dropdown
+    id: next-sprint
+    attributes:
+      label: أي مرحلة تريد ترجمتها تالياً؟
+      description: Sprint 0 مترجمة حالياً. اختيارك يوجّه أولوية الترجمة.
+      options:
+        - Sprint 1 — البنية والمداخل والمخارج
+        - Sprint 2 — الأساسيات الرقمية
+        - Sprint 3 — Ladder وFBD
+        - Sprint 4 — لغات IEC 61131-3
+        - Sprint 5 — المؤقّتات والعدّادات والسجلات
+        - Sprint 6 — التصميم والسلامة
+        - المختبرات والأدوات التفاعلية
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: ملاحظات (اختياري)
+      description: "ملاحظة على مصطلح عربي أو دنماركي، أو موضوع تتمنى إضافته. تذكّر — لا معلومات خاصة هنا."
+      placeholder: "اكتب ملاحظتك هنا…"
+    validations:
+      required: false
