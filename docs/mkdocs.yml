@@ -168,6 +168,12 @@ nav:
       - IEC 61131-3 Quickref: reference/iec-61131-3-quickref.md
       - Manufacturer Mapping: reference/manufacturer-mapping.md
       - Further Reading: reference/further-reading.md
+  - بالعربية (تجريبي):
+      - الصفحة العربية: docs/ar/index.md
+      - Sprint 0 — التهيئة: docs/ar/sprint-00.md
+      - ورقة مرجعية Sprint 0: docs/ar/sprint-00-cheatsheet.md
+      - التقييم القبلي: docs/ar/sprint-00-pre-assessment.md
+      - قاموس عربي–دنماركي: reference/glossary-ar-da.md
   - Flashcards:
       - All sprints (Obsidian): flashcards/obsidian/all-sprints.md
   - Contributing: CONTRIBUTING.md

@@ -1,20 +1,20 @@
 ---
-title: Sprint 4 — IL, ST and SFC
+title: Sprint 4 — ST and SFC (and reading legacy IL)
 description: >-
-  Bolton Ch. 6: read Instruction List, write Structured Text, build Sequential Function
-  Charts, and pick the right IEC 61131-3 language for each part of a program.
+  Bolton Ch. 6: write Structured Text, build Sequential Function Charts, read legacy
+  Instruction List, and pick the right IEC 61131-3 language for each part of a program.
 ---
-# Sprint 4 — The Other Four IEC 61131-3 Languages
+# Sprint 4 — ST and SFC (and reading legacy IL)
 
 > **Bolton chapter:** 6
 > **Time budget:** 6–8 hours
-> **Core concept:** IEC 61131-3 standardizes five interchangeable languages so you pick the right tool for each part of the program — text for math, ladder for interlocks, SFC for sequences.
+> **Core concept:** IEC 61131-3 standardizes interchangeable languages so you pick the right tool for each part of the program — text for math, ladder for interlocks, SFC for sequences. Instruction List (IL) was deprecated in the 2013 third edition and removed in the 2025 fourth edition; reading IL/AWL/STL remains a maintenance skill for legacy plants, and new code is written in ST.
 
 ---
 
 ## 🎯 Sprint Goals
 
-- Read and write basic Instruction List (IL), recognize when to leave it for legacy code
+- Read basic Instruction List (IL) well enough to maintain legacy code, and recognize when to leave it behind — IL was deprecated in IEC 61131-3 edition 3 (2013) and removed in edition 4 (2025), so new code belongs in ST
 - Write Structured Text (ST) for math, conditions, and loops
 - Build a Sequential Function Chart (SFC) for a multi-step batch process
 - Use the language decision tree to pick the right language for a sub-task
@@ -42,9 +42,9 @@ description: >-
 
 ## 📋 Sprint Plan
 
-**Day 1** — Read Ch. 6 sections on IL and ST. Write Hello-PLC: blink an output once a second in ST.
+**Day 1** — Read Ch. 6 sections on ST, with the IL section read for legacy literacy. Write Hello-PLC: blink an output once a second in ST.
 **Day 2** — Read Ch. 6 SFC section. Build a 5-step coffee-machine SFC on paper.
-**Day 3** — Translate-the-Rung workbook: 10 ladder rungs → IL and ST equivalents.
+**Day 3** — Translate-the-Rung workbook: 10 ladder rungs → ST equivalents, then read the IL version of each rung and note where the two text forms diverge.
 **Day 4** — Render your coffee SFC as a Mermaid flowchart and write the matching ST actions for each step.
 **Day 5** — Use the language decision tree to plan how you'd structure a complete tank-fill program (preview of Sprint 5 lab).
 
@@ -63,4 +63,4 @@ description: >-
 
 ## ➡️ Next
 
-With all five languages in hand, head to **[Sprint 5: Timers, Counters, Registers](../05-timers-counters-registers/README.md)**.
+With the current languages in hand — and IL filed where it belongs, in legacy maintenance — head to **[Sprint 5: Timers, Counters, Registers](../05-timers-counters-registers/README.md)**.

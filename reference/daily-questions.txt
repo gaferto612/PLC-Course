@@ -28,3 +28,95 @@ What is a "force" in PLC terminology and why is it dangerous to leave active?
 What does ISO 13849 measure and what is a Performance Level?
 Why is the SCL/ST language better than ladder for math-heavy operations?
 What is the typical fault behavior expected of a 4-20 mA transmitter when its wire breaks?
+What is the difference between the input image table and reading a physical input directly mid-scan?
+A sensor pulse lasts 2 ms but the scan time is 10 ms. What happens, and how do you fix it?
+Why do PLCs use 24 VDC for discrete I/O instead of 5 V logic levels?
+What is the difference between a 2-wire and a 3-wire proximity sensor?
+A PNP sensor is wired to a sinking input module. What goes wrong, and how do you spot it?
+What does a broken wire look like on a 4-20 mA loop, and why can the PLC detect it?
+Scale a Siemens analog input: raw value 13824 on a 4-20 mA channel. What percentage is that, using the 0-27648 nominal range?
+Why must analog scaling arithmetic be done in REAL before converting to INT?
+What is the difference between resolution and accuracy on an analog input card?
+A 0-10 V signal travels 80 m next to a VFD cable. What two problems do you expect, and what is the fix?
+What is the difference between a TON timer's PT and its ET?
+A TOF timer's input goes false. When does its Q output go false?
+How does a TP pulse timer behave if its input stays true longer than PT?
+Why does a CTD counter assert its output at CV <= 0 instead of CV >= PV?
+What is the difference between QU and QD on a CTUD counter?
+A blink generator built from a self-resetting TON is not a watchdog. What is a real watchdog?
+What does a retentive timer do across a power cycle, and when is that dangerous?
+In ladder, two NO contacts in parallel represent which logical operation?
+Write the seal-in rung for a motor: START (NO), STOP (NC field contact), MOTOR coil. Which instruction symbol does STOP get, and why?
+What is the difference between a seal-in latch and an SR latch?
+A latch coil shows rung power flow but the stored bit is 0. Which one should the HMI display, and why?
+What does R_TRIG produce, and for how many scans?
+Why is a one-shot needed before a counter input driven by a held pushbutton?
+What happens if the same coil is written by two rungs and the first rung is true but the second is false?
+In ST, what does `Motor := Start AND NOT Stop;` do differently from the equivalent ladder rung with a seal-in?
+Why does `NOT A = B` need careful operator precedence in ST, and what is the safe way to write it?
+What is the difference between a FUNCTION and a FUNCTION_BLOCK in IEC 61131-3?
+Why can a FUNCTION_BLOCK instance remember values between calls but a FUNCTION cannot?
+In SFC, what is the difference between the N, S, and P action qualifiers?
+An SFC step must run a pump for exactly 10 seconds even if the step exits early. Which qualifier pattern do you need?
+What makes SFC better than a ladder state machine for a batch recipe with parallel branches?
+IL was removed from IEC 61131-3 in the 2025 fourth edition. Why do you still need to read AWL/STL in 2026?
+Convert this IL to ST: LD START / ANDN STOP / ST MOTOR. What is the ST line?
+What is the difference between Siemens KOP, FUP, SCL, and GRAPH?
+In TIA Portal, why do you put reusable logic in a function block with an instance DB instead of copying rungs?
+What is the difference between an optimized and a non-optimized data block in TIA Portal?
+Why should you never force an output on a running machine without a second person at the E-stop?
+A machine stops intermittently with no fault on the HMI. What are your first three checks?
+What does it mean when a safety relay's feedback loop (EDM) refuses to reset?
+Why must an E-stop be hardwired (or safety-rated) instead of being a normal PLC input?
+What is the difference between a permissive and an interlock? Give one example of each.
+A guard door opens while the machine is running. Is that a permissive failure, an interlock trip, or both?
+What does PL d require that PL b does not, in terms of architecture and diagnostics?
+What is MTTFd, and how does it feed into a Performance Level calculation?
+Why does a Category 1 stop need power held during deceleration, and what happens if it drops early?
+An E-stop is pressed while the machine is merely Ready, not running. What must happen to the power permit, and why?
+What is the difference between PROFIsafe and a hardwired dual-channel safety circuit?
+Why do safety inputs use pulse testing (test pulses) on each channel?
+What is the difference between PROFIBUS DP and PROFINET IO?
+A PROFINET device name is duplicated on the network. What symptoms do you see?
+What does OPC UA add over classic OPC DA in terms of security and platform support?
+Why is Modbus RTU still common on small drives, and what is its main weakness?
+What is the difference between EtherCAT and EtherNet/IP in how they move cyclic data?
+An HMI button writes a bit that the PLC also writes. What goes wrong, and what is the clean pattern?
+Why should HMI setpoints be range-checked in the PLC even if the HMI already limits them?
+What is the difference between an alarm, an event, and a trend on an HMI/SCADA system?
+A VFD reports overcurrent on start with a long motor cable. What parameter or hardware fix do you try first?
+What is the difference between open-loop V/Hz control and closed-loop vector control on a drive?
+Why does a servo axis need a homing routine after power-up, and what happens if you skip it?
+What is following error on a motion axis, and what does a growing following error tell you?
+A conveyor photoeye flickers at the edge of a box. How do you debounce it in logic without masking real jams?
+How does a shift register lose track of parts after an E-stop, and how do you make it recoverable?
+What is the difference between mass I/O copy and immediate I/O update, and when is immediate update justified?
+Why are octal I/O addresses on legacy Allen-Bradley systems a trap for programmers?
+Convert 0x2F to binary and to BCD. Why are the BCD bits different from the binary bits?
+What is two's complement, and what is -1 in 16-bit two's complement hex?
+A DINT counter overflows after months of running. What was the design mistake?
+Why does integer division before scaling truncate your analog reading, and how do you prove it with one example?
+What is the difference between a thermocouple and an RTD, and which do you pick for a 0-150 °C tank?
+A Pt100 reads 850 °C on a cold tank. What wiring fault do you suspect first?
+What is cold-junction compensation, and what error appears without it?
+Why do 4-20 mA loops use twisted pair and shield grounding at one end only?
+What is the difference between a sinking output card and a sourcing output card?
+A 24 VDC output drives a contactor coil directly and the card fails after a month. What component was missing?
+What is flyback (inductive kickback), and how does a freewheeling diode fix it?
+Why must a stop button be NC in the field even though the ladder symbol can look like NO?
+What is the difference between a maintained and a momentary pushbutton in logic terms?
+How do you build a toggle (push-on/push-off) from a momentary button without double-triggering?
+What is a permissive chain for a burner start, in order, before the pilot valve may open?
+Why must a burner lock out on flame loss instead of retrying automatically?
+What does trial-for-ignition (TFI) time out into, and what must the operator do next?
+What is the difference between pre-purge and post-purge, and why is skipping pre-purge dangerous?
+In FMEA, RPN = Severity × Occurrence × Detection. A failure scores 9×2×8. What do you fix first, and why?
+What is the difference between FAT and SAT, and what can SAT catch that FAT cannot?
+Why do you simulate I/O during FAT instead of trusting the program review alone?
+What is a first-out alarm, and why does it matter after a plant trip?
+A PLC program works on the bench but fails on site with longer cables. Name two electrical causes and one software cause.
+What is the difference between a hardwired interlock and a programmed interlock in terms of failure behavior?
+Why should safety logic be auditable ladder (or certified blocks) rather than clever compact ST?
+What does "fail-safe" mean for a spring-return valve on loss of air, and which way should it fail for a cooling-water valve?
+How do you prove a lab's test vectors are satisfiable before publishing them to learners?
+Why is grading a reference solution in CI better than trusting that the spec and the tests agree?

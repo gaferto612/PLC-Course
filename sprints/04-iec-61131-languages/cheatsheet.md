@@ -1,18 +1,18 @@
 ---
 title: Sprint 4 cheat sheet — IEC 61131-3 languages
 description: >-
-  All five IEC 61131-3 languages compared, Structured Text syntax and operators, SFC steps
+  The IEC 61131-3 languages compared, Structured Text syntax and operators, SFC steps
   and action qualifiers, plus the Siemens KOP/FUP/SCL/GRAPH/AWL translation crib.
 ---
-# Sprint 4 Cheat Sheet — IL, ST, SFC
+# Sprint 4 Cheat Sheet — ST, SFC + legacy IL
 
-## 📜 The Five IEC 61131-3 Languages
+## 📜 The IEC 61131-3 Languages
 
 | Language | Style | Best for | Siemens name |
 |----------|-------|----------|--------------|
 | LD (Ladder Diagram) | Graphical (rungs) | Discrete interlocks, safety | KOP |
 | FBD (Function Block Diagram) | Graphical (blocks) | Process control, reusable blocks | FUP |
-| IL (Instruction List) | Textual (assembly-like) | Legacy, low-level — being deprecated | AWL |
+| IL (Instruction List) | Textual (assembly-like) | Legacy only — deprecated 2013, removed in the 2025 fourth edition | AWL |
 | ST (Structured Text) | Textual (Pascal-like) | Math, loops, complex conditions | SCL |
 | SFC (Sequential Function Chart) | Graphical (steps) | Sequences, batch, recipes | GRAPH |
 
@@ -26,7 +26,7 @@ ST   MOTOR       (* Store to MOTOR *)
 
 Common operators: `LD`, `ST`, `AND`, `OR`, `ANDN`, `ORN`, `NOT`, `S`, `R`, `JMP`, `CAL`.
 
-⚠️ IEC 61131-3 Edition 3 (2013) deprecates IL. Don't write new code in it. Read it for legacy maintenance.
+⚠️ IEC 61131-3 Edition 3 (2013) deprecated IL, and Edition 4 (2025) removed it from the standard. Don't write new code in it — write ST. Read IL/AWL/STL for legacy maintenance; vendors still support it in existing projects.
 
 ## 🧮 Structured Text (ST) — Pascal for PLCs
 
