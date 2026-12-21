@@ -3,6 +3,8 @@
 > An interactive, fast-track course based on **_Programmable Logic Controllers, 5th Edition_** by W. Bolton (Newnes, 2009).
 >
 > **Mission:** Move beyond passive reading. In 6 weeks, go from zero PLC knowledge to designing, documenting, and debugging IEC 61131-3 programs with confidence.
+>
+> 🌍 **بالعربية (تجريبي):** Sprint 0 مترجمة كاملة مع قاموس مصطلحات عربي–دنماركي — [PLC-FastTrack بالعربية](https://gaferto612.github.io/PLC-Course/docs/ar/)
 
 ---
 
@@ -28,7 +30,7 @@ Bolton's book is a fantastic foundation — fourteen chapters covering architect
 | 1 | [Architecture & I/O](sprints/01-architecture-and-io/README.md) | 1–2 |
 | 2 | [Digital Foundations](sprints/02-digital-foundations/README.md) | 3–4 |
 | 3 | [Ladder & FBD](sprints/03-ladder-and-fbd/README.md) | 5 |
-| 4 | [IL, ST, SFC](sprints/04-iec-61131-languages/README.md) | 6 |
+| 4 | [ST, SFC + legacy IL](sprints/04-iec-61131-languages/README.md) | 6 |
 | 5 | [Timers, Counters, Registers](sprints/05-timers-counters-registers/README.md) | 7–12 |
 | 6 | [Design & Safety](sprints/06-program-design-and-safety/README.md) | 13–14 |
 | 🏆 | [Capstone — Burner Start-up Sequence](sprints/07-capstone/README.md) | Synthesis |
@@ -71,7 +73,7 @@ Plus the **[Capstone](sprints/07-capstone/README.md)** — a complete burner sta
 plc-fasttrack/
 ├── sprints/              # The six-week curriculum
 ├── visuals/              # Mermaid diagram sources
-├── interactive-tools/    # Streamlit + Gradio simulators
+├── interactive-tools/    # Browser-based HTML simulators (legacy app.py kept offline)
 ├── workbooks/            # Jupyter notebooks
 ├── challenge-labs/       # Auto-graded structured text labs
 ├── flashcards/           # Anki deck + Obsidian markdown
@@ -90,9 +92,9 @@ GitHub Pages renders this as a browsable course at **<https://gaferto612.github.
 ## 🛠️ Stack
 
 - **Markdown + Mermaid** for content (renders natively on GitHub)
-- **Streamlit / Gradio** for interactive tools
+- **Browser-based HTML** for interactive tools (the original Streamlit / Gradio `app.py` versions are retained in each folder for offline use)
 - **Jupyter** for workbooks
-- **Python** for the auto-grader and Streamlit apps
+- **Python** for the auto-grader and the legacy offline tool versions
 - **Anki + Obsidian** for flashcards
 - **GitHub Actions** for the daily-challenge bot and lab CI
 - **GitHub Pages (MkDocs Material)** for the public course site
