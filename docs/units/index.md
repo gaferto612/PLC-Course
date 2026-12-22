@@ -26,3 +26,5 @@ Suggested order:
 7. [SFC sequences](sfc-sequences.md)
 8. [Analog scaling and PID basics](analog-scaling-pid-basics.md)
 9. [Safety with honest limits](safety-honest-limits.md)
+
+Practising with the daily challenge? The [daily questions answer key](daily-questions-answer-key.md) gives the answer and a short explanation for all 122 questions, in bank order.

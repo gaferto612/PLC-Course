@@ -179,6 +179,7 @@ nav:
       - SFC sequences: docs/units/sfc-sequences.md
       - Analog scaling & PID basics: docs/units/analog-scaling-pid-basics.md
       - Safety with honest limits: docs/units/safety-honest-limits.md
+      - Daily questions — answer key: docs/units/daily-questions-answer-key.md
   - بالعربية (تجريبي):
       - الصفحة العربية: docs/ar/index.md
       - Sprint 0 — التهيئة: docs/ar/sprint-00.md
