@@ -1,0 +1,509 @@
+---
+title: Daily questions — answer key
+description: >-
+  Answer key for the 122 daily PLC challenge questions, aligned to the
+  nine self-contained units, with a short explanation for every answer.
+---
+
+# Daily questions — answer key
+
+These answers match `reference/daily-questions.txt` question for question, in the same order and numbering: question 1 here is line 1 of the bank. The questions were aligned to the self-contained units — topics the course does not teach were replaced with questions on taught material — so every answer can be checked against the nine units and the sprint material. Try the question first, then read the answer.
+
+!!! warning "Safety answers are study material"
+    The safety and burner answers explain principles taught in [Safety with honest limits](safety-honest-limits.md) and the capstone. They do not qualify anyone to design, modify or validate a safety function or burner management system; that needs risk assessment, the applicable standards and qualified people.
+
+## Questions 1–30: Scan cycle, I/O and first principles
+
+### 1. What are the four phases of a PLC scan cycle, in order?
+
+**Answer:** Read inputs into the process image, execute the program, write outputs from the output image, then housekeeping/communications — then repeat. The exact split varies by vendor and modern PLCs add tasks and interrupts, but the program works on the image, not live terminals, during execution.
+
+### 2. What is the difference between sourcing (PNP) and sinking (NPN) inputs?
+
+**Answer:** A sourcing (PNP) device sends current from +24 V into the input, so the input common sits on 0 V (sinking input). A sinking (NPN) device pulls the terminal toward 0 V, so the common sits on +24 V (sourcing input). Labels vary by vendor — check which rail the common is on.
+
+### 3. Convert 173 decimal to binary and to BCD. Why are they different?
+
+**Answer:** 173 decimal = binary 10101101. BCD encodes each decimal digit in 4 bits: 1=0001, 7=0111, 3=0011, so 0001 0111 0011. They differ because BCD is digit-by-digit decimal, not a positional binary value.
+
+### 4. Why is a 4-20 mA signal preferred over a 0-10 V signal for long cable runs?
+
+**Answer:** Current is largely immune to cable resistance and induced noise over distance, and the 4 mA live zero separates a real zero reading from a broken wire. A voltage signal loses voltage along the cable and picks up interference, with no built-in wire-break distinction at 0 V.
+
+### 5. In ladder logic, what does a series connection of two NO contacts represent?
+
+**Answer:** AND: both contacts must be TRUE for power flow to reach the coil. Series contacts are the ladder form of a logical AND.
+
+### 6. What is the difference between a TON and a TOF timer?
+
+**Answer:** A TON delays switching ON: Q goes TRUE only after IN has stayed TRUE for PT. A TOF delays switching OFF: Q follows IN up at once and stays TRUE for PT after IN goes FALSE.
+
+### 7. Why is double-coiling considered a programming bug?
+
+**Answer:** Two rungs writing the same coil fight: the last rung executed wins each scan, so the first rung's logic is silently overwritten. The result looks intermittent and depends on rung order, not on the intended logic.
+
+### 8. What does IEC 61131-3 standardize?
+
+**Answer:** It standardises PLC programming languages, data types, program organisation units (functions, function blocks, programs) and the software model. That is why LD, FBD, ST and SFC feel similar across vendors even though editors and libraries differ.
+
+### 9. IEC 61131-3 once listed five languages. Which four remain current (LD, FBD, ST, SFC), what happened to IL, and which language is best suited for batch sequences?
+
+**Answer:** The four current languages are LD, FBD, ST and SFC; IL was deprecated in the 2013 third edition and removed in IEC 61131-3:2025. SFC is best for batch sequences because steps, transitions and parallel branches are drawn explicitly instead of hidden in flags.
+
+### 10. What is "scan time" and why does a fast input pulse risk being missed?
+
+**Answer:** Scan (cycle) time is the time for one full read–execute–write cycle. A pulse that starts and ends between two input reads never appears in the process image, so the program never sees it.
+
+### 11. Name three types of proximity sensors and what each detects.
+
+**Answer:** Inductive detects metal targets, capacitive detects most materials including liquids and plastics through non-metal walls, and photoelectric detects interruption or reflection of a light beam by almost any object. Choose by target material, range and environment, not by habit.
+
+### 12. What is the difference between a Cat 0 stop and a Cat 1 stop?
+
+**Answer:** Category 0 removes power immediately and the machine coasts. Category 1 brakes under control first, then removes power at standstill or after a monitored time. An emergency stop is category 0 or 1 only, never 2; risk assessment and measured stopping time decide.
+
+### 13. Why must STOP buttons typically be wired with NC contacts?
+
+**Answer:** An NC stop contact proves the wire and button are intact every scan because TRUE arrives continuously. A broken wire or loose terminal removes TRUE and stops the machine, exactly as pressing Stop would. Wired NO, the same break silently makes stopping impossible.
+
+### 14. What is a retentive timer and when would you use one?
+
+**Answer:** A retentive timer keeps its elapsed value through input loss and, if configured in retentive memory, through power loss, resuming instead of restarting. Use it for accumulated run time or processes that must not restart their timing; retention is a memory configuration, not magic in the timer.
+
+### 15. What does BCD stand for and where do you encounter it in industrial systems?
+
+**Answer:** BCD is binary-coded decimal: each decimal digit stored in 4 bits. It survives in thumbwheel switches, some displays, legacy counters and older device interfaces that speak decimal digits.
+
+### 16. Why is the watchdog timer important in a PLC?
+
+**Answer:** It is firmware cycle-time supervision: if a scan exceeds the configured maximum, the CPU faults to a safe state instead of running stale logic forever. You set the limit in hardware configuration; you do not 'feed' it from application code.
+
+### 17. What is the function of an internal relay (memory bit) in a ladder program?
+
+**Answer:** It stores an intermediate result so several rungs can use one named condition instead of repeating a long contact chain. It is memory inside the program, with no terminal on the module.
+
+### 18. How does a shift register help track parts on a conveyor?
+
+**Answer:** Each shift moves one bit per part position along the conveyor, so a 'reject' or 'tall' bit travels with its part to the diverter. The register is a software picture of physical positions, advanced by a sensor or encoder pulse.
+
+### 19. What is the difference between a safety relay and a safety PLC?
+
+**Answer:** A safety relay is a dedicated, certified device for one defined function: dual channels in, monitored outputs out, EDM feedback checked. A safety PLC is programmable and certified, handling many zones and functions with redundant hardware and self-monitoring. Both are classified safety devices; a standard PLC is not.
+
+### 20. What is FMEA and what does the RPN value tell you?
+
+**Answer:** FMEA lists failure modes and scores severity, occurrence and detection; RPN is their product. A high RPN flags where to act first, but equal RPNs can hide very different severity, so never rank by the number alone.
+
+### 21. Why is the seal-in latch the most common rung pattern in industrial control?
+
+**Answer:** One rung gives start, stop and memory: START seals in through the motor's own contact, STOP breaks the seal. It is fail-safe with NC stop wiring and readable at a glance, which is why it appears everywhere.
+
+### 22. What does SFC stand for and how does it differ visually from ladder?
+
+**Answer:** SFC is Sequential Function Chart: boxes for steps, lines and bars for transitions, actions attached to steps. Ladder shows contact logic rung by rung; SFC shows where the sequence is and what moves it on.
+
+### 23. What hazard does the trial-for-ignition timeout protect against in burner control?
+
+**Answer:** It limits how long unburned gas can flow while ignition is attempted. Without the timeout, gas accumulates in the firebox and a late ignition becomes an explosion instead of a flame.
+
+### 24. Siemens still lets you read legacy AWL/STL on some CPUs, while Allen-Bradley Studio 5000 has no IL editor. Which Siemens CPUs support STL, which do not, and what should new code use instead?
+
+**Answer:** Allen-Bradley Studio 5000 simply has no IL editor, so there is no Allen-Bradley IL to compare. Siemens STL/AWL runs on S7-300/400 and S7-1500, but not on S7-1200 (LAD, FBD, SCL only). Write new code in LAD/FBD/SCL/GRAPH and treat STL as legacy to read and migrate.
+
+### 25. What is the typical scan time of a small modern PLC, and what extends it?
+
+**Answer:** There is no fixed number: small programs often cycle in a few to a few tens of milliseconds, and the unit examples use 10 ms. Program size, communications, interrupts, diagnostics and online monitoring all extend it — measure the actual cycle time.
+
+### 26. Why do safety functions usually require dual-channel inputs?
+
+**Answer:** One fault — a welded contact, short or broken wire — must not defeat the function. Two channels let the safety device compare them, detect disagreement and go to the safe state.
+
+### 27. What is a "force" in PLC terminology and why is it dangerous to leave active?
+
+**Answer:** A force overrides a value in the PLC regardless of the field or program. Left active it can keep an output energised or hide a real fault, so it must be removed, documented and never left on a running machine.
+
+### 28. What does ISO 13849 measure and what is a Performance Level?
+
+**Answer:** ISO 13849 covers safety-related parts of machinery control systems; a Performance Level (PL a to e) rates how reliably a complete safety function performs, from architecture, diagnostics and component data. PL describes the whole function — sensor, logic, actuator — not a single device.
+
+### 29. Why is the SCL/ST language better than ladder for math-heavy operations?
+
+**Answer:** Arithmetic, loops, recipes and data handling read as a few lines of ST instead of dozens of ladder rungs with math blocks. Ladder stays better for simple interlocks that electricians must read quickly.
+
+### 30. What is the typical fault behavior expected of a 4-20 mA transmitter when its wire breaks?
+
+**Answer:** Typically it drives the loop to a defined fault value, commonly below 4 mA (downscale) or above 20 mA (upscale) depending on configuration, and the module reports underflow/overflow counts. The program must treat that as bad quality, not scale it into a plausible number.
+
+## Questions 31–60: Wiring, timers, counters and ladder
+
+### 31. What is the difference between the input image table and reading a physical input directly mid-scan?
+
+**Answer:** The image is a snapshot read once per scan, so every rung sees the same input state all scan long. Reading the physical terminal mid-scan can give different answers in different rungs and makes logic timing-dependent.
+
+### 32. A sensor pulse lasts 2 ms but the scan time is 10 ms. What happens, and how do you fix it?
+
+**Answer:** It will usually be missed entirely, because it may fall between input reads and the input filter may reject it. Fix it with a longer pulse, a faster task or hardware interrupt, a high-speed counter, or a sensor that latches — and check filter settings.
+
+### 33. Why do PLCs use 24 VDC for discrete I/O instead of 5 V logic levels?
+
+**Answer:** 24 VDC gives a wide noise margin over the TRUE threshold, suits industrial sensors and contactors, and is a safe extra-low voltage. 5 V logic levels are for inside electronics and would drown in factory noise and voltage drop.
+
+### 34. What is the difference between a 2-wire and a 3-wire proximity sensor?
+
+**Answer:** A 2-wire sensor sits in series with the input, so leakage current and voltage drop matter. A 3-wire sensor has separate supply wires and a switched output (PNP or NPN), giving cleaner switching and a defined output type.
+
+### 35. A PNP (sourcing) sensor is wired to a sinking input module. Is that correct or a wiring error, and why? What pairing would actually leave the input permanently off?
+
+**Answer:** Correct — that is exactly the right pairing: a PNP sensor sources current into a sinking input whose common is on 0 V. The pairing that leaves the input permanently OFF is PNP into a sourcing input (common on +24 V): no voltage difference, no current, input FALSE forever while the sensor lamp still lights.
+
+### 36. What does a broken wire look like on a 4-20 mA loop, and why can the PLC detect it?
+
+**Answer:** The loop current falls to 0 mA, below the 4 mA live zero, and Siemens counts go to underflow (about -32768 where no substitute is inserted). Because a real zero reading is 4 mA, 0 mA can only mean a broken loop, so the PLC can alarm it.
+
+### 37. Scale a Siemens analog input: raw value 13824 on a 4-20 mA channel. What percentage is that, using the 0-27648 nominal range?
+
+**Answer:** 13824 is half of 27648, so 50% of range, i.e. 12 mA on a 4-20 mA channel. Anchors: 6912 = 25%, 20736 = 75%.
+
+### 38. Why must analog scaling arithmetic be done in REAL before converting to INT?
+
+**Answer:** Integer division truncates: a fraction below 1 becomes 0 and the reading collapses. Convert to REAL first, scale in floating point, then convert the final engineering value if an integer is needed.
+
+### 39. What is the difference between resolution and accuracy on an analog input card?
+
+**Answer:** Resolution is the smallest step the converter can report (bits); accuracy is how close the reported value is to the true value, including drift and calibration. More bits do not fix an inaccurate or badly ranged signal.
+
+### 40. A 0-10 V signal travels 80 m next to a motor power cable. What two problems do you expect, and what is the fix?
+
+**Answer:** Expect induced noise from the motor cable and voltage drop along 80 m, both shifting the reading. Route away from power cables, use screened twisted pair earthed as the plant standard directs, or better use 4-20 mA current transmission.
+
+### 41. What is the difference between a TON timer's PT and its ET?
+
+**Answer:** PT is the preset: the time you ask for. ET is elapsed time: how far the timer has counted so far, useful for displays and chaining.
+
+### 42. A TOF timer's input goes false. When does its Q output go false?
+
+**Answer:** Q stays TRUE for PT after IN goes FALSE, then goes FALSE. That held-on tail is the whole point of an off-delay, e.g. a fan run-on.
+
+### 43. How does a TP pulse timer behave if its input stays true longer than PT?
+
+**Answer:** Q goes TRUE on the rising edge and stays TRUE for exactly PT, then goes FALSE even if IN is still TRUE. It will not retrigger until IN has gone FALSE and risen again.
+
+### 44. Why does a CTD counter assert its output at CV <= 0 instead of CV >= PV?
+
+**Answer:** CTD counts down from PV toward zero, so 'done' is reaching the bottom: Q TRUE when CV <= 0. CTU is the mirror image, done at the top when CV >= PV.
+
+### 45. What is the difference between QU and QD on a CTUD counter?
+
+**Answer:** QU is the up output, TRUE when CV >= PV (full); QD is the down output, TRUE when CV <= 0 (empty). One CTUD tracks one quantity moving both ways, such as parts entering and leaving a buffer.
+
+### 46. A blink generator built from a self-resetting TON is not a watchdog. What is a real watchdog?
+
+**Answer:** A real watchdog is firmware supervision of cycle time, configured in the CPU, that faults the PLC if a scan overruns. A self-resetting TON flasher is just application logic toggling a bit; if the program hangs, the flasher hangs with it and supervises nothing. Note the flasher also toggles every PT, so a full on-off period is about 2×PT.
+
+### 47. What does a retentive timer do across a power cycle, and when is that dangerous?
+
+**Answer:** If configured retentive, it resumes from its stored elapsed value after power returns instead of starting at zero. That is dangerous when a restarted process must re-prove a delay — for example a purge or cooling time that silently arrives already satisfied.
+
+### 48. In ladder, two NO contacts in parallel represent which logical operation?
+
+**Answer:** OR: either contact TRUE completes a path to the coil. Parallel branches are the ladder form of logical OR.
+
+### 49. Write the seal-in rung for a motor: START (NO), STOP (NC field contact), MOTOR coil. Which instruction symbol does STOP get, and why?
+
+**Answer:** Motor coil = (START OR Motor seal contact) AND Stop_OK, where Stop_OK is the NC field contact drawn as a NO instruction. The field contact is NC so a broken wire stops the motor; the program contact is NO because TRUE means 'stop circuit healthy'.
+
+### 50. What is the difference between a seal-in latch and an SR latch?
+
+**Answer:** A seal-in remembers through its own contact and drops out when power or the stop chain breaks. An SR latch has explicit Set and Reset coils and can retain state independently; know which dominates if both are TRUE in your vendor's block.
+
+### 51. A latch coil shows rung power flow but the stored bit is 0. Which one should the HMI display, and why?
+
+**Answer:** Display the stored bit, because that is the state the rest of the program and the output actually use. Rung power flow in an online view can mislead when set/reset or later rungs write the same bit — the double-coil trap in disguise.
+
+### 52. What does R_TRIG produce, and for how many scans?
+
+**Answer:** R_TRIG outputs TRUE for exactly one scan on the rising edge (FALSE to TRUE) of its input. It turns a level into an event.
+
+### 53. A pushbutton is held down for five seconds in front of an IEC CTU counter. How many counts does it add, why is no separate one-shot needed, and what actually causes double counting?
+
+**Answer:** One count. IEC counters count rising edges internally — CTU remembers the previous CU state — so holding the button adds nothing and no external one-shot is needed. Double counting comes from the signal itself bouncing or chattering across the edge, or from calling the counter conditionally so it misses the FALSE between presses.
+
+### 54. What happens if the same coil is written by two rungs and the first rung is true but the second is false?
+
+**Answer:** The second rung wins: it executes later and overwrites the coil with FALSE. The motor never runs despite the first rung being TRUE — last write wins, every scan.
+
+### 55. In ST, what does `Motor := Start AND NOT Stop;` do differently from the equivalent ladder rung with a seal-in?
+
+**Answer:** It assigns the result every scan with no memory: release Start and Motor goes FALSE at once. The seal-in rung remembers through its own contact, so a momentary Start keeps the motor running until Stop.
+
+### 56. In ST, what is the difference between `Motor := Start;` and `Motor = Start;`, and why is mixing them up dangerous?
+
+**Answer:** `:=` assigns a value to Motor; `=` compares Motor with Start and returns a BOOL without changing Motor. Writing `=` where you meant `:=` silently does nothing to the output, and some compilers accept it as a valid expression.
+
+### 57. What is the difference between a FUNCTION and a FUNCTION_BLOCK in IEC 61131-3?
+
+**Answer:** A FUNCTION computes outputs from inputs with no retained instance memory between calls. A FUNCTION_BLOCK has instances, each with its own stored data, so it can remember state like a timer or counter.
+
+### 58. Why can a FUNCTION_BLOCK instance remember values between calls but a FUNCTION cannot?
+
+**Answer:** Because the FB instance data lives in its instance DB (or instance variable) between calls. A function has only local working variables for the call, so nothing persists once it returns.
+
+### 59. In SFC, what is the difference between the N, S, and P action qualifiers?
+
+**Answer:** N runs while its step is active and stops when the step exits. S (stored/set) starts the action and keeps it running across steps until explicitly reset. P (pulse) runs it for one scan on step entry (P1/P0 variants mark entry/exit in some dialects).
+
+### 60. An SFC step must run a pump for exactly 10 seconds even if the step exits early. Which qualifier pattern do you need?
+
+**Answer:** Use a stored action with a time limit, or start a separate TON from the step and let the timer — not the step — end the pump run (for example S with a timed qualifier such as SL, or an explicit timer FB). A plain N action dies when the step exits early.
+
+## Questions 61–90: Languages, SFC, safety and PID basics
+
+### 61. What makes SFC better than a ladder state machine for a batch recipe with parallel branches?
+
+**Answer:** Parallel divergence and convergence are drawn, not encoded: branches run together and the chart waits for all of them. In ladder the same recipe becomes flags and interlocks that are hard to read and easy to get subtly wrong. Several steps can be active at once in parallel branches — that is the point.
+
+### 62. IL was removed from IEC 61131-3 in the 2025 fourth edition. Why do you still need to read AWL/STL in 2026?
+
+**Answer:** Installed plants still run it, and maintenance means reading what is there, not what the standard now prefers. AWL/STL survives on S7-300/400 and S7-1500 systems; you read it to migrate it, not to write new code in it.
+
+### 63. Convert this IL to ST: LD START / ANDN STOP / ST MOTOR. What is the ST line?
+
+**Answer:** `MOTOR := START AND NOT STOP;` LD loads START, ANDN ANDs the negation of STOP, ST stores the result — one Boolean assignment in ST.
+
+### 64. What is the difference between Siemens KOP, FUP, SCL, and GRAPH?
+
+**Answer:** KOP is ladder (Kontaktplan), FUP is function block diagram, SCL is Siemens' Structured Text, and GRAPH is Siemens' SFC. Same IEC ideas, Siemens names: LD, FBD, ST, SFC.
+
+### 65. In TIA Portal, why do you put reusable logic in a function block with an instance DB instead of copying rungs?
+
+**Answer:** One tested block, many instances: each instance DB holds that motor's or valve's own state, timers and settings. Copying rungs multiplies bugs and makes every later fix a search-and-replace across the program.
+
+### 66. In ST, why must a TON timer instance be called on every scan, and what goes wrong if you call it only inside an IF that is sometimes false?
+
+**Answer:** Timers and counters are state machines that must see every scan to measure time and catch edges. Called only when an IF is true, the instance freezes while skipped: elapsed time stalls, edges are missed, and Q can stick. Call every instance once per scan, unconditionally, and gate its inputs instead.
+
+### 67. Why should you never force an output on a running machine without a second person at the E-stop?
+
+**Answer:** Forcing defeats the program's judgement; a second person at the E-stop is the independent stop if the machine moves unexpectedly. Better still: stop, isolate, and test without forcing live outputs.
+
+### 68. A machine stops intermittently with no fault on the HMI. What are your first three checks?
+
+**Answer:** Check the diagnostic buffer and cycle-time/watchdog messages, look for active forces, and check the safety chain — EDM feedback, guard switches and dual-channel disagreement. Intermittent stops with a clean HMI are often safety or hardware, not sequence logic.
+
+### 69. What does it mean when a safety relay's feedback loop (EDM) refuses to reset?
+
+**Answer:** The contactor feedback does not match the command: a contactor is welded, stuck, miswired or its auxiliary contact has failed. The relay refuses reset because it cannot prove power was actually removed — find the faulty contactor, do not jumper the loop.
+
+### 70. Why must an E-stop be hardwired (or safety-rated) instead of being a normal PLC input?
+
+**Answer:** A normal input plus standard program is an operational stop at best — one fault can defeat it and nothing proves power was removed. An E-stop needs a classified safety path, category 0 or 1, that removes power or torque with monitored devices.
+
+### 71. What is the difference between a permissive and an interlock? Give one example of each.
+
+**Answer:** A permissive must be true before starting (e.g. level OK, guard closed, downstream ready). An interlock stops or prevents motion when a condition becomes unsafe during running (e.g. guard opened, high-high level). Permissives gate the start; interlocks guard the run.
+
+### 72. A guard door opens while the machine is running. Is that a permissive failure, an interlock trip, or both?
+
+**Answer:** Both readings are defensible: the closed-guard permissive is lost and the running interlock trips. What matters is the response — a classified safety function must stop the machine, not just a standard input dropping a run bit.
+
+### 73. A colleague says: "emergency stop, category 1, Category 3 architecture, PL d." Why are the two category numbers not the same thing?
+
+**Answer:** Stop category (IEC 60204-1) describes stopping and power behaviour: category 1 brakes then removes power. ISO 13849 Category describes control architecture: Category 3 tolerates a single fault without losing the function. Same word, different standards — merging the numbers means understanding neither.
+
+### 74. A tank protection loop is described as "SIL 2 according to IEC 61508" and a machine door as "PL d, so the switch alone is PL d." What is wrong with both statements?
+
+**Answer:** IEC 61508 is the general base standard; the process-industry sector standard is IEC 61511, so a tank loop is normally assessed under 61511. And PL rates the complete safety function with its architecture and diagnostics — a PL d switch on one standard input makes no PL d door.
+
+### 75. Why does a Category 1 stop need power held during deceleration, and what happens if it drops early?
+
+**Answer:** Category 1 braking needs power and control alive during deceleration; removing it early turns the stop into a coast, possibly for minutes. The safety function therefore holds power for the monitored stop, then removes it at standstill or on time limit — never powered forever awaiting a stop that never comes.
+
+### 76. An E-stop is pressed while the machine is merely Ready, not running. What must the standard PLC do with its power-permit coordination signal, why — and why can that signal never be part of the safety path itself?
+
+**Answer:** The standard PLC must drop its power-permit coordination signal and show the machine not ready, so sequence, HMI and restart logic agree with reality and no restart is attempted into a demanded E-stop. But Power_Permit is coordination, not protection: the classified safety path removes power or torque whether or not the standard program cooperates, and the permit can never be part of that path.
+
+### 77. What is the difference between STO and SS1 in a drive, and which stop category is each?
+
+**Answer:** STO (Safe Torque Off) removes torque at once and the motor coasts: stop category 0, and it holds nothing, so a vertical axis can descend without a brake. SS1 brakes on a monitored ramp, then applies STO at standstill or on time limit: stop category 1.
+
+### 78. What are muting and blanking on a light curtain, and why must they never be enabled by experiment on shift?
+
+**Answer:** Muting temporarily suspends the curtain for material passing on a conveyor under strict conditions with extra sensors; blanking ignores set beams for a fixed workpiece. Both are engineered holes in the safeguard — qualified design and validation only, never a shift experiment to speed production.
+
+### 79. A sensor changes just after the input image is read. Why can the worst-case response time approach twice the cycle time, plus input and output delays?
+
+**Answer:** If the change just misses the input read, it waits almost a full cycle to be seen, then the program runs and the output changes after that cycle's execution. Worst case is therefore about two cycle times plus sensor, filter and output delays — response time is not cycle time.
+
+### 80. Cycle time is 10 ms and the input filter is 3 ms. How long must a pulse (and the gap after it) last to be guaranteed seen, roughly?
+
+**Answer:** Longer than cycle time plus filter, about 13 ms, for both the pulse and the gap between pulses. That is roughly 38 guaranteed pulses per second at most; faster signals need interrupts or high-speed counting.
+
+### 81. On the first cycle after power-up or restart, why must a program not assume outputs, timers and sequence steps are where they were before the stop?
+
+**Answer:** State may be retained, reset or half-finished depending on memory configuration, and the physical process moved while power was off. Startup logic must drive outputs to a known safe state, re-prove permissives and restart sequences deliberately, not resume blindly.
+
+### 82. When do you choose a relay output module over a transistor output module, and when is transistor the right choice?
+
+**Answer:** Relay outputs switch AC or DC at varied voltages and higher current, but slowly and with contact wear — good for rare switching of mixed loads. Transistor outputs switch 24 VDC fast and often with no wear, but only DC within their current limit.
+
+### 83. A sensor datasheet says Sn = 8 mm, output voltage drop 1.5 V, leakage 0.8 mA. What three checks do you make before wiring it to a 24 V input?
+
+**Answer:** Check the target will be sensed well inside Sn with margin, that 24 V minus the 1.5 V drop still clears the input TRUE threshold (about 22.5 V against a typical 15 V), and that 0.8 mA leakage stays below the input FALSE threshold. Also confirm PNP/NPN against the input common.
+
+### 84. What do NORM_X and SCALE_X each do in Siemens analog scaling, and why does NORM_X alone not protect you from an overflow value?
+
+**Answer:** NORM_X turns raw counts into a fraction of the configured range; SCALE_X turns that fraction into engineering units. NORM_X does not clamp: 32767 normalises to about 1.185, so check for overflow/underflow first, scale second, and clamp only with a warning bit.
+
+### 85. A high-level alarm chatters on and off at the limit. What two design features stop the chattering without hiding a real high level?
+
+**Answer:** Deadband (hysteresis): trip at the limit, clear only below limit minus deadband. Add a short on/off delay so a wave or splash does not raise the alarm, and use separate high and high-high limits with different urgency.
+
+### 86. On a PID trend, why do you show PV, SP and OP together instead of PV alone?
+
+**Answer:** PV alone says where you are; PV with SP shows error and PV with OP shows what the controller is doing about it. Most sick loops are field faults — stuck valve, frozen sensor — and the three lines together tell that story.
+
+### 87. In PID terms, what does the P term leave behind, what does the I term remove, and what new hazard does I bring?
+
+**Answer:** P reacts to present error but leaves a steady offset. I accumulates error over time and removes the offset, but brings integral windup when the output saturates. D anticipates rate of change and amplifies noise, so many noisy loops run PI only.
+
+### 88. A PID output stays pinned at 100% while the error keeps pushing the same way, then the level overshoots badly. What is this called and what feature prevents it?
+
+**Answer:** Integral windup: the integrator keeps accumulating while OP is saturated, then must unwind, causing overshoot. Anti-windup limits accumulation while OP is at its limit and error pushes further into saturation.
+
+### 89. An SFC sequence is stuck and will not advance. What do you check first: the active step flags, the transition condition, or the actions — and in what order?
+
+**Answer:** First read the active step flags (.X) to see where the sequence actually is, then check that step's transition condition input by input, then the actions. Guessing from machine noise wastes time; the chart already knows where it is stuck.
+
+### 90. Why can a WHILE loop in ST trip the watchdog, and what rule keeps loops safe inside a scan?
+
+**Answer:** A WHILE loop that never exits, or iterates too long, stretches one scan past the watchdog limit and faults the CPU. Keep loops bounded, do a fixed small amount of work per scan, and never wait inside a loop for a field signal.
+
+## Questions 91–122: Practice, analog faults and burner sequence
+
+### 91. A conveyor photoeye flickers at the edge of a box. How do you debounce it in logic without masking real jams?
+
+**Answer:** Require the signal to be stable for a short time before accepting a change — a small TON on the photoeye, or count only a clean rising edge with a minimum gap — sized well below real box spacing. Too long a delay masks genuine jams and close parts, so debounce the flicker, not the process; also fix alignment and sensing distance first.
+
+### 92. How does a shift register lose track of parts after an E-stop, and how do you make it recoverable?
+
+**Answer:** The register is a picture of positions; an E-stop halts the conveyor but parts may be removed, added or shifted by hand, and non-retentive bits may clear on power loss. Make it recoverable with retentive storage plus a defined restart: re-prove positions with sensors, or purge and re-register parts before automatic running resumes.
+
+### 93. What is the difference between the normal process image and a partial process image or hardware interrupt, and when is the faster path justified?
+
+**Answer:** The normal image is refreshed once per cycle for the main program. A partial image or hardware interrupt refreshes a defined set of inputs for a fast task or event, at the cost of complexity and timing surprises. Justify it only when the normal cycle demonstrably misses the event — and remember it does not make a standard PLC safety-rated.
+
+### 94. Why are octal I/O addresses on legacy Allen-Bradley systems a trap for programmers?
+
+**Answer:** Octal addresses count 0–7 then jump to 10, so I:1/10 is the ninth point, not the eleventh, and digits 8 and 9 never appear. Programmers reading them as decimal wire and program the wrong points; modern tag-based systems avoid the trap.
+
+### 95. Convert 0x2F to binary and to BCD. Why are the BCD bits different from the binary bits?
+
+**Answer:** 0x2F = 47 decimal = binary 0010 1111. BCD encodes digits 4 and 7 separately: 0100 0111. BCD bits differ because each 4-bit group is a decimal digit, not part of one binary value.
+
+### 96. What is two's complement, and what is -1 in 16-bit two's complement hex?
+
+**Answer:** Two's complement represents negative integers by inverting the bits and adding one, so addition hardware works for signed values. -1 in 16 bits is all ones: 0xFFFF.
+
+### 97. A DINT counter overflows after months of running. What was the design mistake?
+
+**Answer:** The count was allowed to run forever in a fixed-width type with no reset, rollover handling or wider type. Design the counter's life: reset per batch/shift, use DINT/LINT where totals grow, and alarm before the limit instead of discovering wrap-around months later.
+
+### 98. Why does integer division before scaling truncate your analog reading, and how do you prove it with one example?
+
+**Answer:** Integer division truncates toward zero: raw 10000, scaled as (10000/27648)*100 in integers, gives 0×100 = 0 instead of about 36%. Convert to REAL before dividing and the fraction survives.
+
+### 99. What is the difference between a thermocouple and an RTD, and which do you pick for a 0-150 °C tank?
+
+**Answer:** An RTD (e.g. Pt100) changes resistance with temperature: accurate and stable over moderate ranges. A thermocouple generates a small voltage from a junction of two metals: wider range, faster, less accurate. For a 0–150 °C tank, pick the RTD.
+
+### 100. A Siemens 4-20 mA channel reads 30000 counts, then later 32767. What does each value mean, and what should the program do with each?
+
+**Answer:** 30000 is overrange (27649–32511): above nominal top, direction real, accuracy not guaranteed — display with warning or clamp with a warning bit. 32767 is the overflow error value: announce a measurement fault and do not scale it into a calm-looking number. Nominal is 0–27648; underrange and -32768 underflow cover the low side and wire break.
+
+### 101. Why does a 4-20 mA loop use a live zero at 4 mA instead of starting at 0 mA like a 0-20 mA signal?
+
+**Answer:** With 0-20 mA, zero level and a broken wire both give 0 mA and the PLC cannot tell information from blindness. The 4 mA live zero makes 0 mA unambiguously a fault, and the loop can also power the transmitter.
+
+### 102. Why do 4-20 mA loops use twisted pair and shield grounding at one end only?
+
+**Answer:** Twisted pair makes induced noise affect both wires equally so it cancels, and the screen intercepts interference. Earthing the screen at one end only, as plant standard and manual direct, avoids earth-loop currents flowing in the screen; route analogue pairs away from power cables.
+
+### 103. What is the difference between a sinking output card and a sourcing output card?
+
+**Answer:** A sourcing output supplies +24 V to a load returning to 0 V (the common European PNP pattern). A sinking output pulls the load terminal toward 0 V, with the load fed from +24 V. Match output type, load wiring and common rail — current direction is everything.
+
+### 104. A 24 VDC output drives a contactor coil directly and the card fails after a month. What component was missing?
+
+**Answer:** A flyback suppression device across the coil — a freewheeling diode for DC. Without it, switch-off voltage spikes erode or puncture the output transistor until the card fails.
+
+### 105. What is flyback (inductive kickback), and how does a freewheeling diode fix it?
+
+**Answer:** An inductor resists current change: at switch-off the coil drives voltage sharply opposite to keep current flowing. A diode across the DC coil, cathode to +24 V, gives that current a safe circular path and clamps the spike, at the price of slightly slower release.
+
+### 106. Why must a stop button be NC in the field even though the ladder symbol can look like NO?
+
+**Answer:** The field contact is NC so TRUE continuously proves wire and button healthy; the ladder instruction is NO on a bit meaning 'stop circuit OK'. If the field contact were NO, a broken wire would silently remove the ability to stop. Same principle, two different places — do not confuse field wiring with program symbol.
+
+### 107. What is the difference between a maintained and a momentary pushbutton in logic terms?
+
+**Answer:** A momentary button is TRUE only while pressed, so logic must remember (seal-in, latch, edge). A maintained switch stays in its selected state, so logic can simply follow its level.
+
+### 108. How do you build a toggle (push-on/push-off) from a momentary button without double-triggering?
+
+**Answer:** Use a rising-edge (R_TRIG) from the button to toggle the output once per press: on the edge, Output := NOT Output. Without edge detection the toggle flips every scan while the button is held.
+
+### 109. What is a permissive chain for a burner start, in order, before the pilot valve may open?
+
+**Answer:** In the capstone pattern: no fault or lockout, gas pressure and valve proving OK, fan running and air flow proven, purge complete, flame scanner showing no flame, then pilot trial with igniter. Only with every permissive proven may the pilot valve open — and state your pilot type: interrupted pilots close after main-flame proof, which is a standard design, not an error.
+
+### 110. Why must a burner lock out on flame loss instead of retrying automatically?
+
+**Answer:** Flame loss with gas still flowing fills the firebox with unburned fuel; automatic retries can ignite that accumulation as an explosion. Lockout closes the gas valves and demands a human to find the cause, purge and reset deliberately.
+
+### 111. What does trial-for-ignition (TFI) time out into, and what must the operator do next?
+
+**Answer:** It times out into fault/lockout: pilot (and main) valves close, alarm sounds, manual reset only. The operator investigates why flame was not proven, ensures a full purge, and only then resets and restarts — never repeated blind ignition attempts.
+
+### 112. What is the difference between pre-purge and post-purge, and why is skipping pre-purge dangerous?
+
+**Answer:** Pre-purge runs the fan before ignition to clear any accumulated gas from the firebox; post-purge clears residual gas and heat after shutdown. Skipping pre-purge risks igniting an unknown fuel-air mixture left from a previous attempt or leak. Required purge volume and time follow the burner standard and design, not a universal number of air changes.
+
+### 113. In FMEA, RPN = Severity × Occurrence × Detection. A failure scores 9×2×8. What do you fix first, and why?
+
+**Answer:** Severity 9 dominates: a severe failure with poor detection (8) needs action first even though occurrence is low. RPN = 144 hides that profile — equal RPNs can mean very different danger, so fix severity and detection, not just the product.
+
+### 114. Why do you simulate a new ST or SFC program (for example in CODESYS) before connecting real outputs, instead of trusting a code read-through?
+
+**Answer:** Simulation runs the sequence against forced inputs and shows stuck steps, wrong transitions and timer mistakes with nothing able to move or fill. A read-through misses exactly the state combinations that simulation exercises.
+
+### 115. The HMI level looks wrong but the program scaling looks right. How does measuring the actual loop current with a multimeter separate a field fault from a program fault?
+
+**Answer:** The measured current is ground truth from the field: 16 mA must mean 75% of range whatever the screen says. If current and scaling agree but the display differs, the fault is in the program or HMI; if the current itself is wrong, go to the transmitter, loop and wiring.
+
+### 116. A level trend is perfectly flat for an hour while the valve output keeps moving. What do you suspect first, and why is retuning the PID the wrong first move?
+
+**Answer:** Suspect the measurement first: frozen or failed sensor, blocked impulse line, or a transmitter holding its last value. Retuning PID to chase a dead PV hides the fault and destabilises the loop when the sensor recovers.
+
+### 117. A PLC program works on the bench but fails on site with longer cables. Name two electrical causes and one software cause.
+
+**Answer:** Electrical: voltage drop on long 24 V runs dropping inputs below threshold, and noise induced from power cables routed with signal cables. Software: timing that assumed bench scan/filter times, or unscaled raw values that only misbehave at real ranges. Measure at the terminals before blaming logic.
+
+### 118. What is the difference between a hardwired interlock and a programmed interlock in terms of failure behavior?
+
+**Answer:** A hardwired interlock removes power through physical contacts and fails toward stop on a broken wire. A programmed interlock depends on input, scan, logic and output all working, so one fault can defeat it silently. Safety functions need the classified, monitored path; programmed interlocks are operational protection.
+
+### 119. Why should safety logic be auditable ladder (or certified blocks) rather than clever compact ST?
+
+**Answer:** Safety functions must be inspectable, testable and validated by others, often with certified blocks and defined fault behaviour. Clever compact code hides failure modes and defeats review; clarity is a safety property. The standard PLC still only coordinates — the classified device performs the safety function.
+
+### 120. What does "fail-safe" mean for a spring-return valve on loss of air, and which way should it fail for a cooling-water valve?
+
+**Answer:** Fail-safe means loss of air or power drives the valve by spring to its predetermined safe position. For cooling water that is usually fail-open, so cooling continues on failure — but the safe direction always comes from the process risk assessment, not from habit.
+
+### 121. What is the difference between a hazard and a risk in a machinery risk assessment, and why does the same blade change risk inside a closed housing?
+
+**Answer:** A hazard is the potential to cause harm — the sharp rotating blade. Risk combines probability and severity of harm in actual use: exposed on a bench it is high, inside a closed housing opened only with a tool it is far lower. The hazard did not change; the risk did.
+
+### 122. What may an operator legitimately adjust on a PID loop, and what must wait for authorisation, process knowledge and a test plan?
+
+**Answer:** An operator may adjust setpoint within authorised limits, place a loop in manual under procedure, and report a sick trend with timestamps. Retuning P, I or D on a live plant needs process knowledge, authorisation and a test plan — most loop sickness is field faults, not tuning.
