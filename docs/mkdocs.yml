@@ -168,6 +168,17 @@ nav:
       - IEC 61131-3 Quickref: reference/iec-61131-3-quickref.md
       - Manufacturer Mapping: reference/manufacturer-mapping.md
       - Further Reading: reference/further-reading.md
+  - Self-contained units:
+      - Start here (no textbook needed): docs/units/index.md
+      - PLC basics & scan cycle: docs/units/plc-basics-scan-cycle.md
+      - Ladder logic from zero: docs/units/ladder-logic-from-zero.md
+      - I/O wiring in practice: docs/units/io-wiring-in-practice.md
+      - Timers TON, TOF, TP: docs/units/timers-ton-tof-tp.md
+      - Counters CTU, CTD, CTUD: docs/units/counters-ctu-ctd-ctud.md
+      - Structured Text from zero: docs/units/structured-text-from-zero.md
+      - SFC sequences: docs/units/sfc-sequences.md
+      - Analog scaling & PID basics: docs/units/analog-scaling-pid-basics.md
+      - Safety with honest limits: docs/units/safety-honest-limits.md
   - بالعربية (تجريبي):
       - الصفحة العربية: docs/ar/index.md
       - Sprint 0 — التهيئة: docs/ar/sprint-00.md

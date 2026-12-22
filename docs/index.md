@@ -242,3 +242,7 @@ flowchart LR
 > **Source text** · Bolton, W. (2009). *Programmable Logic Controllers* (5th ed.). Newnes / Elsevier. ISBN 978-1-85617-751-1. This site is a study companion — it doesn't reproduce the book.
 >
 > **Contributing** · Issues & PRs welcome on [GitHub](https://github.com/gaferto612/PLC-Course). See [CONTRIBUTING.md](../CONTRIBUTING.md). MIT licensed.
+
+## No textbook? Start with the self-contained units
+
+Nine complete lessons teach PLC from zero — scan cycle, ladder, I/O wiring, timers, counters, Structured Text, SFC, analog/PID and safety — with worked exercises and solutions, no Bolton book required: [Self-contained units](units/index.md). Arabic versions of every unit are linked from each lesson.
