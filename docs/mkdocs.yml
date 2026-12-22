@@ -174,6 +174,14 @@ nav:
       - ورقة مرجعية Sprint 0: docs/ar/sprint-00-cheatsheet.md
       - التقييم القبلي: docs/ar/sprint-00-pre-assessment.md
       - المؤقّتات TON وTOF وTP: docs/ar/timers-ton-tof-tp.md
+      - أساسيات PLC ودورة المسح: docs/ar/plc-basics-scan-cycle.md
+      - Ladder من الصفر: docs/ar/ladder-logic-from-zero.md
+      - توصيل I/O عملياً: docs/ar/io-wiring-in-practice.md
+      - العدّادات CTU وCTD وCTUD: docs/ar/counters-ctu-ctd-ctud.md
+      - Structured Text من الصفر: docs/ar/structured-text-from-zero.md
+      - تسلسلات SFC: docs/ar/sfc-sequences.md
+      - القياس التناظري وأساسيات PID: docs/ar/analog-scaling-pid-basics.md
+      - السلامة بحدود صادقة: docs/ar/safety-honest-limits.md
       - قاموس عربي–دنماركي: reference/glossary-ar-da.md
   - Flashcards:
       - All sprints (Obsidian): flashcards/obsidian/all-sprints.md
