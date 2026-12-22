@@ -5,8 +5,10 @@
    State: 0=Faulted, 1=Ready, 2=Running, 3=Stopping
 
    The interesting part is Power_Permit. A Category 1 stop is a *controlled*
-   stop: the drive must keep power while it decelerates, and only then may
-   the safety relay drop the contactor. Removing power immediately would be
+   stop: the drive keeps power while it decelerates, then power is removed.
+   Power_Permit is only the standard PLC's coordination request — the safety
+   function lives in the safety-rated system, which removes power on its own
+   authority regardless of this signal. Removing power immediately would be
    a Category 0 stop and would let the load coast uncontrolled.
 *)
 

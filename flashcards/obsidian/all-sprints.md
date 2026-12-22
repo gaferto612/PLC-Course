@@ -101,7 +101,7 @@ What is the difference between mass I/O copy, continuous update, and immediate I
 ?
 **Mass I/O copy** — all inputs read at scan start, all outputs written at scan end. Deterministic and the default on most PLCs; costs up to one scan of latency.
 **Continuous update** — I/O accessed directly during the scan. Lower latency for a specific signal, but less deterministic and can race.
-**Immediate I/O** — a special instruction that bypasses the image table mid-scan. Fastest reaction; reserved for safety-critical or fast-loop signals only.
+**Immediate I/O** — a special instruction that bypasses the image table mid-scan. Fastest reaction, for fast standard-control signals — but faster is not safety-rated: it does not turn a standard PLC into a safety device.
 
 Why does converting 173 to BCD give a different bit pattern than converting it to binary?
 ?
@@ -247,7 +247,7 @@ Skipped coils retain their previous state. This is the "stuck output after fault
 
 What is the difference between a Cat 0 and a Cat 1 stop?
 ?
-Cat 0 = immediate removal of power (uncontrolled stop). Cat 1 = controlled stop, then power removal. Cat 1 is required for hazardous motion that needs deceleration (large motors, presses).
+Cat 0 = immediate removal of power (uncontrolled stop). Cat 1 = controlled stop, then power removal. Neither is universally "required": the choice comes from the risk assessment and the measured stopping time. An emergency stop is Cat 0 or Cat 1 only — never Cat 2.
 
 What is the difference between a safety relay and a safety PLC?
 ?
@@ -271,7 +271,7 @@ Performance Levels (PL a through e), based on category, MTTFd, DC, and CCF. PL e
 
 What is a Category 2 stop and when would you use it instead of Cat 0 or Cat 1?
 ?
-A **controlled stop with power retained** — the machine is brought to rest but the drives stay energized. Used where removing power would itself cause damage or a process upset (holding a heated web, maintaining position against gravity, keeping a pump primed). Cat 0 and Cat 1 both end with power removed; Cat 2 does not, so it is *not* sufficient on its own for a guarded hazard.
+A **controlled stop with power retained** — the machine is brought to rest but the drives stay energized. Used where removing power would itself cause damage or a process upset (holding a heated web, maintaining position against gravity, keeping a pump primed). Cat 0 and Cat 1 both end with power removed; Cat 2 does not. An emergency stop must be Cat 0 or Cat 1 — Cat 2 is never an emergency stop.
 
 What are the seven stages of the top-down PLC design workflow?
 ?

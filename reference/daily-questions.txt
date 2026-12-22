@@ -32,7 +32,7 @@ What is the difference between the input image table and reading a physical inpu
 A sensor pulse lasts 2 ms but the scan time is 10 ms. What happens, and how do you fix it?
 Why do PLCs use 24 VDC for discrete I/O instead of 5 V logic levels?
 What is the difference between a 2-wire and a 3-wire proximity sensor?
-A PNP sensor is wired to a sinking input module. What goes wrong, and how do you spot it?
+A PNP (sourcing) sensor is wired to a sinking input module. Is that correct or a wiring error, and why? What pairing would actually leave the input permanently off?
 What does a broken wire look like on a 4-20 mA loop, and why can the PLC detect it?
 Scale a Siemens analog input: raw value 13824 on a 4-20 mA channel. What percentage is that, using the 0-27648 nominal range?
 Why must analog scaling arithmetic be done in REAL before converting to INT?
@@ -73,7 +73,7 @@ A guard door opens while the machine is running. Is that a permissive failure, a
 What does PL d require that PL b does not, in terms of architecture and diagnostics?
 What is MTTFd, and how does it feed into a Performance Level calculation?
 Why does a Category 1 stop need power held during deceleration, and what happens if it drops early?
-An E-stop is pressed while the machine is merely Ready, not running. What must happen to the power permit, and why?
+An E-stop is pressed while the machine is merely Ready, not running. What must the standard PLC do with its power-permit coordination signal, why — and why can that signal never be part of the safety path itself?
 What is the difference between PROFIsafe and a hardwired dual-channel safety circuit?
 Why do safety inputs use pulse testing (test pulses) on each channel?
 What is the difference between PROFIBUS DP and PROFINET IO?

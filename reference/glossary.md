@@ -30,7 +30,7 @@ A working glossary for PLC-FastTrack. Add terms as you encounter them in Bolton.
 
 ## C
 
-**Cat 0/1/2 Stop** — Stop categories defined in IEC 60204-1: Cat 0 = immediate power removal; Cat 1 = controlled stop then power removal; Cat 2 = controlled stop, power retained.
+**Cat 0/1/2 Stop** — Stop categories defined in IEC 60204-1: Cat 0 = immediate power removal; Cat 1 = controlled stop then power removal; Cat 2 = controlled stop, power retained. An emergency stop is Cat 0 or Cat 1 only, never Cat 2; the choice is made by risk assessment and measured stopping time.
 
 **Coil** — Output element in a ladder rung, drawn as `─( )─`.
 

@@ -69,7 +69,7 @@ Two ordering constraints the grader exercises:
 | Output | Expression |
 |--------|------------|
 | `Y_Fan` | `(Phase = 1) OR (Phase = 2) OR (Phase = 3) OR (Phase = 4)` |
-| `Y_Pilot` | `(Phase = 2) OR (Phase = 3)` |
+| `Y_Pilot` | `Phase = 2` |
 | `Y_Main` | `Phase = 3` |
 | `Y_Igniter` | `Phase = 2` |
 | `Alarm` | `Phase = 5` |
@@ -80,9 +80,15 @@ Two of these are worth pausing on:
   management system the post-lockout fan run is a separate, supervised
   decision — you do not want a fault condition to silently keep pushing air
   through a firebox. Here the fan simply drops with the fault.
-- **`Y_Pilot` stays open in MAIN.** The pilot keeps the main flame anchored;
-  only the *igniter* (the spark) is dropped once flame is proven. Closing the
-  pilot at main-valve open is a classic beginner error.
+- **`Y_Pilot` closes once the main flame is proven.** This lab models an
+  **interrupted pilot**: the pilot lights the main burner, then its valve
+  shuts and `Flame_OK` must be proving the *main* flame. That is a standard
+  burner design — often the safer one, because no pilot gas keeps flowing
+  into the firebox. Other burners use an intermittent pilot that stays on
+  while the main burner fires, or a continuous (standing) pilot. **Pilot type
+  follows the burner and its burner management system (BMS) design and the
+  applicable standard — there is no universal rule** that the pilot must stay
+  open, and closing it after main-flame proof is not a beginner error.
 
 ## 🛡️ Safety Note
 

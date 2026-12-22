@@ -80,4 +80,4 @@ A discrete input on terminal 0 of card 1:
 | Continuous update | Inputs/outputs accessed directly during scan | Lower latency for specific signals | Less deterministic, can race |
 | Immediate I/O | Special instructions to bypass image table mid-scan | Fastest reaction | Only for critical signals |
 
-Most PLCs default to mass I/O copy; immediate I/O is reserved for safety-critical or fast-loop applications.
+Most PLCs default to mass I/O copy; immediate I/O is for fast, time-critical *standard-control* signals. It only reduces response time — it does **not** make a standard PLC safety-rated, and safety functions still belong in a safety relay or safety PLC.

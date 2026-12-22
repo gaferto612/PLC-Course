@@ -100,6 +100,7 @@ flowchart TD
 
 ## 💡 Hints
 
+- **State your pilot type.** Interrupted (pilot closes after main-flame proof, as in Lab 05), intermittent (stays on while the main burner fires) and continuous pilots are all real designs; which one applies follows the burner/BMS design and standard, not a universal rule. Say which you modelled and when `Y_Pilot` closes.
 - The pilot trial is the most safety-critical step. If the flame doesn't establish within the trial-for-ignition time (TFI), you **must** lock out — multiple ignition attempts with unburned gas in the firebox cause explosions.
 - The pre-purge and post-purge are not optional. Five air changes through the firebox is the standard.
 - Emergency stop is hardwired to the gas valves' shutoff coils — it does **not** rely on the PLC alone. The PLC is informed of the E-stop state but cannot override it.

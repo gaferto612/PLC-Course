@@ -25,7 +25,10 @@ END_IF;
 
 (* Outputs *)
 Y_Fan := (Phase = 1) OR (Phase = 2) OR (Phase = 3) OR (Phase = 4);
-Y_Pilot := (Phase = 2) OR (Phase = 3);
+(* Interrupted pilot: pilot valve closes once the main flame is proven.
+   Other burner/BMS designs keep an intermittent or continuous pilot —
+   pilot type follows the burner design, it is not a universal rule. *)
+Y_Pilot := Phase = 2;
 Y_Main := Phase = 3;
 Y_Igniter := Phase = 2;
 Alarm := Phase = 5;

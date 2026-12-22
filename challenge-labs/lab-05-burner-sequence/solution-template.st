@@ -22,8 +22,8 @@ END_IF;
 
 (* -- Outputs ------------------------------------------- *)
 (* TODO: see the Output Rules table in README.md. Note that the fan runs
-   through several phases and the pilot valve stays open once the main
-   flame is established. *)
+   through several phases, and this lab models an interrupted pilot: the
+   pilot valve closes once the main flame is proven. *)
 
 Y_Fan     := FALSE;
 Y_Pilot   := FALSE;
