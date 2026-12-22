@@ -7,6 +7,8 @@ description: >-
 ---
 # Further Reading
 
+> Linked from the [units index](../docs/units/index.md) and [Arabic index](../docs/ar/index.md): where to go after the ten units.
+
 Books, standards, and online resources to take you beyond the course units.
 Only items checked against a source on 2026-12-22 are listed with specifics;
 anything that could not be verified was removed rather than repeated.

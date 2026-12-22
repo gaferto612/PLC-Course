@@ -6,6 +6,8 @@ description: >-
 ---
 # Lab 01 — Traffic Light Controller
 
+> **Supports:** [Unit 6 · Structured Text](../../docs/units/structured-text-from-zero.md) — state-machine pattern; timer flags are pre-computed here, real TON behaviour is [Unit 4](../../docs/units/timers-ton-tof-tp.md). The ten units are the main path; this lab is practice for them.
+
 > **Sprint:** 1 — Architecture & I/O (with timer concepts previewed)
 > **Languages allowed:** ST or LD (this auto-grader checks ST)
 > **Time:** ~90 minutes

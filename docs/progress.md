@@ -1,18 +1,21 @@
 ---
 title: Progress dashboard
 description: >-
-  Track your way through all eight PLC-FastTrack steps in one place — mark each sprint not
-  started, in progress or done, with links to its materials, lab and cheat sheet.
+  Track your way through the ten self-contained PLC units in one place — mark each unit
+  not started, in progress or done, with links to the unit, its Arabic version and its
+  supporting practice. The optional Bolton sprints are listed secondarily below.
 hide:
   - toc
 ---
 
-# 📊 Progress Dashboard
+# 📊 Progress Dashboard — the ten units
 
-One line per step, with everything that step needs. Set a status and it is
-remembered in this browser — no GitHub account, no Issues, nothing leaves your
-machine. The status here and the roadmap on the [start page](index.md) are the
-same data, so ticking one updates the other.
+One line per unit, in the suggested order. Set a status and it is remembered
+in this browser — no GitHub account, no Issues, nothing leaves your machine.
+The status here and the roadmap on the [start page](index.md) are the same
+data, so ticking one updates the other. Times are reading plus solving the
+six exercises before reading their solutions; Unit 10 includes installing
+and first use of TIA Portal/PLCSIM.
 
 <div class="plc-dash" markdown="0">
   <div class="plc-dash__summary">
@@ -27,103 +30,84 @@ same data, so ticking one updates the other.
     <thead>
       <tr>
         <th scope="col">Status</th>
-        <th scope="col">Step</th>
-        <th scope="col">Bolton</th>
+        <th scope="col">Unit</th>
         <th scope="col">Time</th>
-        <th scope="col">Materials</th>
+        <th scope="col">Practice support</th>
       </tr>
     </thead>
     <tbody>
-      <tr data-sprint-id="s0">
+      <tr data-sprint-id="u1">
         <td class="plc-dash__status"></td>
-        <td><a href="../../sprints/00-orientation/"><strong>0 · Orientation</strong></a></td>
-        <td>—</td>
-        <td>~1 h</td>
-        <td>
-          <a href="../../sprints/00-orientation/cheatsheet/">Cheat sheet</a> ·
-          <a href="../../sprints/00-orientation/pre-assessment/">Pre-assessment</a>
-        </td>
+        <td><a href="../units/plc-basics-scan-cycle/"><strong>1 · PLC basics &amp; scan cycle</strong></a></td>
+        <td>~4 h</td>
+        <td>Scan-cycle visualizer · <a href="../ar/plc-basics-scan-cycle/">بالعربية</a></td>
       </tr>
-      <tr data-sprint-id="s1">
+      <tr data-sprint-id="u2">
         <td class="plc-dash__status"></td>
-        <td><a href="../../sprints/01-architecture-and-io/"><strong>1 · Architecture &amp; I/O</strong></a></td>
-        <td>Ch. 1–2</td>
-        <td>5–7 h</td>
-        <td>
-          <a href="../../sprints/01-architecture-and-io/cheatsheet/">Cheat sheet</a> ·
-          <a href="../../sprints/01-architecture-and-io/flashcards/">Flashcards</a> ·
-          <a href="../../interactive-tools/scan-cycle-visualizer/index.html">Scan visualizer</a> ·
-          <a href="../../challenge-labs/lab-01-traffic-light/">Lab 01</a>
-        </td>
+        <td><a href="../units/ladder-logic-from-zero/"><strong>2 · Ladder logic from zero</strong></a></td>
+        <td>~4–5 h</td>
+        <td>Ladder playground · <a href="../ar/ladder-logic-from-zero/">بالعربية</a></td>
       </tr>
-      <tr data-sprint-id="s2">
+      <tr data-sprint-id="u3">
         <td class="plc-dash__status"></td>
-        <td><a href="../../sprints/02-digital-foundations/"><strong>2 · Digital Foundations</strong></a></td>
-        <td>Ch. 3–4</td>
-        <td>5–7 h</td>
-        <td>
-          <a href="../../sprints/02-digital-foundations/cheatsheet/">Cheat sheet</a> ·
-          <a href="../../interactive-tools/number-converter/index.html">Number converter</a>
-        </td>
+        <td><a href="../units/io-wiring-in-practice/"><strong>3 · I/O wiring in practice</strong></a></td>
+        <td>~4 h</td>
+        <td>Workbook 01 · <a href="../ar/io-wiring-in-practice/">بالعربية</a></td>
       </tr>
-      <tr data-sprint-id="s3">
+      <tr data-sprint-id="u4">
         <td class="plc-dash__status"></td>
-        <td><a href="../../sprints/03-ladder-and-fbd/"><strong>3 · Ladder &amp; FBD</strong></a></td>
-        <td>Ch. 5</td>
-        <td>6–8 h</td>
-        <td>
-          <a href="../../sprints/03-ladder-and-fbd/cheatsheet/">Cheat sheet</a> ·
-          <a href="../../interactive-tools/ladder-simulator/index.html">Ladder playground</a> ·
-          <a href="../../challenge-labs/lab-02-conveyor-sort/">Lab 02</a>
-        </td>
+        <td><a href="../units/timers-ton-tof-tp/"><strong>4 · Timers TON, TOF, TP</strong></a></td>
+        <td>~4–5 h</td>
+        <td>Timer/counter playground · <a href="../ar/timers-ton-tof-tp/">بالعربية</a></td>
       </tr>
-      <tr data-sprint-id="s4">
+      <tr data-sprint-id="u5">
         <td class="plc-dash__status"></td>
-        <td><a href="../../sprints/04-iec-61131-languages/"><strong>4 · IEC 61131-3 Languages</strong></a></td>
-        <td>Ch. 6</td>
-        <td>6–8 h</td>
-        <td>
-          <a href="../../sprints/04-iec-61131-languages/cheatsheet/">Cheat sheet</a> ·
-          <a href="../../reference/iec-61131-3-quickref/">Quick reference</a> ·
-          <a href="../../interactive-tools/car-factory-simulator/index.html">Factory sim</a>
-        </td>
+        <td><a href="../units/counters-ctu-ctd-ctud/"><strong>5 · Counters CTU, CTD, CTUD</strong></a></td>
+        <td>~4–5 h</td>
+        <td>Playground (CTU only) · <a href="../ar/counters-ctu-ctd-ctud/">بالعربية</a></td>
       </tr>
-      <tr data-sprint-id="s5">
+      <tr data-sprint-id="u6">
         <td class="plc-dash__status"></td>
-        <td><a href="../../sprints/05-timers-counters-registers/"><strong>5 · Timers, Counters, Registers</strong></a></td>
-        <td>Ch. 7–12</td>
-        <td>7–9 h</td>
-        <td>
-          <a href="../../sprints/05-timers-counters-registers/cheatsheet/">Cheat sheet</a> ·
-          <a href="../../interactive-tools/timer-counter-playground/index.html">Timer playground</a> ·
-          <a href="../../challenge-labs/lab-03-tank-fill-drain/">Lab 03</a> ·
-          <a href="../../challenge-labs/lab-04-batch-mixer/">Lab 04</a>
-        </td>
+        <td><a href="../units/structured-text-from-zero/"><strong>6 · Structured Text from zero</strong></a></td>
+        <td>~5 h</td>
+        <td>Labs 01–06 · <a href="../ar/structured-text-from-zero/">بالعربية</a></td>
       </tr>
-      <tr data-sprint-id="s6">
+      <tr data-sprint-id="u7">
         <td class="plc-dash__status"></td>
-        <td><a href="../../sprints/06-program-design-and-safety/"><strong>6 · Design &amp; Safety</strong></a></td>
-        <td>Ch. 13–14</td>
-        <td>7–9 h</td>
-        <td>
-          <a href="../../sprints/06-program-design-and-safety/cheatsheet/">Cheat sheet</a> ·
-          <a href="../../challenge-labs/lab-05-burner-sequence/">Lab 05</a> ·
-          <a href="../../challenge-labs/lab-06-emergency-stop/">Lab 06</a>
-        </td>
+        <td><a href="../units/sfc-sequences/"><strong>7 · SFC sequences</strong></a></td>
+        <td>~4–5 h</td>
+        <td>Car-factory simulator, Labs 04–05 · <a href="../ar/sfc-sequences/">بالعربية</a></td>
       </tr>
-      <tr data-sprint-id="cap">
+      <tr data-sprint-id="u8">
         <td class="plc-dash__status"></td>
-        <td><a href="../../sprints/07-capstone/"><strong>🏆 Capstone — Burner Sequence</strong></a></td>
-        <td>Synthesis</td>
-        <td>10 h+</td>
-        <td>
-          <a href="../../reference/glossary/">Glossary</a> ·
-          <a href="../../reference/manufacturer-mapping/">Manufacturer mapping</a>
-        </td>
+        <td><a href="../units/analog-scaling-pid-basics/"><strong>8 · Analog scaling &amp; PID basics</strong></a></td>
+        <td>~4 h</td>
+        <td>Lab 03 thresholds only · <a href="../ar/analog-scaling-pid-basics/">بالعربية</a></td>
+      </tr>
+      <tr data-sprint-id="u9">
+        <td class="plc-dash__status"></td>
+        <td><a href="../units/safety-honest-limits/"><strong>9 · Safety with honest limits</strong></a></td>
+        <td>~4 h</td>
+        <td>Lab 06, Workbook 06 · <a href="../ar/safety-honest-limits/">بالعربية</a></td>
+      </tr>
+      <tr data-sprint-id="u10">
+        <td class="plc-dash__status"></td>
+        <td><a href="../units/tia-portal-hands-on/"><strong>10 · TIA Portal hands-on (PLCSIM)</strong></a></td>
+        <td>~6–8 h</td>
+        <td>PLCSIM itself · <a href="../ar/tia-portal-hands-on/">بالعربية</a></td>
       </tr>
     </tbody>
   </table>
 </div>
+
+A unit is **done** when you have read it, solved its six exercises yourself
+before opening the solutions, and can answer its five self-check questions
+without looking back. Daily reinforcement: the
+[122-question bank with explained answer key](units/daily-questions-answer-key.md)
+and the [flashcards](../flashcards/obsidian/all-sprints.md). The full
+per-unit training map — which lab, tool, workbook and question set supports
+each unit, and where no practical support exists yet — is on the
+[units index](units/index.md).
 
 ---
 
@@ -131,26 +115,39 @@ same data, so ticking one updates the other.
 
 | Status | Meaning |
 |:------:|---------|
-| ⬜ **Not started** | You haven't opened this sprint yet. The default. |
-| 🟡 **In progress** | You're partway through — reading, working the labs, or mid-workbook. |
-| ✅ **Done** | Definition of Done met: reading finished, lab green, flashcards reviewed. |
+| ⬜ **Not started** | You haven't opened this unit yet. The default. |
+| 🟡 **In progress** | You're partway through — reading or working the exercises. |
+| ✅ **Done** | Exercises solved unaided and self-check answered without looking back. |
 
 Click a status cell to cycle it: *not started → in progress → done → not started*.
 
 !!! tip "Prefer GitHub Issues?"
 
     They still work, and they're better when you want to write reflections or
-    have someone review your progress. Open one per sprint from the
-    `🏃 Sprint Progress Tracker` template. This dashboard is the zero-friction
-    option for tracking *where you are*; the Issues are for capturing *what you
+    have someone review your progress. This dashboard is the zero-friction
+    option for tracking *where you are*; Issues are for capturing *what you
     learned*.
 
-## ✅ Definition of Done, per sprint
+---
 
-Each sprint page ends with its own checklist. In short, a sprint is done when:
+## 📚 Secondary: the optional Bolton sprint companion
 
-1. The Bolton chapters are read
-2. The workbook is completed
-3. The sprint's labs pass the auto-grader
-4. The flashcards have been reviewed at least once
-5. Your reflection is written down somewhere you'll find it again
+Only if you own Bolton: the sprints walk the book chapter by chapter. They
+are not required for the units, and where they differ, the units are the
+corrected version. Each sprint page links to the matching unit(s).
+
+| Sprint | Bolton | Time | Materials |
+|---|---|---|---|
+| [0 · Orientation](../sprints/00-orientation/README.md) | — | ~1 h | [Cheat sheet](../sprints/00-orientation/cheatsheet.md) · [Pre-assessment](../sprints/00-orientation/pre-assessment.md) |
+| [1 · Architecture & I/O](../sprints/01-architecture-and-io/README.md) | Ch. 1–2 | 5–7 h | [Cheat sheet](../sprints/01-architecture-and-io/cheatsheet.md) · [Scan visualizer](../interactive-tools/scan-cycle-visualizer/index.html) · [Lab 01](../challenge-labs/lab-01-traffic-light/README.md) |
+| [2 · Digital Foundations](../sprints/02-digital-foundations/README.md) | Ch. 3–4 | 5–7 h | [Cheat sheet](../sprints/02-digital-foundations/cheatsheet.md) · [Number converter](../interactive-tools/number-converter/index.html) |
+| [3 · Ladder & FBD](../sprints/03-ladder-and-fbd/README.md) | Ch. 5 | 6–8 h | [Cheat sheet](../sprints/03-ladder-and-fbd/cheatsheet.md) · [Ladder playground](../interactive-tools/ladder-simulator/index.html) · [Lab 02](../challenge-labs/lab-02-conveyor-sort/README.md) |
+| [4 · IEC 61131-3 Languages](../sprints/04-iec-61131-languages/README.md) | Ch. 6 | 6–8 h | [Cheat sheet](../sprints/04-iec-61131-languages/cheatsheet.md) · [Factory sim](../interactive-tools/car-factory-simulator/index.html) |
+| [5 · Timers, Counters, Registers](../sprints/05-timers-counters-registers/README.md) | Ch. 7–12 | 7–9 h | [Cheat sheet](../sprints/05-timers-counters-registers/cheatsheet.md) · [Timer playground](../interactive-tools/timer-counter-playground/index.html) · [Lab 03](../challenge-labs/lab-03-tank-fill-drain/README.md) · [Lab 04](../challenge-labs/lab-04-batch-mixer/README.md) |
+| [6 · Design & Safety](../sprints/06-program-design-and-safety/README.md) | Ch. 13–14 | 7–9 h | [Cheat sheet](../sprints/06-program-design-and-safety/cheatsheet.md) · [Lab 05](../challenge-labs/lab-05-burner-sequence/README.md) · [Lab 06](../challenge-labs/lab-06-emergency-stop/README.md) |
+| [🏆 Capstone — Burner Sequence](../sprints/07-capstone/README.md) | Synthesis | 10 h+ | [Glossary ](../reference/glossary.md) · [Manufacturer mapping](../reference/manufacturer-mapping.md) |
+
+A sprint is done when its Bolton chapters are read, its workbook is
+completed, its labs pass the auto-grader, its flashcards have been reviewed
+at least once, and your reflection is written down somewhere you'll find it
+again.

@@ -1,5 +1,7 @@
 # ⏱️ Timer / Counter Playground
 
+> **Supports [Unit 4 · Timers](../../docs/units/timers-ton-tof-tp.md) and [Unit 5 · Counters](../../docs/units/counters-ctu-ctd-ctud.md)** — TON/TOF/TP and CTU side by side. Honest limit: no CTD, CTUD or retentive counter in this tool yet.
+
 A browser-based, side-by-side visualizer for the four IEC 61131-3 timing
 primitives — TON, TOF, TP, and CTU — driven by a configurable input pulse
 train. Open [`index.html`](index.html) in any browser — no build, no install,

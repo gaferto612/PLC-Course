@@ -6,6 +6,8 @@ description: >-
 ---
 # 🏆 Capstone — Industrial Boiler Burner Start-Up Sequence
 
+> **Self-contained units:** [Unit 7 · SFC sequences](../../docs/units/sfc-sequences.md) and [Unit 9 · Safety with honest limits](../../docs/units/safety-honest-limits.md) prepare this capstone without the textbook. The capstone belongs to the optional Bolton companion path.
+
 > **Bridges:** Sprints 4 (SFC), 5 (timers), 6 (safety) — and is directly applicable to real-world burner management systems and kedelpasser-style industrial training.
 > **Time budget:** 10 hours+ — deliberately open-ended; this is a portfolio piece, not a timed exercise.
 

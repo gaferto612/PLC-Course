@@ -6,6 +6,8 @@ description: >-
 ---
 # Sprint 5 Cheat Sheet — Timers, Counters, Registers, Data
 
+> **Self-contained units:** [Unit 4 · Timers TON, TOF, TP](../../docs/units/timers-ton-tof-tp.md) and [Unit 5 · Counters CTU, CTD, CTUD](../../docs/units/counters-ctu-ctd-ctud.md) teach this material without the textbook. This sprint is the optional Bolton companion.
+
 ## ⏱️ Timer Family
 
 In IEC 61131-3 the enable input is called `IN` and the elapsed time `ET`; many

@@ -279,6 +279,24 @@ END_FOR;
 Average_Temp := Sum / 10.0;
 ```
 
+An **array** is a row of values of one type under one name, declared with
+its bounds — the first and last index you may use:
+
+```pascal
+VAR
+    Temp_Sensor : ARRAY[1..10] OF REAL;
+END_VAR
+```
+
+`Temp_Sensor[1]` is the first element, `Temp_Sensor[10]` the last, and
+`Temp_Sensor[i]` is whichever element the loop counter `i` currently
+names. The bounds are part of the declaration, not a suggestion: asking
+for `Temp_Sensor[11]` or `Temp_Sensor[0]` is outside the array — many
+platforms fault the CPU or read neighbouring memory, so a loop that walks
+an array must stay inside the declared bounds, exactly as `1 TO 10` does
+above. (Arrays are only introduced here as far as loops need them; data
+types and structures in depth are a later topic.)
+
 `WHILE` repeats while a condition holds, when the count is not known ahead:
 
 ```pascal

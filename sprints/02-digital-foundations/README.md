@@ -7,6 +7,8 @@ description: >-
 ---
 # Sprint 2 — Digital Foundations & Number Systems
 
+> **Self-contained units:** no unit teaches number systems in depth yet — this sprint remains the place for binary/hex and legacy octal/BCD literacy. Start from the [ten units](../../docs/units/index.md) for the main path; this sprint is the optional Bolton companion.
+
 > **Bolton chapters:** 3–4
 > **Time budget:** 5–7 hours
 > **Core concept:** PLCs think in bits — fluency in binary and hex is the price of admission to addressing memory, decoding I/O, and reading manufacturer documentation. Octal and BCD are **legacy** notations: learn them to read older systems and documentation, not because modern tag-based work (TIA Portal, Studio 5000) uses them day to day.

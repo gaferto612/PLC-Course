@@ -427,9 +427,11 @@ protecting against overfilling.
 
 **Required behaviour:**
 
-1. Pump starts on Start only if permissives allow: **not** high-high
-   level, **and** discharge valve proven open. (A permissive is a
-   condition that must be true before starting is allowed.)
+1. Pump starts on Start only if permissives allow: **not** high level,
+   **not** high-high level, **and** discharge valve proven open. (A
+   permissive is a condition that must be true before starting is allowed.
+   High level inhibits starting just as it stops a running pump in
+   requirement 2 — the tank is already full.)
 2. Once running, the pump seals in and runs until: operator presses
    Stop, **or** high level is reached (tank full — normal stop), **or**
    high-high level is reached (protective stop), **or** the valve proof
@@ -583,11 +585,11 @@ is healthy, but `Tank_High_Level` is TRUE. The operator presses Start.
 Does the pump start? Which requirement decides this?
 
 ??? success "Solution"
-    No. High level is a stop condition in the expression
-    (`AND NOT Tank_High_Level`), so the whole rung is FALSE regardless
-    of Start. Requirement 2: reaching high level stops the pump and
-    prevents starting until the level falls — the tank is full, and
-    filling must not continue.
+    No. High level is both a start inhibition and a stop condition in
+    the expression (`AND NOT Tank_High_Level`), so the whole rung is
+    FALSE regardless of Start. Requirements 1–2: high level prevents
+    starting and stops a running pump until the level falls — the tank
+    is full, and filling must not continue.
 
 ### Exercise 6 — Force discipline
 
@@ -663,7 +665,7 @@ pending native review, as in the other units.
 | input / output | indgang / udgang | مدخل / مخرج |
 | PLC tag | PLC-tag | وسم / متغير مسمّى |
 | ladder diagram (KOP) | stigediagram | مخطط سلّمي |
-| seal-in / latching | selvlåsning | تثبيت ذاتي |
+| seal-in / latching | selvhold | تثبيت ذاتي |
 | normally closed (NC) | brydekontakt | ملامس مغلق طبيعيًا |
 | normally open (NO) | sluttekontakt | ملامس مفتوح طبيعيًا |
 | permissive | startbetingelse | شرط سماح بالتشغيل |

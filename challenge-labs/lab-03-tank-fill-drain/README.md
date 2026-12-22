@@ -6,6 +6,8 @@ description: >-
 ---
 # Lab 03 — Tank Fill/Drain with Level Control
 
+> **Supports:** [Unit 8 · Analog scaling & PID](../../docs/units/analog-scaling-pid-basics.md) and [Unit 6 · Structured Text](../../docs/units/structured-text-from-zero.md) — analog thresholds (scaling itself is taught in Unit 8; this lab does not scale raw counts). The ten units are the main path; this lab is practice for them.
+
 > **Sprint:** 5 — Timers, Counters, Registers
 > **Languages allowed:** ST or LD
 > **Time:** ~2 hours

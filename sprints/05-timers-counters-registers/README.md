@@ -6,6 +6,8 @@ description: >-
 ---
 # Sprint 5 — Timers, Counters, Shift Registers, Data Handling
 
+> **Self-contained units:** [Unit 4 · Timers TON, TOF, TP](../../docs/units/timers-ton-tof-tp.md) and [Unit 5 · Counters CTU, CTD, CTUD](../../docs/units/counters-ctu-ctd-ctud.md) teach this material without the textbook. This sprint is the optional Bolton companion.
+
 > **Bolton chapters:** 7–12
 > **Time budget:** 7–9 hours
 > **Core concept:** Real-world automation is mostly about *time* and *count* — internal relays, timers, and counters turn instantaneous Boolean logic into stateful machines that remember, delay, and sequence.

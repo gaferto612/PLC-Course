@@ -430,13 +430,13 @@ Lamp := Blink_Timer.Q;
 How does it work? At first `Q` is FALSE, so `IN` is TRUE and counting
 starts. After one second `Q` becomes TRUE, so in the next cycle `IN`
 becomes FALSE, the timer resets and `Q` returns to FALSE, so `IN` becomes
-TRUE again and counting restarts. The result: the output toggles roughly
-every second — one second off while counting, then a very short flash at
-the moment counting completes, then one second off again. Beware a common
-misnomer here: calling this pattern a "one-second square wave". The full
-toggle cycle is about two seconds, not one, because each toggle needs a
-full PT, and the output is not on for half the time but only for a brief
-flash. If you want a lamp that is on for one second and off for one second,
+TRUE again and counting restarts. The result: the output is off while
+counting (about PT), then flashes very briefly — Q is TRUE for about one
+scan — then counting restarts. So the flash repeats every **about PT plus
+one scan** (about one second for `PT := T#1s`), not every two seconds.
+Beware a common misnomer here: calling this pattern a "one-second square
+wave". The period is roughly right, but the output is not on for half the
+time — only for a brief flash once per period. If you want a lamp that is on for one second and off for one second,
 evenly, use two timers: the first counts the off-time and starts the
 second, the second counts the on-time and resets the first. For a short heartbeat pulse every second, the pattern above is perfect — called by its correct name.
 
@@ -569,8 +569,8 @@ actually give, and how do you fix the design?
 
 ??? success "Solution"
     It does not meet the requirement. A self-resetting timer gives a very
-    short flash roughly every second, not a full second of light, and the
-    full toggle cycle is about two seconds. The fix uses two timers: the
+    short flash (about one scan long) repeating every PT plus one scan —
+    about every second here — not a full second of light. The fix uses two timers: the
     first counts the off-second and then starts the second, the second
     counts the on-second and then resets the first, and the lamp follows
     the second timer's output. Or, if your platform offers a ready-made
@@ -619,9 +619,9 @@ Answer without looking back at the explanation, then compare.
        so any interruption resets the count. In TP only the moment of the
        FALSE-to-TRUE transition starts the pulse, and afterwards `IN` is
        ignored until the pulse ends.
-    5. It toggles roughly every second, and the flash is very short — only
-       the moment counting completes — so the full cycle is about two
-       seconds, and it is not an even square wave.
+    5. It flashes roughly every second — period about PT plus one scan —
+       and the flash is very short, about one scan at the moment counting
+       completes, so it is not an even square wave.
 
 ## Summary table
 

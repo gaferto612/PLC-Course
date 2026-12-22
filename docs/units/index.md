@@ -29,3 +29,30 @@ Suggested order:
 10. [TIA Portal hands-on with PLCSIM](tia-portal-hands-on.md) — the practical unit: build, compile, simulate and diagnose a small S7-1200 project. Unlike the first nine, following it hands-on needs Siemens TIA Portal (21-day trial) on a Windows PC; reading it needs nothing.
 
 Practising with the daily challenge? The [daily questions answer key](daily-questions-answer-key.md) gives the answer and a short explanation for all 122 questions, in bank order.
+
+## Training map: time, prerequisites and practice support per unit
+
+Times assume reading the unit and solving its six exercises before opening
+the solutions. Prerequisites are the earlier units named; every unit also
+stands alone for revision. "No practical support yet" is stated honestly
+where the exercises inside the unit are currently the only practice.
+
+| Unit | Time | Prerequisites | Lab / tool / workbook support | Questions & cards |
+|---|---|---|---|---|
+| 1 · PLC basics & scan cycle | ~4 h | None | [Scan-cycle visualizer](../../interactive-tools/scan-cycle-visualizer/index.html); Sprint 1 companion | Daily bank (scan/basics), flashcards Sprint 1 |
+| 2 · Ladder logic | ~4–5 h | Unit 1 | [Ladder playground](../../interactive-tools/ladder-simulator/index.html) (gates, seal-in, SR — no timers/counters); [Workbook 03](../../workbooks/README.md); Sprint 3 | Daily bank (ladder), flashcards Sprint 3 |
+| 3 · I/O wiring | ~4 h | Units 1–2 | [Workbook 01](../../workbooks/README.md) (I/O mapping); Sprint 1. **No wiring tool or lab yet** — the unit's datasheet exercise is the practice | Daily bank (I/O), flashcards Sprint 1 |
+| 4 · Timers | ~4–5 h | Units 1–2 | [Timer/counter playground](../../interactive-tools/timer-counter-playground/index.html) (TON/TOF/TP); [Workbook 05](../../workbooks/README.md); labs use pre-computed timer flags, not real TON calls | Daily bank (timers), flashcards Sprint 5 |
+| 5 · Counters | ~4–5 h | Units 1, 4 | Playground covers **CTU only** (no CTD/CTUD/retentive counter yet); Sprint 5. **No counter lab yet** | Daily bank (counters), flashcards Sprint 5 + units section |
+| 6 · Structured Text | ~5 h | Units 2, 4–5 | [Labs 01–06](../../challenge-labs/lab-01-traffic-light/README.md) (auto-graded ST); [car-factory simulator](../../interactive-tools/car-factory-simulator/index.html); Sprint 4 | Daily bank (ST/languages), flashcards Sprint 4 |
+| 7 · SFC sequences | ~4–5 h | Unit 6 | Car-factory simulator (SFC + ST); Labs 04–05; [capstone](../../sprints/07-capstone/README.md) | Daily bank (SFC), flashcards Sprint 4 |
+| 8 · Analog & PID | ~4 h | Units 3, 6 | Lab 03 uses analog thresholds only. **No scaling/PID tool or lab yet** — worked numbers in the unit are the practice | Daily bank (analog/PID), flashcards units section |
+| 9 · Safety | ~4 h | Units 2, 7 | [Lab 06](../../challenge-labs/lab-06-emergency-stop/README.md) (standard-PLC coordination around a Cat 1 stop); Lab 05; [Workbook 06](../../workbooks/README.md) (FMEA); Sprint 6 | Daily bank (safety), flashcards Sprint 6 + units section |
+| 10 · TIA Portal | ~6–8 h | Units 2, 4, 6 (9 for force limits) | PLCSIM itself, with the unit's test script. **No separate tool or lab yet** | Daily bank (TIA/PLCSIM), flashcards units section |
+
+Reference shelf for all units: [glossary](../../reference/glossary.md),
+[Arabic–Danish–English glossary](../../reference/glossary-ar-da.md),
+[IEC 61131-3 quickref](../../reference/iec-61131-3-quickref.md),
+[manufacturer mapping](../../reference/manufacturer-mapping.md) and
+[further reading](../../reference/further-reading.md). Track completion on
+the [progress dashboard](../progress.md).

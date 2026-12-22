@@ -6,6 +6,8 @@ description: >-
 ---
 # Sprint 0 — Orientation
 
+> **Main path first:** the [ten self-contained units](../../docs/units/index.md) (English and Arabic, no textbook) are the course's main path. This sprint is the optional Bolton companion's orientation.
+
 > **Bolton chapters:** Preface + Ch. 1 intro
 > **Time budget:** ~1 hour
 > **Core concept:** Before the clock starts — set up your tools, take the pre-assessment, and get your bearings.

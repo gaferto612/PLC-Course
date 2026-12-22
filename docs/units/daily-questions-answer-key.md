@@ -2,12 +2,14 @@
 title: Daily questions — answer key
 description: >-
   Answer key for the 122 daily PLC challenge questions, aligned to the
-  nine self-contained units, with a short explanation for every answer.
+  ten self-contained units, with a short explanation for every answer.
 ---
 
 # Daily questions — answer key
 
-These answers match `reference/daily-questions.txt` question for question, in the same order and numbering: question 1 here is line 1 of the bank. The questions were aligned to the self-contained units — topics the course does not teach were replaced with questions on taught material — so every answer can be checked against the nine units and the sprint material. Try the question first, then read the answer.
+These answers match `reference/daily-questions.txt` question for question, in the same order and numbering: question 1 here is line 1 of the bank. Every question is aligned to the ten self-contained units: topics the units do not teach (BCD/octal drills, shift registers, FMEA/RPN scoring, R_TRIG as a named block, simulating in CODESYS instead of PLCSIM) were replaced with questions on taught material, and the bank was rebalanced so Unit 10 (TIA Portal/PLCSIM) and Unit 5 (counters) are actually tested. Try the question first, then read the answer.
+
+Topic distribution after the 2026-12-22 rebalance (122 questions): safety 21, analog/PID 15, Structured Text/languages 14, ladder 13, basics/scan 12, I/O wiring 13, TIA Portal/PLCSIM 12, timers 9, counters 8, SFC 6. Before: safety 26, analog/PID 20, ladder 12, I/O 12, ST/languages 12, basics/scan 11, timers 7, SFC 5, counters 3, TIA Portal 2, and 12 questions with no unit home.
 
 !!! warning "Safety answers are study material"
     The safety and burner answers explain principles taught in [Safety with honest limits](safety-honest-limits.md) and the capstone. They do not qualify anyone to design, modify or validate a safety function or burner management system; that needs risk assessment, the applicable standards and qualified people.
@@ -22,9 +24,9 @@ These answers match `reference/daily-questions.txt` question for question, in th
 
 **Answer:** A sourcing (PNP) device sends current from +24 V into the input, so the input common sits on 0 V (sinking input). A sinking (NPN) device pulls the terminal toward 0 V, so the common sits on +24 V (sourcing input). Labels vary by vendor — check which rail the common is on.
 
-### 3. Convert 173 decimal to binary and to BCD. Why are they different?
+### 3. In TIA Portal, why must the S7-1200 CPU you add to the project match the real (or simulated) CPU's order number and firmware?
 
-**Answer:** 173 decimal = binary 10101101. BCD encodes each decimal digit in 4 bits: 1=0001, 7=0111, 3=0011, so 0001 0111 0011. They differ because BCD is digit-by-digit decimal, not a positional binary value.
+**Answer:** Downloads and simulation check the configured device against the target: a mismatched CPU or firmware makes PLCSIM refuse to start or the download complain about the device. Match the project CPU to what PLCSIM supports (classic vs G2 in current versions) and, on real hardware, to the cabinet CPU digit for digit.
 
 ### 4. Why is a 4-20 mA signal preferred over a 0-10 V signal for long cable runs?
 
@@ -70,9 +72,9 @@ These answers match `reference/daily-questions.txt` question for question, in th
 
 **Answer:** A retentive timer keeps its elapsed value through input loss and, if configured in retentive memory, through power loss, resuming instead of restarting. Use it for accumulated run time or processes that must not restart their timing; retention is a memory configuration, not magic in the timer.
 
-### 15. What does BCD stand for and where do you encounter it in industrial systems?
+### 15. In TIA Portal, what is the difference between a compile error and a compile warning, and which one blocks downloading?
 
-**Answer:** BCD is binary-coded decimal: each decimal digit stored in 4 bits. It survives in thumbwheel switches, some displays, legacy counters and older device interfaces that speak decimal digits.
+**Answer:** Errors (red in the Inspector) block downloading and must all be fixed — an undefined tag, a wrong data type, a missing block. Warnings still allow download but announce something suspicious, such as an unused variable or overlapping address. Zero errors is the gate to downloading; warnings are read, understood, and only then accepted.
 
 ### 16. Why is the watchdog timer important in a PLC?
 
@@ -82,17 +84,17 @@ These answers match `reference/daily-questions.txt` question for question, in th
 
 **Answer:** It stores an intermediate result so several rungs can use one named condition instead of repeating a long contact chain. It is memory inside the program, with no terminal on the module.
 
-### 18. How does a shift register help track parts on a conveyor?
+### 18. A CTU counter has PV = 24 and has counted 23 bottles. What are CV and Q, and what happens on the next bottle's rising edge?
 
-**Answer:** Each shift moves one bit per part position along the conveyor, so a 'reject' or 'tall' bit travels with its part to the diverter. The register is a software picture of physical positions, advanced by a sensor or encoder pulse.
+**Answer:** CV = 23 and Q is still FALSE, because a CTU's Q means CV >= PV. The next rising edge makes CV = 24, so Q becomes TRUE — the divert/stop point in a batch count. Counting does not stop at PV by itself; your logic must reset or stop the batch.
 
 ### 19. What is the difference between a safety relay and a safety PLC?
 
 **Answer:** A safety relay is a dedicated, certified device for one defined function: dual channels in, monitored outputs out, EDM feedback checked. A safety PLC is programmable and certified, handling many zones and functions with redundant hardware and self-monitoring. Both are classified safety devices; a standard PLC is not.
 
-### 20. What is FMEA and what does the RPN value tell you?
+### 20. On a CTUD counter, what do the R and LD inputs each do, and why does resetting at the wrong moment lose a part?
 
-**Answer:** FMEA lists failure modes and scores severity, occurrence and detection; RPN is their product. A high RPN flags where to act first, but equal RPNs can hide very different severity, so never rank by the number alone.
+**Answer:** R resets CV to 0; LD loads CV with the preset value PV. If you reset while a part is still in front of the sensor, that part's edge has already been counted and will not be counted again, so the batch silently loses one. Reset only when the counting zone is clear and the batch is complete.
 
 ### 21. Why is the seal-in latch the most common rung pattern in industrial control?
 
@@ -102,13 +104,13 @@ These answers match `reference/daily-questions.txt` question for question, in th
 
 **Answer:** SFC is Sequential Function Chart: boxes for steps, lines and bars for transitions, actions attached to steps. Ladder shows contact logic rung by rung; SFC shows where the sequence is and what moves it on.
 
-### 23. What hazard does the trial-for-ignition timeout protect against in burner control?
+### 23. In TIA Portal, why give signals PLC tag names like `Tank_High_Level` instead of using absolute addresses like `%I0.3` everywhere in the program?
 
-**Answer:** It limits how long unburned gas can flow while ignition is attempted. Without the timeout, gas accumulates in the firebox and a late ignition becomes an explosion instead of a flame.
+**Answer:** Tags make logic readable and maintainable: `Tank_High_Level` says what the signal means at 3 a.m. during fault-finding, while `%I0.3` says only where it is wired. Keep absolute addresses in the tag table only, so rewiring changes one line, not fifty rungs.
 
-### 24. Siemens still lets you read legacy AWL/STL on some CPUs, while Allen-Bradley Studio 5000 has no IL editor. Which Siemens CPUs support STL, which do not, and what should new code use instead?
+### 24. What is PLCSIM, and what are the steps from a compiled TIA project to a running simulated CPU?
 
-**Answer:** Allen-Bradley Studio 5000 simply has no IL editor, so there is no Allen-Bradley IL to compare. Siemens STL/AWL runs on S7-300/400 and S7-1500, but not on S7-1200 (LAD, FBD, SCL only). Write new code in LAD/FBD/SCL/GRAPH and treat STL as legacy to read and migrate.
+**Answer:** PLCSIM is Siemens' simulated S7 CPU on your PC. Compile clean, start simulation, choose the PLCSIM PG/PC interface, review the load preview (target = simulator, not a real PLC), load, then start the module to RUN. It proves logic behaviour for tested inputs — not wiring, sensor behaviour or safety.
 
 ### 25. What is the typical scan time of a small modern PLC, and what extends it?
 
@@ -168,13 +170,13 @@ These answers match `reference/daily-questions.txt` question for question, in th
 
 **Answer:** Integer division truncates: a fraction below 1 becomes 0 and the reading collapses. Convert to REAL first, scale in floating point, then convert the final engineering value if an integer is needed.
 
-### 39. What is the difference between resolution and accuracy on an analog input card?
+### 39. In ST, a FOR loop walks `Temp_Sensor[1..10]`. Why must the loop stay inside 1..10, and what can happen if it asks for element 11?
 
-**Answer:** Resolution is the smallest step the converter can report (bits); accuracy is how close the reported value is to the true value, including drift and calibration. More bits do not fix an inaccurate or badly ranged signal.
+**Answer:** The bounds are part of the array declaration `ARRAY[1..10] OF REAL`; element 11 does not exist. Depending on platform, an out-of-bounds access faults the CPU or reads neighbouring memory and returns a plausible-looking wrong value. A loop over an array must have known, in-bounds limits — that is also what makes it safe inside a scan.
 
-### 40. A 0-10 V signal travels 80 m next to a motor power cable. What two problems do you expect, and what is the fix?
+### 40. Why does a PLC input filter exist, what does it trade away, and when would you shorten it?
 
-**Answer:** Expect induced noise from the motor cable and voltage drop along 80 m, both shifting the reading. Route away from power cables, use screened twisted pair earthed as the plant standard directs, or better use 4-20 mA current transmission.
+**Answer:** The filter rejects contact bounce and electrical noise so a flickering signal does not become many false edges. The trade is delay: a genuine pulse shorter than the filter time plus scan effects can be missed. Shorten it only for genuinely fast signals, accepting more noise sensitivity — and check the datasheet values first.
 
 ### 41. What is the difference between a TON timer's PT and its ET?
 
@@ -220,9 +222,9 @@ These answers match `reference/daily-questions.txt` question for question, in th
 
 **Answer:** Display the stored bit, because that is the state the rest of the program and the output actually use. Rung power flow in an online view can mislead when set/reset or later rungs write the same bit — the double-coil trap in disguise.
 
-### 52. What does R_TRIG produce, and for how many scans?
+### 52. A batch counter must keep its count through a power failure. What decides whether CV survives, and what must you verify before trusting it?
 
-**Answer:** R_TRIG outputs TRUE for exactly one scan on the rising edge (FALSE to TRUE) of its input. It turns a level into an event.
+**Answer:** Retention is a memory configuration, not an inherent property of the counter: CV survives only if the counter's data sits in memory configured retentive in the project. Verify the retentive-memory settings and test by cutting and restoring power in a safe environment before relying on the count for production or quality.
 
 ### 53. A pushbutton is held down for five seconds in front of an IEC CTU counter. How many counts does it add, why is no separate one-shot needed, and what actually causes double counting?
 
@@ -262,13 +264,13 @@ These answers match `reference/daily-questions.txt` question for question, in th
 
 **Answer:** Parallel divergence and convergence are drawn, not encoded: branches run together and the chart waits for all of them. In ladder the same recipe becomes flags and interlocks that are hard to read and easy to get subtly wrong. Several steps can be active at once in parallel branches — that is the point.
 
-### 62. IL was removed from IEC 61131-3 in the 2025 fourth edition. Why do you still need to read AWL/STL in 2026?
+### 62. In TIA Portal simulation, when do you use watch-table modify, and when would forcing be the wrong tool?
 
-**Answer:** Installed plants still run it, and maintenance means reading what is there, not what the standard now prefers. AWL/STL survives on S7-300/400 and S7-1500 systems; you read it to migrate it, not to write new code in it.
+**Answer:** Modify in a watch table sets an input/memory value the program and field can still overrule — the normal test bench in PLCSIM. Forcing overrides program and real signals until removed; on a real plant it needs site procedures and permits, must never touch safety signals, and every force must be removed and verified. For learning and testing logic, modify is the right tool.
 
-### 63. Convert this IL to ST: LD START / ANDN STOP / ST MOTOR. What is the ST line?
+### 63. A forced output is holding a valve open while the logic commands it closed. What do you do before walking away, every time?
 
-**Answer:** `MOTOR := START AND NOT STOP;` LD loads START, ANDN ANDs the negation of STOP, ST stores the result — one Boolean assignment in ST.
+**Answer:** Remove the force and verify removal — check the force table is empty and the CPU's force indication is clear, and confirm the output follows the logic again. A forgotten force leaves the plant looking normal while one signal is frozen by hand; that has caused real accidents.
 
 ### 64. What is the difference between Siemens KOP, FUP, SCL, and GRAPH?
 
@@ -326,9 +328,9 @@ These answers match `reference/daily-questions.txt` question for question, in th
 
 **Answer:** STO (Safe Torque Off) removes torque at once and the motor coasts: stop category 0, and it holds nothing, so a vertical axis can descend without a brake. SS1 brakes on a monitored ramp, then applies STO at standstill or on time limit: stop category 1.
 
-### 78. What are muting and blanking on a light curtain, and why must they never be enabled by experiment on shift?
+### 78. What is the difference between a normal process image, a partial process image and a hardware interrupt — and when is the faster path justified?
 
-**Answer:** Muting temporarily suspends the curtain for material passing on a conveyor under strict conditions with extra sensors; blanking ignores set beams for a fixed workpiece. Both are engineered holes in the safeguard — qualified design and validation only, never a shift experiment to speed production.
+**Answer:** Normally the program works on the process image updated once per scan. A partial process image updates a defined subset more often, and a hardware interrupt runs a task immediately on a signal edge. The faster path is justified only when the process genuinely needs sub-scan response — it adds complexity and timing interactions, so it is a deliberate design choice, not a default.
 
 ### 79. A sensor changes just after the input image is read. Why can the worst-case response time approach twice the cycle time, plus input and output delays?
 
@@ -378,27 +380,27 @@ These answers match `reference/daily-questions.txt` question for question, in th
 
 **Answer:** A WHILE loop that never exits, or iterates too long, stretches one scan past the watchdog limit and faults the CPU. Keep loops bounded, do a fixed small amount of work per scan, and never wait inside a loop for a field signal.
 
-## Questions 91–122: Practice, analog faults and burner sequence
+## Questions 91–122: Practice, analog faults, TIA Portal and safety limits
 
 ### 91. A conveyor photoeye flickers at the edge of a box. How do you debounce it in logic without masking real jams?
 
 **Answer:** Require the signal to be stable for a short time before accepting a change — a small TON on the photoeye, or count only a clean rising edge with a minimum gap — sized well below real box spacing. Too long a delay masks genuine jams and close parts, so debounce the flicker, not the process; also fix alignment and sensing distance first.
 
-### 92. How does a shift register lose track of parts after an E-stop, and how do you make it recoverable?
+### 92. On a CTUD counter, CU and CD both receive rising edges in the same scan. What should you assume about CV, and how do you design so it does not matter?
 
-**Answer:** The register is a picture of positions; an E-stop halts the conveyor but parts may be removed, added or shifted by hand, and non-retentive bits may clear on power loss. Make it recoverable with retentive storage plus a defined restart: re-prove positions with sensors, or purge and re-register parts before automatic running resumes.
+**Answer:** Do not assume a clean +1 or −1: simultaneous up/down edges are a race whose result depends on the platform's internal order. Design so it cannot happen in normal operation — interlock the two directions in logic, or count entries and exits in a way that one scan cannot present both edges — and test the behaviour if it can.
 
 ### 93. What is the difference between the normal process image and a partial process image or hardware interrupt, and when is the faster path justified?
 
 **Answer:** The normal image is refreshed once per cycle for the main program. A partial image or hardware interrupt refreshes a defined set of inputs for a fast task or event, at the cost of complexity and timing surprises. Justify it only when the normal cycle demonstrably misses the event — and remember it does not make a standard PLC safety-rated.
 
-### 94. Why are octal I/O addresses on legacy Allen-Bradley systems a trap for programmers?
+### 94. A PROFINET station in your TIA project is unreachable online. What do you check first: device name, IP address, or the program?
 
-**Answer:** Octal addresses count 0–7 then jump to 10, so I:1/10 is the ninth point, not the eleventh, and digits 8 and 9 never appear. Programmers reading them as decimal wire and program the wrong points; modern tag-based systems avoid the trap.
+**Answer:** Device identity and link first: the station's PROFINET device name and IP address must match the project, and the cable/link must be healthy. A name or IP mismatch means you are not talking to the device you think you are; no program change fixes that. Then read the diagnostic buffer.
 
-### 95. Convert 0x2F to binary and to BCD. Why are the BCD bits different from the binary bits?
+### 95. A CTU counter is configured with PV = 0 and no pulses have arrived. Is Q TRUE or FALSE, and why does this trap beginners?
 
-**Answer:** 0x2F = 47 decimal = binary 0010 1111. BCD encodes digits 4 and 7 separately: 0100 0111. BCD bits differ because each 4-bit group is a decimal digit, not part of one binary value.
+**Answer:** Q is TRUE already: a CTU's Q means CV >= PV, and 0 >= 0. Beginners expect PV = 0 to mean 'count nothing, output off', but it means 'target already reached'. Always check the preset value before blaming wiring or edges.
 
 ### 96. What is two's complement, and what is -1 in 16-bit two's complement hex?
 
@@ -412,9 +414,9 @@ These answers match `reference/daily-questions.txt` question for question, in th
 
 **Answer:** Integer division truncates toward zero: raw 10000, scaled as (10000/27648)*100 in integers, gives 0×100 = 0 instead of about 36%. Convert to REAL before dividing and the fraction survives.
 
-### 99. What is the difference between a thermocouple and an RTD, and which do you pick for a 0-150 °C tank?
+### 99. Why can a standard CPU and standard program never be the safety path for an emergency stop, however well the logic is written?
 
-**Answer:** An RTD (e.g. Pt100) changes resistance with temperature: accurate and stable over moderate ranges. A thermocouple generates a small voltage from a junction of two metals: wider range, faster, less accurate. For a 0–150 °C tank, pick the RTD.
+**Answer:** Safety functions need safety-rated hardware and a validated safety program, designed and assessed as a safety function (PL/SIL, architecture, diagnostics). A standard program can coordinate — request a controlled stop, signal readiness — but its failure must not be able to defeat the E-stop, which is Cat 0 or Cat 1, never Cat 2. Forcing or editing standard logic must never be able to bypass it.
 
 ### 100. A Siemens 4-20 mA channel reads 30000 counts, then later 32767. What does each value mean, and what should the program do with each?
 
@@ -452,37 +454,37 @@ These answers match `reference/daily-questions.txt` question for question, in th
 
 **Answer:** Use a rising-edge (R_TRIG) from the button to toggle the output once per press: on the edge, Output := NOT Output. Without edge detection the toggle flips every scan while the button is held.
 
-### 109. What is a permissive chain for a burner start, in order, before the pilot valve may open?
+### 109. TIA Portal flags blocks as different in online/offline comparison. Give two causes and the safe next step for each.
 
-**Answer:** In the capstone pattern: no fault or lockout, gas pressure and valve proving OK, fan running and air flow proven, purge complete, flame scanner showing no flame, then pilot trial with igniter. Only with every permissive proven may the pilot valve open — and state your pilot type: interrupted pilots close after main-flame proof, which is a standard design, not an error.
+**Answer:** Either you edited offline and never downloaded, or someone changed the program in the CPU. If your offline project is the intended one, download it (checking the target first) and watch the flags clear. If the online change is unknown, do not overwrite blindly — find out who changed what and why before downloading over it.
 
-### 110. Why must a burner lock out on flame loss instead of retrying automatically?
+### 110. In SFC, what is the difference between an alternative branch and a parallel branch?
 
-**Answer:** Flame loss with gas still flowing fills the firebox with unburned fuel; automatic retries can ignite that accumulation as an explosion. Lockout closes the gas valves and demands a human to find the cause, purge and reset deliberately.
+**Answer:** An alternative branch chooses one of several paths: exactly one branch runs, selected by its transition condition. A parallel branch runs all its branches at the same time and rejoins when every branch reaches the join. Choosing where only one path may run, and parallel where stations genuinely work simultaneously, is the core SFC design decision.
 
-### 111. What does trial-for-ignition (TFI) time out into, and what must the operator do next?
+### 111. A self-resetting TON with PT = T#1s drives a lamp directly (IN := NOT Q). How often does the lamp flash, how long is each flash, and is it a 50% square wave?
 
-**Answer:** It times out into fault/lockout: pilot (and main) valves close, alarm sounds, manual reset only. The operator investigates why flame was not proven, ensures a full purge, and only then resets and restarts — never repeated blind ignition attempts.
+**Answer:** The flash repeats every about PT plus one scan — about every second — because Q is TRUE for roughly one scan, which resets the timer and restarts counting. Each flash is very short, so it is not a 50% square wave. For one second on and one second off, use two timers.
 
-### 112. What is the difference between pre-purge and post-purge, and why is skipping pre-purge dangerous?
+### 112. In ladder, what does a P (positive-edge) contact do that a plain NO contact does not, and where is it the right tool?
 
-**Answer:** Pre-purge runs the fan before ignition to clear any accumulated gas from the firebox; post-purge clears residual gas and heat after shutdown. Skipping pre-purge risks igniting an unknown fuel-air mixture left from a previous attempt or leak. Required purge volume and time follow the burner standard and design, not a universal number of air changes.
+**Answer:** A plain NO contact passes power for as long as its bit is TRUE; a P contact passes power for one scan only, on the FALSE-to-TRUE transition. It is the right tool when one press must cause one action — toggling, incrementing, starting a step — however long the button is held.
 
-### 113. In FMEA, RPN = Severity × Occurrence × Detection. A failure scores 9×2×8. What do you fix first, and why?
+### 113. Before downloading from TIA Portal, the load dialogue shows a target and a PG/PC interface. Why do you read both aloud, every time?
 
-**Answer:** Severity 9 dominates: a severe failure with poor detection (8) needs action first even though occurrence is low. RPN = 144 hides that profile — equal RPNs can mean very different danger, so fix severity and detection, not just the product.
+**Answer:** Because they decide where your program lands: PLCSIM on your PC, or a real production PLC. Downloading to the wrong target can stop or alter a running process. Checking target and interface before confirming is the professional habit that prevents the most dangerous beginner mistake.
 
-### 114. Why do you simulate a new ST or SFC program (for example in CODESYS) before connecting real outputs, instead of trusting a code read-through?
+### 114. Why simulate a new program in PLCSIM before connecting real outputs, and what can simulation never prove?
 
-**Answer:** Simulation runs the sequence against forced inputs and shows stuck steps, wrong transitions and timer mistakes with nothing able to move or fill. A read-through misses exactly the state combinations that simulation exercises.
+**Answer:** Simulation catches logic errors — wrong permissives, seal-in faults, timer mistakes — where the only casualty is a wrong lamp on screen. It can never prove wiring, sensor polarity, contact bounce, real timing or safety behaviour. A clean PLCSIM test script is necessary before hardware, not a substitute for commissioning checks.
 
 ### 115. The HMI level looks wrong but the program scaling looks right. How does measuring the actual loop current with a multimeter separate a field fault from a program fault?
 
 **Answer:** The measured current is ground truth from the field: 16 mA must mean 75% of range whatever the screen says. If current and scaling agree but the display differs, the fault is in the program or HMI; if the current itself is wrong, go to the transmitter, loop and wiring.
 
-### 116. A level trend is perfectly flat for an hour while the valve output keeps moving. What do you suspect first, and why is retuning the PID the wrong first move?
+### 116. In ST, a CASE statement selects recipe steps by a State variable. What must the ELSE branch do, and why?
 
-**Answer:** Suspect the measurement first: frozen or failed sensor, blocked impulse line, or a transmitter holding its last value. Retuning PID to chase a dead PV hides the fault and destabilises the loop when the sensor recovers.
+**Answer:** ELSE must catch every undefined state value and drive the machine to a known safe state (outputs off, fault step, alarm) instead of doing nothing. State variables get corrupted, edited online or left over from an old program; a CASE without a safe ELSE can freeze a sequence with outputs in their last state.
 
 ### 117. A PLC program works on the bench but fails on site with longer cables. Name two electrical causes and one software cause.
 
@@ -504,6 +506,7 @@ These answers match `reference/daily-questions.txt` question for question, in th
 
 **Answer:** A hazard is the potential to cause harm — the sharp rotating blade. Risk combines probability and severity of harm in actual use: exposed on a bench it is high, inside a closed housing opened only with a tool it is far lower. The hazard did not change; the risk did.
 
-### 122. What may an operator legitimately adjust on a PID loop, and what must wait for authorisation, process knowledge and a test plan?
+### 122. Choose the timer: (a) alarm only if level stays high 10 s; (b) fan runs on 3 min after stop; (c) one 2 s lubrication shot per press. Name each timer and the question that decides it.
 
-**Answer:** An operator may adjust setpoint within authorised limits, place a loop in manual under procedure, and report a sick trend with timestamps. Retuning P, I or D on a live plant needs process knowledge, authorisation and a test plan — most loop sickness is field faults, not tuning.
+**Answer:** (a) TON — delay switch-on to confirm the signal is real. (b) TOF — switch on at once, delay switch-off. (c) TP — one fixed-length pulse per edge, independent of the input afterwards. The deciding question: delay the start, delay the end, or fix the length?
+

@@ -6,6 +6,8 @@ description: >-
 ---
 # Sprint 3 — Ladder Logic & Function Block Diagrams
 
+> **Self-contained unit:** [Unit 2 · Ladder logic from zero](../../docs/units/ladder-logic-from-zero.md) teaches this material without the textbook. This sprint is the optional Bolton companion.
+
 > **Bolton chapter:** 5
 > **Time budget:** 6–8 hours
 > **Core concept:** Ladder logic is graphical Boolean algebra disguised as a relay schematic — every rung is one logical statement evaluated left-to-right, top-to-bottom.

@@ -1,31 +1,95 @@
 # 🎛️ PLC-FastTrack
 
-> An interactive, fast-track course based on **_Programmable Logic Controllers, 5th Edition_** by W. Bolton (Newnes, 2009).
+> **Ten self-contained PLC units in English and Arabic** — scan cycle, ladder,
+> I/O wiring, timers, counters, Structured Text, SFC, analog scaling/PID,
+> safety with honest limits, and hands-on TIA Portal with PLCSIM.
 >
-> **Mission:** Move beyond passive reading. In 6 weeks, go from zero PLC knowledge to designing, documenting, and debugging IEC 61131-3 programs with confidence.
+> No textbook and no GitHub account are needed for the units. Each unit
+> teaches from zero with factory examples, worked exercises with solutions,
+> a self-check and a trilingual (English/Danish/Arabic) glossary.
 >
-> 🌍 **بالعربية (تجريبي):** Sprint 0 مترجمة كاملة مع قاموس مصطلحات عربي–دنماركي — [PLC-FastTrack بالعربية](https://gaferto612.github.io/PLC-Course/docs/ar/)
+> 🌍 **بالعربية:** الدروس العشرة كاملة بالعربية، لا Sprint 0 فقط —
+> [PLC-FastTrack بالعربية](https://gaferto612.github.io/PLC-Course/docs/ar/)
+
+**Honest scope:** this is a solid conceptual foundation for relearning PLC
+fundamentals towards Siemens-based industrial work. It does not, by itself,
+make you a confident system designer in a few weeks, and it is not a
+substitute for hands-on practice on real hardware, supervised commissioning,
+or a recognised vocational qualification — especially for safety functions.
 
 ---
 
-## 📜 Why This Repo Exists
+## ▶️ Start here: the ten units (main path)
 
-Bolton's book is a fantastic foundation — fourteen chapters covering architecture, I/O, number systems, the IEC 61131-3 languages (five as Bolton presents them; IL has since been deprecated in 2013 and removed in IEC 61131-3:2025, leaving four current languages), timers, counters, safety, and fault diagnosis. But reading isn't doing. This repo turns the book into:
+Suggested pace if you study beside a job: one unit a week, exercises solved
+before reading the solutions — about ten weeks for the ten units.
 
-- **6 sprints** of structured study (one per week)
-- **Cheat sheets** that compress each chapter to one page
-- **Interactive tools** that run in the browser — [scan cycle](interactive-tools/scan-cycle-visualizer/index.html), [number bases](interactive-tools/number-converter/index.html), [timers/counters](interactive-tools/timer-counter-playground/index.html), and a [full car-factory simulator](interactive-tools/car-factory-simulator/index.html)
-- **Challenge labs** that auto-grade your structured text submissions
-- **Flashcards** (Anki + Obsidian) for spaced-repetition retention
-- **Visual assets** (Mermaid sources) you can edit and remix
+| # | Unit (English) | بالعربية |
+|---|---|---|
+| 1 | [PLC basics and the scan cycle](docs/units/plc-basics-scan-cycle.md) | [أساسيات PLC ودورة المسح](docs/ar/plc-basics-scan-cycle.md) |
+| 2 | [Ladder logic from zero](docs/units/ladder-logic-from-zero.md) | [Ladder من الصفر](docs/ar/ladder-logic-from-zero.md) |
+| 3 | [I/O wiring in practice](docs/units/io-wiring-in-practice.md) | [توصيل I/O عملياً](docs/ar/io-wiring-in-practice.md) |
+| 4 | [Timers TON, TOF and TP](docs/units/timers-ton-tof-tp.md) | [المؤقّتات TON وTOF وTP](docs/ar/timers-ton-tof-tp.md) |
+| 5 | [Counters CTU, CTD and CTUD](docs/units/counters-ctu-ctd-ctud.md) | [العدّادات CTU وCTD وCTUD](docs/ar/counters-ctu-ctd-ctud.md) |
+| 6 | [Structured Text from zero](docs/units/structured-text-from-zero.md) | [Structured Text من الصفر](docs/ar/structured-text-from-zero.md) |
+| 7 | [SFC sequences](docs/units/sfc-sequences.md) | [تسلسلات SFC](docs/ar/sfc-sequences.md) |
+| 8 | [Analog scaling and PID basics](docs/units/analog-scaling-pid-basics.md) | [القياس التناظري وأساسيات PID](docs/ar/analog-scaling-pid-basics.md) |
+| 9 | [Safety with honest limits](docs/units/safety-honest-limits.md) | [السلامة بحدود صادقة](docs/ar/safety-honest-limits.md) |
+| 10 | [TIA Portal hands-on with PLCSIM](docs/units/tia-portal-hands-on.md) | [TIA Portal عملياً مع PLCSIM](docs/ar/tia-portal-hands-on.md) |
+
+Unit 10 is the practical one: following it hands-on needs Siemens TIA Portal
+(21-day trial) on a Windows PC; reading it needs nothing. The
+[units index](docs/units/index.md) maps each unit to its supporting lab,
+tool, workbook and question set — including where no practical support
+exists yet. Track your way through the units on the
+[progress dashboard](https://gaferto612.github.io/PLC-Course/docs/progress/).
+
+Daily practice: the [122-question bank](reference/daily-questions.txt) with a
+[fully explained answer key](docs/units/daily-questions-answer-key.md), and
+[flashcards](flashcards/obsidian/all-sprints.md) for spaced repetition.
 
 ---
 
-## 🗺️ Course Map
+## 🧰 Practice assets
 
-| Step | Sprint | Bolton Chapters |
+- **5 interactive tools** that run in the browser:
+  [scan-cycle visualizer](interactive-tools/scan-cycle-visualizer/index.html),
+  [ladder playground](interactive-tools/ladder-simulator/index.html)
+  (gates, seal-in and SR latch),
+  [timer/counter playground](interactive-tools/timer-counter-playground/index.html)
+  (TON/TOF/TP/CTU),
+  [number-base converter](interactive-tools/number-converter/index.html), and
+  the [car-factory simulator](interactive-tools/car-factory-simulator/index.html).
+- **6 challenge labs** ([challenge-labs/](challenge-labs/lab-01-traffic-light/README.md))
+  with auto-graded Structured Text solutions, from a traffic light to a
+  burner sequence and an emergency-stop coordination exercise.
+- **6 workbooks** ([workbooks/](workbooks/README.md)) — Jupyter notebook
+  templates for I/O mapping, number systems, ladder translation, ST vs
+  legacy IL, timer state machines and a safety FMEA.
+- **Flashcards** — [Obsidian source](flashcards/obsidian/all-sprints.md)
+  (the current deck) and an [Anki package](flashcards/anki/README.md)
+  (note: the prebuilt `.apkg` lags the source; see that README).
+- **Reference** — [glossary](reference/glossary.md),
+  [Arabic–Danish–English glossary](reference/glossary-ar-da.md) (Danish
+  equivalents pending native review),
+  [IEC 61131-3 quickref](reference/iec-61131-3-quickref.md),
+  [manufacturer mapping](reference/manufacturer-mapping.md) and
+  [further reading](reference/further-reading.md).
+
+---
+
+## 📚 Optional companion: the Bolton sprints
+
+The older sprint pages remain as an **optional study companion** to
+W. Bolton, *Programmable Logic Controllers*, 5th edition (Newnes, 2009) —
+useful if you already own the book, **not required** for the ten units, and
+not the main path. Where the sprints and the units differ, the units are the
+corrected, current version (for example: IL was deprecated in 2013 and
+removed in IEC 61131-3:2025, leaving LD, FBD, ST and SFC as the current
+languages).
+
+| Step | Sprint | Bolton chapters |
 |:----:|:-------|:----------------|
-| 📚 | **Start here** | Preface |
 | 0 | [Orientation](sprints/00-orientation/README.md) | — |
 | 1 | [Architecture & I/O](sprints/01-architecture-and-io/README.md) | 1–2 |
 | 2 | [Digital Foundations](sprints/02-digital-foundations/README.md) | 3–4 |
@@ -35,85 +99,39 @@ Bolton's book is a fantastic foundation — fourteen chapters covering architect
 | 6 | [Design & Safety](sprints/06-program-design-and-safety/README.md) | 13–14 |
 | 🏆 | [Capstone — Burner Start-up Sequence](sprints/07-capstone/README.md) | Synthesis |
 
-> **Path:** Start → 0 → 1 → 2 → 3 → 4 → 5 → 6 → 🏆
->
-> The flowchart version of this map is rendered live on the [course site](https://gaferto612.github.io/PLC-Course/).
+Each sprint page links back to the unit(s) that teach the same material
+self-containedly.
 
 ---
 
-## 🏃 The Six Sprints
+## 🌐 Live course site
 
-| # | Sprint | Bolton Chapters | Core Concept |
-|---|--------|-----------------|--------------|
-| 1 | [Architecture & I/O](sprints/01-architecture-and-io/README.md) | 1–2 | A PLC is a hardened computer that scans inputs, runs logic, updates outputs. |
-| 2 | [Digital Foundations](sprints/02-digital-foundations/README.md) | 3–4 | PLCs think in bits — binary and hex fluency, plus legacy octal/BCD literacy for reading old systems. |
-| 3 | [Ladder & FBD](sprints/03-ladder-and-fbd/README.md) | 5 | Ladder logic is graphical Boolean algebra disguised as a relay schematic. |
-| 4 | [IEC 61131-3 Languages](sprints/04-iec-61131-languages/README.md) | 6 | Four current languages (LD/FBD/ST/SFC) plus legacy IL — pick the right tool for each part of the program. |
-| 5 | [Timers, Counters, Registers](sprints/05-timers-counters-registers/README.md) | 7–12 | Real automation is mostly about time, count, and memory. |
-| 6 | [Design & Safety](sprints/06-program-design-and-safety/README.md) | 13–14 | Working code is easy. Safe, debuggable, maintainable code is engineering. |
-
-Plus the **[Capstone](sprints/07-capstone/README.md)** — a complete burner start-up sequence in SFC.
-
----
-
-## ⚡ Quick Start
-
-1. **Fork this repo** so you can track your progress in your own copy.
-2. Open an Issue from the `sprint-progress.md` template — one for each sprint.
-3. Start with **[Sprint 0: Orientation](sprints/00-orientation/README.md)** to take the pre-assessment.
-4. Work one sprint per week. Each sprint = ~5–7 hours.
-5. Submit lab solutions as PRs. The CI auto-grades structured text against test vectors.
-6. Drop into **Discussions** when you get stuck or want to share a slick rung.
-
----
-
-## 🧰 What's In The Box
-
-```
-plc-fasttrack/
-├── sprints/              # The six-week curriculum
-├── visuals/              # Mermaid diagram sources
-├── interactive-tools/    # Browser-based HTML simulators (legacy app.py kept offline)
-├── workbooks/            # Jupyter notebooks
-├── challenge-labs/       # Auto-graded structured text labs
-├── flashcards/           # Anki deck + Obsidian markdown
-├── reference/            # Glossary, quickref, manufacturer mapping
-└── docs/                 # GitHub Pages source
-```
-
----
-
-## 🌐 Live Course Site
-
-GitHub Pages renders this as a browsable course at **<https://gaferto612.github.io/PLC-Course/>**, with every sprint, cheat sheet, lab and reference reachable from the side nav.
-
----
+GitHub Pages renders this as a browsable course at
+**<https://gaferto612.github.io/PLC-Course/>**, with the units first in the
+navigation, then the Arabic units, sprints, labs, tools, workbooks,
+reference and flashcards.
 
 ## 🛠️ Stack
 
 - **Markdown + Mermaid** for content (renders natively on GitHub)
-- **Browser-based HTML** for interactive tools (the original Streamlit / Gradio `app.py` versions are retained in each folder for offline use)
+- **Browser-based HTML** for interactive tools (legacy Streamlit/Gradio
+  `app.py` versions retained in each folder for offline use)
 - **Jupyter** for workbooks
-- **Python** for the auto-grader and the legacy offline tool versions
+- **Python** for the lab auto-grader and legacy offline tool versions
 - **Anki + Obsidian** for flashcards
 - **GitHub Actions** for the daily-challenge bot and lab CI
 - **GitHub Pages (MkDocs Material)** for the public course site
 
----
-
 ## 🤝 Contributing
 
-See [CONTRIBUTING.md](CONTRIBUTING.md). PRs welcome for additional labs, manufacturer translations, and bug fixes in the auto-grader.
+See [CONTRIBUTING.md](CONTRIBUTING.md). PRs welcome for additional labs,
+manufacturer translations, and bug fixes in the auto-grader.
 
----
+## 📚 Source text (optional companion only)
 
-## 📚 Source Text
-
-Bolton, W. (2009). *Programmable Logic Controllers* (5th ed.). Newnes / Elsevier. ISBN: 978-1-85617-751-1.
-
-This repo is a **study companion** — it does not reproduce the book. You'll need a copy of Bolton to follow along.
-
----
+Bolton, W. (2009). *Programmable Logic Controllers* (5th ed.). Newnes /
+Elsevier. ISBN: 978-1-85617-751-1. The sprint pages are a study companion to
+this book and do not reproduce it; the ten units need no book at all.
 
 ## ⚖️ License
 
