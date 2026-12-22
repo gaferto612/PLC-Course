@@ -17,8 +17,10 @@ Bolton, but the behaviour below is the IEC behaviour.
 | **TON** (on-delay) | Counts up while EN is true; resets to 0 the moment EN drops | …**after** EN has been continuously true for PT — i.e. while `ACC ≥ PT` |
 | **TOF** (off-delay) | Held at 0 while EN is true; starts counting on the EN **falling** edge | …**immediately** when EN goes true, and stays true until PT has elapsed *after* EN went false |
 | **TP** (pulse) | Starts on the EN **rising** edge and runs to PT regardless of EN | …for exactly PT after that rising edge — further EN changes during the pulse are ignored |
-| **Retentive (RTO)** | Holds ACC when EN drops; only an explicit RES clears it | …while `ACC ≥ PT`, accumulated across any number of separate enables |
+| **Retentive (RTO)** | Holds ACC when EN drops; only an explicit reset clears it (vendor-specific — e.g. Allen-Bradley's `RES` instruction) | …while `ACC ≥ PT`, accumulated across any number of separate enables |
 
+> **Retentivity across power loss is configuration, not magic.** A retentive timer holding its accumulator while EN drops does not automatically keep it through a power cycle: that depends on the CPU's retentive-memory / remanence settings for that data. Configure and verify it; do not assume it.
+>
 > ⚠️ **TON and TOF are not mirror images of each other.** TON *delays the
 > turn-on*; TOF *delays the turn-off*. A TOF's Q is high for **longer** than
 > its input, which is why it is the right block for run-on fans and lube
@@ -81,7 +83,7 @@ Each shift, every bit moves one position; the new bit-in enters at one end, the 
 
 - Software-only flags — no physical wires
 - Used for intermediate logic, status flags, one-shots
-- Vendor names: M (Siemens), B3:0/0 (Allen-Bradley SLC), M (Mitsubishi)
+- Vendor names: M (Siemens), B3:0/0 (**legacy** Allen-Bradley SLC addressing; modern ControlLogix/Studio 5000 is tag-based), M (Mitsubishi)
 - **Rule:** if you find yourself writing the same long Boolean expression in three rungs, store it in an internal relay and reference it.
 
 ## 🔁 Jumps, Calls, Subroutines
@@ -105,7 +107,7 @@ Each shift, every bit moves one position; the new bit-in enters at one end, the 
 | `MUL`, `DIV`, `MOD` | Math |
 | `EQ`, `NE`, `GT`, `LT`, `GE`, `LE` | Comparisons |
 | `LIM lo, val, hi` | True if lo ≤ val ≤ hi |
-| `BCD_TO_INT`, `INT_TO_BCD` | Conversions |
+| `BCD_TO_INT`, `INT_TO_BCD` | Conversions for legacy BCD devices |
 | `SCL` | Linear scaling (raw counts → engineering units) |
 
 ### Common scaling formula
@@ -161,15 +163,15 @@ END_IF;
 ```
 
 > ⚠️ This is **not** a watchdog. A watchdog is a *CPU* facility: firmware
-> faults the processor and drives outputs to their safe state if the scan
-> overruns its configured limit. You configure it in the hardware settings,
-> you don't write it in ST. The block above is the classic *heartbeat*
+> scan-time supervision faults the processor and drives outputs to their safe
+> state if a task overruns its configured limit. You configure it in the
+> hardware/settings; application code does not "pet" it and you don't write it in ST. The block above is the classic *heartbeat*
 > pattern — a bit that toggles so an HMI or supervisory PLC can tell that
 > this PLC is still scanning.
 
 ## 🐛 Watch out for
 
 1. **Timer never enables** because EN is always true on power-up — use a one-shot.
-2. **Counter accumulator overflows** because RES is never asserted — schedule resets.
+2. **Counter accumulator overflows** because the reset is never asserted (IEC `R` input; vendor-specific instructions such as Allen-Bradley's `RES`) — schedule resets.
 3. **Shift register skips a slot** because shift signal pulses faster than scan time — use a synchronized index pulse.
 4. **MOV inside a jump skipped** — the destination keeps stale data.

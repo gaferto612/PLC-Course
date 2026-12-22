@@ -443,7 +443,7 @@ Pallets_Now  := Buffer_Counter.CV;
 | ترشيح / إزالة اهتزاز | filtering / debounce | filtrering |
 | عدّ مزدوج | double counting | dobbelttælling |
 | احتفاظي | retentive | remanent |
-| دورة مسح | scan cycle | cyklustid / scantid |
+| دورة مسح | scan cycle | scancyklus (زمنها: cyklustid) |
 | كتلة وظيفية | function block | funktionsblok |
 | غرفة تحكم | control room | kontrolrum |
 

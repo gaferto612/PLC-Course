@@ -26,7 +26,7 @@ ST   MOTOR       (* Store to MOTOR *)
 
 Common operators: `LD`, `ST`, `AND`, `OR`, `ANDN`, `ORN`, `NOT`, `S`, `R`, `JMP`, `CAL`.
 
-⚠️ IEC 61131-3 Edition 3 (2013) deprecated IL, and Edition 4 (2025) removed it from the standard. Don't write new code in it — write ST. Read IL/AWL/STL for legacy maintenance; vendors still support it in existing projects.
+⚠️ IEC 61131-3 Edition 3 (2013) deprecated IL, and Edition 4 (2025) removed it from the standard. Don't write new code in it — write ST. Read IL/AWL/STL for legacy maintenance; vendors still support it in existing projects. In Siemens terms, STL/AWL is supported on S7-300/400 **and on S7-1500 in TIA Portal**; it is **not** supported on S7-1200.
 
 ## 🧮 Structured Text (ST) — Pascal for PLCs
 
@@ -130,6 +130,6 @@ This is normal. IEC 61131-3 was designed for it.
 |-------------|--------------------|
 | LD | KOP (Kontaktplan) |
 | FBD | FUP (Funktionsplan) |
-| IL | AWL (Anweisungsliste) — only S7-300/400 classic |
+| IL | AWL (Anweisungsliste) — S7-300/400 classic **and S7-1500 in TIA Portal**; not on S7-1200 |
 | ST | SCL (Structured Control Language) |
 | SFC | GRAPH |

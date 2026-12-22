@@ -30,19 +30,23 @@ flowchart LR
 | Programming device | Used at commission and for diagnostics — usually a laptop |
 | Field devices | The physical world: switches, sensors, motors, valves |
 
-## 🔄 The Scan Cycle
+## 🔄 The Scan Cycle (beginner model)
+
+> **Beginner simplification:** the four-phase loop (read inputs → execute → update outputs → housekeeping) is a teaching model, not a universal description. Modern PLCs multitask (cyclic, time-driven, event/interrupt and safety tasks), run communications largely asynchronously rather than only "between scans", and may update partial process images per task. Use the model to reason about latency and missed pulses; check the actual task/process-image configuration on real hardware.
 
 ```
 ┌──────────────────────────────────────────────┐
 │  1. READ INPUTS — copy every input to RAM    │
 │  2. EXECUTE  — run program against input image│
 │  3. UPDATE OUTPUTS — write output image to HW│
-│  4. HOUSEKEEPING — comms, diagnostics, watchdog│
+│  4. HOUSEKEEPING — comms, diagnostics       │
 └──────────────────────────────────────────────┘
 ```
 
-**Scan time** = time to complete one full loop, typically 1–50 ms.
-**Critical insight:** an input pulse shorter than the scan time can be missed.
+**Scan time** = time to complete one full loop of a cyclic task, typically 1–50 ms.
+**Critical insight:** an input pulse shorter than the time between process-image updates can be missed.
+
+**Watchdog:** The watchdog is typically firmware scan-time supervision configured in the CPU hardware/settings: if a task overruns its configured limit, firmware faults the CPU and drives outputs to their safe state. Application code does not "pet" it.
 
 ## 🔌 I/O Types — Quick Reference
 
@@ -71,8 +75,7 @@ in opposite words depending on which end you stand at.
 accepts rather than by what the module itself does, so read the wiring diagram,
 not just the word.
 
-⚠️ **Mixing them up will silently invert your input or damage the module.**
-Always match the sensor type to the input module.
+⚠️ **Mixing them up:** usually the input simply never turns on (no complete current path in the expected direction). Damage is not automatic and inversion is not the default outcome — whether anything is harmed depends on the actual wiring, voltages and module design. Always match the sensor type to the input module and check the wiring diagram before powering up.
 
 ## 🎯 Common Field Devices
 
@@ -98,13 +101,17 @@ Always match the sensor type to the input module.
 
 1. **Picking discrete I/O when you needed analog** — "valve open/closed" might really mean "valve position 0–100%."
 2. **Ignoring scan time** — fast events (encoder pulses, button bounces) need either fast scan or specialized high-speed counter modules.
-3. **Mixing PNP and NPN sensors on the same input card** — always check the module spec.
+3. **Mixing PNP and NPN sensors on the same input card** — the mismatched inputs usually simply never turn on; always check the module spec and wiring diagram.
 
 ## 🔍 Manufacturer Translations
 
-| Concept | Siemens | Allen-Bradley | Mitsubishi |
+| Concept | Siemens | Allen-Bradley (legacy SLC/PLC-5 style)* | Mitsubishi |
 |---------|---------|---------------|------------|
 | Discrete input | DI / E | I:1/0 | X0 |
 | Discrete output | DO / A | O:2/0 | Y0 |
-| Analog input | AI / PEW | I:3.0 | D100 |
+| Analog input | AI / PEW | I:3.0 | (no fixed address — see note †) |
 | Internal flag | M / Merker | B3:0/0 | M0 |
+
+\* `I:1/0`, `O:2/0`, `I:3.0` and `B3:0/0` are **legacy Allen-Bradley platform addressing** (SLC 500 / PLC-5 style). Modern ControlLogix/CompactLogix in Studio 5000 is **tag-based** (e.g. `Local:1:I.Data.0`, or your own tag names) — do not present the legacy notation as the modern equivalent.
+
+† Mitsubishi `D100` is just a general **data register**, not an analog-input address as such. Analog values typically arrive via the analog module's buffer memory (read with a `FROM` instruction) or intelligent-function-module parameters and are then stored in `D` registers — the exact route is vendor/model dependent.

@@ -766,9 +766,9 @@ which drives nothing and waits for stop/reset.
 | instance | instans | نسخة |
 | state machine | tilstandsmaskine | آلة حالة |
 | state / step | tilstand / trin | حالة / خطوة |
-| scan cycle | cyklustid / scantid | دورة مسح |
+| scan cycle | scancyklus (duration: cyklustid) | دورة مسح |
 | simulation | simulering | محاكاة |
-| force value | tvangsværdi / force | فرض قيمة |
+| force value | force (English term) | فرض قيمة |
 | timeout | tidsudløb / timeout | مهلة |
 | overflow | overløb | فيض عددي |
 

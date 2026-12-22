@@ -79,7 +79,7 @@ flowchart TD
 3. **`sfc-diagram.png`**, `.svg`, or a Mermaid source — the SFC drawn out
 4. **`main.st`** — the SFC + actions in Structured Text
 5. **`safety.st`** — separate safety POU (would normally run on a safety PLC)
-6. **`fmea.md`** — at least 10 entries with severity / likelihood / detectability scoring
+6. **`fmea.md`** — at least 10 entries with severity / likelihood / detectability scoring **and an AIAG-VDA Action Priority (High/Medium/Low) per entry**. Do not prioritise by RPN alone: multiplying ordinal ranks is not sound and equal RPNs can hide very different severity
 7. **`test-plan.md`** — how you'd FAT and SAT this system
 8. **`reflection.md`** — what was hardest, what surprised you, what would change in real life
 
@@ -102,9 +102,9 @@ flowchart TD
 
 - **State your pilot type.** Interrupted (pilot closes after main-flame proof, as in Lab 05), intermittent (stays on while the main burner fires) and continuous pilots are all real designs; which one applies follows the burner/BMS design and standard, not a universal rule. Say which you modelled and when `Y_Pilot` closes.
 - The pilot trial is the most safety-critical step. If the flame doesn't establish within the trial-for-ignition time (TFI), you **must** lock out — multiple ignition attempts with unburned gas in the firebox cause explosions.
-- The pre-purge and post-purge are not optional. Five air changes through the firebox is the standard.
+- The pre-purge and post-purge are not optional — but there is no universal "five air changes is the standard" rule. The required purge (air changes and/or time, airflow proving, damper positions) depends on the applicable boiler/furnace standard, furnace volume, fuel and the burner management system (BMS) design. State your assumed requirement and its source; for real equipment the governing documents include EN 676 (gas burners), EN 267 (oil burners), the boiler standards below, and the IEC 61511 safety lifecycle for the process-sector safety functions. The 30 s / 60 s timers in the diagram are portfolio assumptions, not a standard.
 - Emergency stop is hardwired to the gas valves' shutoff coils — it does **not** rely on the PLC alone. The PLC is informed of the E-stop state but cannot override it.
-- Burner management systems in industry are usually IEC 61508 SIL 2 or SIL 3 certified. Your code is for portfolio purposes, not actual installation.
+- Burner management systems in industry are certified safety systems; in the process sector their safety functions sit in the IEC 61511 lifecycle (IEC 61508 is the cross-sector base standard, mainly for manufacturers), commonly at SIL 2 or SIL 3. Your code is for portfolio purposes, not actual installation.
 - **Fan behaviour on lockout is a real design decision, not an oversight.** This
   capstone drops the fan on lockout, matching [Lab 05](../../challenge-labs/lab-05-burner-sequence/README.md).
   Some certified burner controllers instead run a supervised post-lockout purge.
@@ -118,7 +118,9 @@ flowchart TD
 
 - EN 12952 / EN 12953 — water-tube and shell boilers
 - NFPA 85 — boiler and combustion systems hazards (US)
-- IEC 61508 — functional safety
+- EN 676 — automatic forced-draught burners for gaseous fuels; EN 267 — oil burners (purge and burner requirements live here and in the boiler standards, not in a universal air-changes rule)
+- IEC 61511 — functional safety for the process industry (safety lifecycle for process-sector safety instrumented systems, incl. burner management)
+- IEC 61508 — cross-sector functional-safety base standard (mainly manufacturers)
 - ISO 13577 — safety of industrial furnaces
 
 This capstone is illustrative. A real installation requires a certified burner management system from a vendor like Honeywell, Siemens LMV, or Fireye — never a custom PLC program in the safety path.

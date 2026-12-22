@@ -86,3 +86,13 @@ The auto-grader will run your solution against `tests/cases.json` and post a Mar
 - The grader runs your code **once per test scan**. You don't need to write a real-time loop — just respond to the inputs as they're presented.
 - Phase is an INT. Use `IF...ELSIF` or `CASE` to set the lamp outputs from it.
 - Don't double-coil the lamps — set them once per scan based on Phase.
+
+---
+
+## ⚠️ Beginner simplification — what real systems add
+
+This lab is deliberately simplified; passing it does not mean the sequence is fit for a real junction:
+
+- **No all-red clearance phase.** Real controllers insert an all-red interval between conflicting movements (and pedestrian phases/clearances where applicable) so vehicles already in the junction can clear. Here EW green follows NS yellow directly.
+- **Precomputed timers.** `T_Green_Done` / `T_Yellow_Done` are given to you; you do not build, parameterise or prove the timers, minimum-green / maximum-green logic, gap-out, detector actuation, flashing/lamp-failure modes, conflict monitoring, or start-up flash sequence a real controller needs.
+- Treat the phase machine as the transferable skill; the timings and safety interlocking are what real systems add.

@@ -14,15 +14,15 @@ A working glossary for PLC-FastTrack. Add terms as you encounter them in Bolton.
 
 **Actuator** — A device that converts an electrical signal into physical action: valve, contactor, motor starter.
 
-**Address** — The location of an I/O point or memory bit. Vendor-specific notation (e.g., `I0.0`, `M100`, `B3:0/0`).
+**Address** — The location of an I/O point or memory bit. Vendor-specific notation (e.g. `I0.0`, `M100`; `B3:0/0` is legacy Allen-Bradley SLC addressing — modern ControlLogix/Studio 5000 is tag-based).
 
 **Analog I/O** — Continuous-value signals, typically scaled from 4–20 mA or 0–10 V to engineering units.
 
-**AWL** — *Anweisungsliste* — Siemens' name for Instruction List (IL).
+**AWL** — *Anweisungsliste* — Siemens' name for Instruction List (IL/STL). Supported on S7-300/400 and on S7-1500 in TIA Portal; not on S7-1200.
 
 ## B
 
-**BCD (Binary-Coded Decimal)** — Each decimal digit represented by 4 bits separately. Used by thumbwheel switches and 7-segment displays.
+**BCD (Binary-Coded Decimal)** — Each decimal digit represented by 4 bits separately. A legacy encoding (thumbwheel switches, 7-segment displays, older devices); modern tag-based work rarely needs it, reading old systems does.
 
 **Bit** — Smallest unit of memory; 0 or 1.
 
@@ -66,7 +66,7 @@ A working glossary for PLC-FastTrack. Add terms as you encounter them in Bolton.
 
 **FAT / SAT** — Factory Acceptance Test (at the integrator's works, on simulated I/O) and Site Acceptance Test (on the installed plant). The two commissioning gates before handover.
 
-**FMEA** — Failure Modes and Effects Analysis; systematic technique for finding failure paths.
+**FMEA** — Failure Modes and Effects Analysis; systematic technique for finding failure paths. Prioritise with AIAG-VDA **Action Priority** (High/Medium/Low), not RPN alone — equal RPNs can hide very different severity.
 
 **Force** — Override an input or output during commissioning. Dangerous if forgotten.
 
@@ -84,7 +84,7 @@ A working glossary for PLC-FastTrack. Add terms as you encounter them in Bolton.
 
 **IEC 61131-3** — International standard for PLC programming languages.
 
-**IL** — Instruction List; assembly-like IEC 61131-3 language. Deprecated in 2013 edition.
+**IL** — Instruction List; assembly-like historical IEC 61131-3 language. Deprecated in the 2013 third edition and removed in IEC 61131-3:2025 (fourth edition), leaving four current languages (LD, FBD, ST, SFC).
 
 **Image table (input/output)** — RAM copy of physical I/O states updated each scan.
 
@@ -116,7 +116,7 @@ A working glossary for PLC-FastTrack. Add terms as you encounter them in Bolton.
 
 ## O
 
-**Octal** — Base-8 (digits 0–7). Used for I/O addressing on older Mitsubishi and Allen-Bradley PLCs, where bit numbers jump from 7 straight to 10.
+**Octal** — Base-8 (digits 0–7). Legacy I/O addressing notation on older Allen-Bradley (SLC/PLC-5) platforms, and still the X/Y numbering on many Mitsubishi series, where bit numbers jump from 7 straight to 10. Modern TIA Portal / Studio 5000 work is tag-based.
 
 **One-shot** — Logic that produces a single-scan pulse on a rising or falling edge.
 
@@ -136,13 +136,13 @@ A working glossary for PLC-FastTrack. Add terms as you encounter them in Bolton.
 
 **Preset (PT, PV)** — The target value of a timer (PT = preset time) or counter (PV = preset value).
 
-**Purge (pre- / post-)** — Forced air changes through a combustion chamber before ignition and after shutdown, to sweep out any unburned fuel. Non-negotiable in burner control.
+**Purge (pre- / post-)** — Forced air flow through a combustion chamber before ignition and after shutdown, to sweep out any unburned fuel. Non-negotiable in burner control, but the required amount/time is not a universal "five air changes" rule: it depends on the applicable boiler/furnace standard (e.g. EN 676 for gas burners, EN 267 for oil burners), furnace volume, fuel and BMS design, within the IEC 61511 lifecycle.
 
 ## R
 
-**Retentive** — A timer or coil that retains its value when disabled, only reset on explicit RES.
+**Retentive** — A timer or coil that retains its value when disabled, cleared only by an explicit reset (vendor-specific, e.g. Allen-Bradley's `RES`; IEC counters use an `R` input). Retaining a value across a power loss depends on retentivity/memory configuration, not on the timer alone.
 
-**RPN (Risk Priority Number)** — In FMEA, Severity × Likelihood × Detectability.
+**RPN (Risk Priority Number)** — Legacy FMEA score, Severity × Likelihood × Detectability. Multiplying ordinal ranks is not sound and equal RPNs can hide very different severity, so modern AIAG-VDA FMEA prioritises by **Action Priority** (High/Medium/Low) instead; keep RPN, if at all, as a sorting aid only.
 
 **RTD** — Resistance Temperature Detector; a temperature sensor whose resistance varies with temperature (Pt100 is the common type). Accurate and stable, but slower-responding and narrower-range than a thermocouple.
 
@@ -152,7 +152,7 @@ A working glossary for PLC-FastTrack. Add terms as you encounter them in Bolton.
 
 **Safety PLC** — Certified PLC for safety-related logic. Higher integrity than standard PLCs.
 
-**Scan cycle** — The four-phase loop the PLC executes continuously.
+**Scan cycle** — In the beginner model, a four-phase loop (read inputs → execute → update outputs → housekeeping). A simplification: modern PLCs multitask (cyclic, event/interrupt, safety tasks), run comms largely asynchronously, and may update partial process images per task.
 
 **Scan time** — Time to complete one scan cycle.
 
@@ -168,7 +168,7 @@ A working glossary for PLC-FastTrack. Add terms as you encounter them in Bolton.
 
 **Shift register** — Memory structure where bits move along on each shift signal. Used for tracking parts on a conveyor.
 
-**SIL** — Safety Integrity Level (1–4) defined in IEC 61508.
+**SIL** — Safety Integrity Level (1–4), defined in IEC 61508 (the cross-sector base standard, mainly for manufacturers) and applied in the process sector through IEC 61511.
 
 **ST** — Structured Text; Pascal-like IEC 61131-3 language.
 
@@ -188,6 +188,6 @@ A working glossary for PLC-FastTrack. Add terms as you encounter them in Bolton.
 
 ## W
 
-**Watchdog timer** — Hardware timer that faults the PLC if the program freezes.
+**Watchdog timer** — Firmware scan-time supervision configured in the CPU hardware/settings; faults the CPU and drives outputs safe if a task overruns its configured limit. Application code does not "pet" it.
 
 **Word** — 16-bit value. Double word = 32 bit.

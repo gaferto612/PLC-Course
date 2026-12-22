@@ -321,7 +321,7 @@ Answer without looking back, then compare.
 | risk assessment | risikovurdering | تقييم مخاطر |
 | severity of harm | skadens alvorlighed | شدة الضرر |
 | probability | sandsynlighed | احتمال |
-| inherently safe design | indbygget sikkerhed | تصميم آمن بذاته |
+| inherently safe design | inherently safe design (English term) | تصميم آمن بذاته |
 | guard / fencing | afskærmning | حاجز / تسييج |
 | interlock | forrigling | تشابك |
 | guard locking | låsning af afskærmning | قفل حماية |
@@ -335,7 +335,7 @@ Answer without looking back, then compare.
 | safety integrity level (SIL) | sikkerhedsintegritetsniveau | مستوى سلامة |
 | external device monitoring (EDM) | overvågning af eksterne enheder | مراقبة جهاز خارجي |
 | welded contactor | fastsvejset kontaktor | كونتاكتور ملحوم |
-| safe torque off (STO) | sikker momentafbrydelse | إزالة عزم آمنة |
+| safe torque off (STO) | STO (English term) | إزالة عزم آمنة |
 | safe stop 1 (SS1) | sikkert stop 1 | إيقاف آمن 1 |
 | validation | validering | تحقق واعتماد |
 | muting / blanking | muting / blanking | كتم / حجب جزئي |

@@ -6,15 +6,17 @@ description: >-
 ---
 # Sprint 2 Cheat Sheet — Digital Foundations
 
+> **Legacy framing:** binary and hex are everyday tools. **Octal and BCD are legacy** — they survive in older Allen-Bradley (SLC/PLC-5) and some Mitsubishi addressing, thumbwheel switches and old documentation. Modern work in TIA Portal and Studio 5000 is tag-based. Learn octal/BCD as a *reading-old-systems* skill, not as the modern default.
+
 ## 🔢 The Four Number Systems
 
 | System | Base | Digits | Where it shows up |
 |--------|------|--------|-------------------|
 | Denary (decimal) | 10 | 0–9 | Human-readable values |
 | Binary | 2 | 0–1 | Native to silicon, every bit in memory |
-| Octal | 8 | 0–7 | Older Mitsubishi/Allen-Bradley I/O addresses |
+| Octal | 8 | 0–7 | **Legacy:** older Allen-Bradley (SLC/PLC-5) addressing; Mitsubishi X/Y numbering is still octal on many series |
 | Hexadecimal | 16 | 0–9, A–F | Memory addresses, data words |
-| BCD | special | 4 bits per decimal digit | Thumbwheel switches, 7-segment displays |
+| BCD | special | 4 bits per decimal digit | **Legacy:** thumbwheel switches, 7-segment displays, older devices |
 
 ## ⚡ Quick Conversion Reference
 
@@ -61,16 +63,16 @@ The MSB acts as a "sign bit" — 0 for positive, 1 for negative.
 
 ## 🔌 I/O Addressing Across Vendors
 
-A discrete input on terminal 0 of card 1:
+Modern Allen-Bradley ControlLogix/CompactLogix (Studio 5000) and Siemens TIA Portal work is **tag-based**; the `I:s/b` notation below is **legacy SLC/PLC-5 platform addressing**, shown so you can read old programs. A discrete input on terminal 0 of card 1:
 
 | Vendor | Notation | Example |
 |--------|----------|---------|
 | Siemens (S7) | `Ix.y` | `I0.0`, `I1.3` |
 | Allen-Bradley (Logix) | tag-based | `Local:1:I.Data.0` |
-| Allen-Bradley (PLC-5/SLC) | `I:s/b` (octal!) | `I:1/0`, `I:1/17` (= bit 15 decimal) |
+| Allen-Bradley (**legacy** PLC-5/SLC) | `I:s/b` (octal!) | `I:1/0`, `I:1/17` (= bit 15 decimal) |
 | Mitsubishi | `Xn` (octal!) | `X0`, `X10` (= 8 decimal) |
 
-⚠️ **Octal trap:** in older Allen-Bradley and Mitsubishi, the bit number jumps from 7 to 10, NOT 7 to 8. `X10` is the 9th input, not the 11th.
+⚠️ **Octal trap:** in legacy Allen-Bradley addressing and in Mitsubishi X/Y numbering, the bit number jumps from 7 to 10, NOT 7 to 8. `X10` is the 9th input, not the 11th.
 
 ## 🔄 I/O Update Strategies
 
@@ -80,4 +82,4 @@ A discrete input on terminal 0 of card 1:
 | Continuous update | Inputs/outputs accessed directly during scan | Lower latency for specific signals | Less deterministic, can race |
 | Immediate I/O | Special instructions to bypass image table mid-scan | Fastest reaction | Only for critical signals |
 
-Most PLCs default to mass I/O copy; immediate I/O is for fast, time-critical *standard-control* signals. It only reduces response time — it does **not** make a standard PLC safety-rated, and safety functions still belong in a safety relay or safety PLC.
+Many cyclic tasks use a process-image (mass) copy — on modern PLCs often a *partial* process image per task, alongside other tasks, interrupts and asynchronous comms, so the single four-phase loop is a beginner simplification. Immediate I/O is for fast, time-critical *standard-control* signals. It only reduces response time — it does **not** make a standard PLC safety-rated, and safety functions still belong in a safety relay or safety PLC.

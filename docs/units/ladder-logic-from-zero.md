@@ -44,7 +44,7 @@ Danish on site: **startknap** (start), **stopknap** (stop), **motor**, **kontakt
 
 ## The mental model: the scan cycle and "power flow"
 
-A PLC program loops endlessly in a fast scan cycle (Danish: **cyklustid**): read the real inputs, execute the logic top to bottom, write the outputs, repeat — typically every few milliseconds. Modern PLCs also run other tasks, interrupts and communications, but for this unit's logic the simple cycle is the right mental model, as long as you remember it is a model.
+A PLC program loops endlessly in a fast scan cycle (Danish: **scancyklus**; its duration is the **cyklustid**): read the real inputs, execute the logic top to bottom, write the outputs, repeat — typically every few milliseconds. Modern PLCs also run other tasks, interrupts and communications, but for this unit's logic the simple cycle is the right mental model, as long as you remember it is a model.
 
 Two consequences matter. Rungs execute **in order**, so a lower rung sees values written above it in the same scan. And everything is re-evaluated thousands of times per second, so a condition TRUE for even one scan can latch something on. Both facts explain later sections.
 
@@ -586,7 +586,7 @@ Answer without looking back, then compare with the answers below.
 | truth table | sandhedstabel | جدول حقيقة |
 | rising edge | stigende flanke | حافة صاعدة |
 | falling edge | faldende flanke | حافة هابطة |
-| scan cycle | cyklustid | دورة مسح |
+| scan cycle | scancyklus (duration: cyklustid) | دورة مسح |
 | overload | overbelastning | حمل زائد |
 | control room | kontrolrum | غرفة تحكم |
 

@@ -82,3 +82,14 @@ The grader checks these assignments:
 - Put the `EStop` clear-down **last** so it overrides everything above it.
 
 Submit your solution as `solution.st`.
+
+---
+
+## ⚠️ Beginner simplification — what real systems add
+
+Documentation only — the graded rules above are unchanged. Know what this lab leaves out:
+
+- **`Tall_Detected` is not reset on e-stop.** The graded rule clears `Track_*` and `Reject_Sol` while `EStop` is `FALSE`, but `Tall_Detected` still just follows `Sensor_Low AND Sensor_High`. A real system would define the status/indication behaviour on e-stop explicitly rather than leaving it to fall out of a combinational assignment.
+- **No debounce / sensor filtering.** Real photo-eyes bounce and boxes wobble; a real design debounces or qualifies the detection window so one box is counted once.
+- **No jam detection or recovery.** Nothing here detects a jammed box, a missing index pulse, a full reject bin, or a box that never arrives — and there is no defined recovery/re-synchronisation of the tracking register after a stop, jam or manual removal. Real tracking systems alarm, stop in a defined state, and require a deliberate recovery procedure.
+- **E-stop here is a logic input, not a safety function.** Real e-stop / guarding functions belong in a safety relay or safety PLC with a risk assessment behind them (Sprint 6).

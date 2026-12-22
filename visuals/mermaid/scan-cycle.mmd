@@ -1,7 +1,11 @@
+%% Beginner simplification: modern PLCs multitask (cyclic/interrupt/safety tasks,
+%% asynchronous comms, partial process images). The watchdog is firmware
+%% scan-time supervision configured in hardware/settings — application
+%% code does not "pet" it.
 flowchart LR
     A[1. Read Inputs<br/>Sample all physical<br/>inputs into RAM] --> B[2. Execute Program<br/>Run rungs against<br/>input image]
     B --> C[3. Update Outputs<br/>Write output image<br/>to physical outputs]
-    C --> D[4. Housekeeping<br/>Comms, diagnostics,<br/>watchdog reset]
+    C --> D[4. Housekeeping<br/>Diagnostics; firmware<br/>watchdog supervises<br/>scan time]
     D --> A
 
     style A fill:#3b82f6,color:#fff

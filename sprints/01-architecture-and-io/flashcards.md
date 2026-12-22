@@ -17,12 +17,13 @@ Tags: `#plc-fasttrack #sprint-1 #architecture-and-io`
 
 ---
 
-What are the four phases of a PLC scan cycle, in order?
+In the beginner four-phase model, what are the phases of a PLC scan cycle, in order — and what does the model simplify away?
 ?
 1. Read inputs (input image table is updated from the physical inputs)
 2. Execute program (rung-by-rung evaluation against the input image)
 3. Update outputs (output image table written to the physical outputs)
-4. Housekeeping (diagnostics, comms, watchdog reset)
+4. Housekeeping (diagnostics and comms, in the simplified model)
+It is a teaching simplification: modern PLCs multitask (cyclic, event/interrupt and safety tasks), run comms largely asynchronously rather than only between scans, and may update partial process images per task.
 <!--SR:!2026-05-15,7,250-->
 
 ---
@@ -38,7 +39,7 @@ What is the difference between a PNP (sourcing) and an NPN (sinking) sensor, and
 ?
 A **PNP / sourcing** sensor switches the **+24 V** side: current flows out of the sensor into the PLC terminal, so the module must **sink** it (a sinking input, usually sold as "PNP-compatible").
 An **NPN / sinking** sensor switches the **0 V** side: current flows out of the PLC terminal into the sensor, so the module must **source** it (a sourcing input, "NPN-compatible").
-The naming inverts across the terminal — always say which end you mean. Mixing the two on one card gives inverted logic or damages the module.
+The naming inverts across the terminal — always say which end you mean. If you mix them up, usually the input simply never turns on; damage is not automatic and depends on the wiring and module.
 <!--SR:!2026-05-17,7,250-->
 
 ---
@@ -52,7 +53,7 @@ A continuous analog value where 4 mA = 0% and 20 mA = 100%. The "live zero" at 4
 
 Why can a 5 ms input pulse be invisible to a PLC with a 50 ms scan time?
 ?
-Because the PLC only samples physical inputs once per scan, during the "Read Inputs" phase. If the pulse rises and falls entirely between two read phases, the input image never sees it. Solutions: faster scan, latching circuit, or a dedicated high-speed input module.
+Because a cyclic task typically samples physical inputs into its process image once per scan, during the "Read Inputs" phase of the beginner model. If the pulse rises and falls entirely between two updates, the input image never sees it. Solutions: faster task, latching circuit, interrupt/event task, or a dedicated high-speed input module.
 <!--SR:!2026-05-18,7,250-->
 
 ---
@@ -81,12 +82,12 @@ Relay outputs use mechanical contacts — flexible (AC or DC, wide voltage range
 
 What is "scan time" and why does it matter for control engineers?
 ?
-Scan time is the time it takes to complete one full PLC loop (read inputs → execute → update outputs → housekeeping). It determines the responsiveness of the system, the minimum detectable input pulse width, and the worst-case delay between an input change and an output reaction. Typical values are 1–50 ms.
+Scan time is the time a cyclic task takes to complete one loop (in the beginner model: read inputs → execute → update outputs → housekeeping). It determines responsiveness, the minimum detectable input pulse width, and the worst-case delay between an input change and an output reaction. Typical values are 1–50 ms. Modern PLCs run several tasks (plus asynchronous comms and interrupts), so "the" scan time is per task, not one universal loop.
 <!--SR:!2026-05-19,7,250-->
 
 ---
 
-Where in the scan cycle does the PLC actually communicate with the programming device or other PLCs over a network?
+Does a modern PLC only communicate with the programming device or other PLCs "between scans"?
 ?
-During the housekeeping phase (sometimes called overhead or service phase) at the end of each scan. Communications run between scans, not during program execution, so heavy comms traffic can extend the overall scan time.
+No — that is the beginner four-phase model, which lumps comms into a housekeeping phase. Modern PLCs multitask and handle communications largely asynchronously alongside program execution (with configured communication load / time-slice limits), so heavy comms traffic can still affect task timing, but it is not confined to a gap between scans.
 <!--SR:!2026-05-15,4,250-->

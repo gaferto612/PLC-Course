@@ -663,7 +663,7 @@ Answer first, then compare.
 | filtering / debounce | filtrering | ترشيح / إزالة اهتزاز |
 | double counting | dobbelttælling | عدّ مزدوج |
 | retentive | remanent | احتفاظي |
-| scan cycle | cyklustid / scantid | دورة مسح |
+| scan cycle | scancyklus (duration: cyklustid) | دورة مسح |
 | function block | funktionsblok | كتلة وظيفية |
 | control room | kontrolrum | غرفة تحكم |
 

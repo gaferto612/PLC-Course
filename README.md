@@ -10,7 +10,7 @@
 
 ## 📜 Why This Repo Exists
 
-Bolton's book is a fantastic foundation — fourteen chapters covering architecture, I/O, number systems, the five IEC 61131-3 languages, timers, counters, safety, and fault diagnosis. But reading isn't doing. This repo turns the book into:
+Bolton's book is a fantastic foundation — fourteen chapters covering architecture, I/O, number systems, the IEC 61131-3 languages (five as Bolton presents them; IL has since been deprecated in 2013 and removed in IEC 61131-3:2025, leaving four current languages), timers, counters, safety, and fault diagnosis. But reading isn't doing. This repo turns the book into:
 
 - **6 sprints** of structured study (one per week)
 - **Cheat sheets** that compress each chapter to one page
@@ -46,9 +46,9 @@ Bolton's book is a fantastic foundation — fourteen chapters covering architect
 | # | Sprint | Bolton Chapters | Core Concept |
 |---|--------|-----------------|--------------|
 | 1 | [Architecture & I/O](sprints/01-architecture-and-io/README.md) | 1–2 | A PLC is a hardened computer that scans inputs, runs logic, updates outputs. |
-| 2 | [Digital Foundations](sprints/02-digital-foundations/README.md) | 3–4 | PLCs think in bits — fluency in binary, octal, hex, and BCD is mandatory. |
+| 2 | [Digital Foundations](sprints/02-digital-foundations/README.md) | 3–4 | PLCs think in bits — binary and hex fluency, plus legacy octal/BCD literacy for reading old systems. |
 | 3 | [Ladder & FBD](sprints/03-ladder-and-fbd/README.md) | 5 | Ladder logic is graphical Boolean algebra disguised as a relay schematic. |
-| 4 | [IEC 61131-3 Languages](sprints/04-iec-61131-languages/README.md) | 6 | Five languages, one standard — pick the right tool for each part of the program. |
+| 4 | [IEC 61131-3 Languages](sprints/04-iec-61131-languages/README.md) | 6 | Four current languages (LD/FBD/ST/SFC) plus legacy IL — pick the right tool for each part of the program. |
 | 5 | [Timers, Counters, Registers](sprints/05-timers-counters-registers/README.md) | 7–12 | Real automation is mostly about time, count, and memory. |
 | 6 | [Design & Safety](sprints/06-program-design-and-safety/README.md) | 13–14 | Working code is easy. Safe, debuggable, maintainable code is engineering. |
 

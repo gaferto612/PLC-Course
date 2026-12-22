@@ -71,3 +71,13 @@ See `tests/cases.json`. Submit as `solution.st`.
 Look at Lab 03 for the phase-machine pattern. This is the same pattern with
 more steps — if Lab 03 passed, the only new work here is getting the two
 threshold comparisons and the extra step in the right order.
+
+---
+
+## ⚠️ Beginner simplification — what real systems add
+
+Documentation only — the graded transitions and outputs above are unchanged:
+
+- **Who resets the totals?** `Flow_Total` and `Weight_Total` are inputs to this POU and are never reset inside it, so something outside must zero them before each batch (totaliser reset ownership). If nobody does, the second batch sees the first batch's totals and skips straight past the dosing steps. A real design names that owner explicitly — e.g. the totaliser blocks reset on a new-batch command, with the reset proven (totals read ~0) as a start permissive. This lab assumes that external reset has already happened.
+- **Abort without alarm or lockout, immediate restart.** As in Lab 03, `Stop OR NOT EStop` silently returns to idle and `Start` restarts immediately, mid-recipe, with a part-dosed batch in the tank. Real batch systems alarm, latch the fault, and define hold/abort/rework handling for the part-made batch instead of quietly restarting it.
+- **No hysteresis, sensor-fault detection or timeouts.** Single-point thresholds on flow/weight totals, no check for a frozen totaliser, a dosing valve that never opens/closes, or a step that runs forever. Real systems add step timeouts, totaliser/valve diagnostics, dosing cut-off anticipation (in-flight material), and tolerance checks on the dosed amounts.

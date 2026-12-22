@@ -81,7 +81,7 @@ In Danish: delay is **forsinkelse**, on-delay **indkoblingsforsinkelse**, off-de
 ## The mental model: the scan cycle
 
 A PLC program does not run once and stop. It runs in a fast, endless loop
-called the scan cycle (in Danish **scantid** or **cyklustid**): it reads the
+called the scan cycle (in Danish **scancyklus**; its duration is the **cyklustid**): it reads the
 real inputs (buttons, sensors), then executes the program logic from start
 to finish, then writes the outputs (motors, valves, lamps), then starts
 again. One cycle typically takes a few milliseconds.
@@ -646,7 +646,7 @@ Answer without looking back at the explanation, then compare.
 | preset time (PT) | indstillet tid | زمن مضبوط |
 | elapsed time (ET) | forløbet tid | زمن منقضٍ |
 | rising edge | stigende flanke | حافة صاعدة |
-| scan cycle | cyklustid / scantid | دورة مسح |
+| scan cycle | scancyklus (duration: cyklustid) | دورة مسح |
 | chattering | klapren / flimren | اهتزاز الإشارة |
 | retentive | remanent | احتفاظي |
 | run-on | efterløb | تشغيل ممتد بعد التوقف |

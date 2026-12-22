@@ -19,7 +19,7 @@ description: >-
 Implement a simplified burner start-up sequence:
 
 1. **STANDBY** — Idle, all closed
-2. **PURGE** — Run fan with `T_Purge_Done` gating (typically 30 s in real life)
+2. **PURGE** — Run fan with `T_Purge_Done` gating (the timer value is a lab assumption; a real purge requirement is not a universal time or "five air changes" rule — see the real-systems note below)
 3. **PILOT** — Open pilot valve, energize igniter, wait for `Flame_OK`. If `T_TFI_Done` (trial-for-ignition timeout) elapses without flame, lock out.
 4. **MAIN** — Open main gas valve. Igniter off. Stable run until Stop.
 5. **POST_PURGE** — Close gas, fan runs for `T_PostPurge_Done`
@@ -89,6 +89,15 @@ Two of these are worth pausing on:
   follows the burner and its burner management system (BMS) design and the
   applicable standard — there is no universal rule** that the pilot must stay
   open, and closing it after main-flame proof is not a beginner error.
+
+## ⚠️ Beginner simplification — what real burner systems add
+
+Documentation only: **the graded transitions and output rules above are unchanged** — do not add inputs or branches to your solution for this section. But know exactly what a real burner management system (BMS) has that this lab does not, because the capstone will ask you to discuss it:
+
+- **Purge requirement is standards- and plant-specific.** There is no universal "five air changes is the standard" rule. Required purge air changes/time, airflow proving and damper positions depend on the applicable boiler/furnace standard, furnace volume, fuel and BMS design — for real equipment see e.g. EN 676 (gas burners), EN 267 (oil burners), the boiler standards, and the IEC 61511 safety lifecycle for the process-sector safety functions. `T_Purge_Done` here just stands in for "the specified purge has been proven complete".
+- **False-flame check during purge.** A real BMS proves there is *no* flame signal before and during purge (a flame scanner seeing a false flame — or a welded relay simulating one — must prevent start / cause lockout). This lab never checks `Flame_OK` in phases 0–1, so a stuck-true flame signal would sail through purge and "prove" the pilot instantly.
+- **Start permissives.** Real start-up is gated by permissives this lab omits: gas pressure within limits (low/high gas pressure switches), water level adequate where applicable (low-water cut-off on a steam boiler), fan running **and airflow proven** (not just contactor on), dampers in purge position, valves proven closed / valve-proving system OK, no lockout latched. Here `Start AND EStop` is the whole gate.
+- **Stop during purge/pilot.** The transition table only honours `Stop` in MAIN (row 7); pressing Stop during PURGE or PILOT does nothing in this lab. A real BMS defines operator stop/abort behaviour in *every* phase (typically: close gas valves, go to a defined post-purge or standby state, and require a full re-purge before any restart). When you write the capstone, put Stop in the transition table for every phase and say where each one lands.
 
 ## 🛡️ Safety Note
 

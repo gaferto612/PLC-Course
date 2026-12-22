@@ -588,9 +588,9 @@ END_CASE;
 | نسخة | instance | instans |
 | آلة حالة | state machine | tilstandsmaskine |
 | خطوة / حالة | state / step | tilstand / trin |
-| دورة مسح | scan cycle | cyklustid / scantid |
+| دورة مسح | scan cycle | scancyklus (زمنها: cyklustid) |
 | محاكاة | simulation | simulering |
-| فرض قيمة | force value | tvangsværdi / force |
+| فرض قيمة | force value | force (engelsk term) |
 | مهلة / إنذار تأخر | timeout | tidsudløb / timeout |
 | فيض عددي | overflow | overløb |
 
