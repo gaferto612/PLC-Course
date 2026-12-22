@@ -6,6 +6,8 @@ description: >-
 ---
 # Sprint 1 Cheat Sheet — Architecture & I/O
 
+> **Self-contained units:** [Unit 1 · PLC basics & scan cycle](../../docs/units/plc-basics-scan-cycle.md) and [Unit 3 · I/O wiring in practice](../../docs/units/io-wiring-in-practice.md) teach this material without the textbook. This sprint is the optional Bolton companion.
+
 ## 🧱 The Five Core Blocks
 
 ```mermaid

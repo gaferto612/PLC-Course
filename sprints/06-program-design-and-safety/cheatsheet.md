@@ -6,6 +6,8 @@ description: >-
 ---
 # Sprint 6 Cheat Sheet — Design & Safety
 
+> **Self-contained unit:** [Unit 9 · Safety with honest limits](../../docs/units/safety-honest-limits.md) teaches the safety material without the textbook. This sprint is the optional Bolton companion.
+
 ## 🏗️ Top-Down Design Workflow
 
 ```

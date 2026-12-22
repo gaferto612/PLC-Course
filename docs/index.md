@@ -1,8 +1,9 @@
 ---
 title: PLC-FastTrack — start here
 description: >-
-  Become a PLC engineer in six sprints. Interactive roadmap, in-browser PLC simulators, a
-  live scan-cycle demo and auto-graded Structured Text labs based on Bolton.
+  Ten self-contained PLC units in English and Arabic — scan cycle, ladder, I/O wiring,
+  timers, counters, Structured Text, SFC, analog/PID, safety and TIA Portal with PLCSIM.
+  No textbook needed; in-browser simulators and auto-graded labs support the units.
 hide:
   - navigation
   - toc
@@ -10,10 +11,11 @@ hide:
 <div class="plc-hero" markdown="0">
   <div class="plc-hero__inner">
     <span class="plc-hero__eyebrow"><span class="plc-dot"></span> RUN MODE · LIVE COURSE</span>
-    <h1>Become a PLC engineer in <span class="plc-hero__accent">6 sprints</span>, not 6 months.</h1>
-    <p>PLC-FastTrack turns Bolton's <em>Programmable Logic Controllers</em> into an interactive curriculum — animated infographics, in-browser simulators that run real Structured Text on a virtual factory floor, auto-graded labs, and a boiler burner-management capstone.</p>
+    <h1>PLC fundamentals in <span class="plc-hero__accent">ten units</span>, English and Arabic.</h1>
+    <p>Ten self-contained lessons teach PLC from zero — scan cycle, ladder, I/O wiring, timers, counters, Structured Text, SFC, analog scaling/PID, safety with honest limits, and hands-on TIA Portal with PLCSIM. No textbook and no GitHub account needed. In-browser simulators, auto-graded labs, a 122-question bank and flashcards support the units; the older Bolton sprints remain as an optional companion.</p>
     <div class="plc-hero__actions">
-      <a class="plc-btn plc-btn--primary" href="../sprints/00-orientation/">▶ Start Sprint 0</a>
+      <a class="plc-btn plc-btn--primary" href="units/plc-basics-scan-cycle/">▶ Start Unit 1</a>
+      <a class="plc-btn plc-btn--ghost" href="ar/">🌍 بالعربية — الدروس العشرة</a>
       <a class="plc-btn plc-btn--ghost" href="../interactive-tools/car-factory-simulator/index.html">🚗 Try the factory sim</a>
     </div>
   </div>
@@ -21,8 +23,8 @@ hide:
 
 <div class="plc-stats plc-reveal" markdown="0">
   <div class="plc-stat plc-stat--blue">
-    <span class="plc-stat__num" data-count="8">0</span>
-    <span class="plc-stat__label">Steps · Sprint 0 → Capstone</span>
+    <span class="plc-stat__num" data-count="10">0</span>
+    <span class="plc-stat__label">Units · English + Arabic</span>
   </div>
   <div class="plc-stat plc-stat--amber">
     <span class="plc-stat__num" data-count="6">0</span>
@@ -33,47 +35,55 @@ hide:
     <span class="plc-stat__label">In-browser simulators</span>
   </div>
   <div class="plc-stat plc-stat--violet">
-    <span class="plc-stat__num" data-count="40" data-suffix="+">0</span>
-    <span class="plc-stat__label">Hours to confident IEC 61131-3</span>
+    <span class="plc-stat__num" data-count="122">0</span>
+    <span class="plc-stat__label">Daily questions · explained key</span>
   </div>
 </div>
 
-<h2 class="plc-section-title">The Sprint Roadmap</h2>
+<h2 class="plc-section-title">The ten units — main path</h2>
 <div class="plc-rail" markdown="0"><span class="plc-rail__fill"></span></div>
-<small class="plc-rail__label">8 steps · tick one off as you finish it</small>
+<small class="plc-rail__label">10 units · tick one off as you finish it</small>
 
 <div class="plc-roadmap plc-reveal" markdown="0">
-  <a class="plc-step" data-sprint-id="s0" href="../sprints/00-orientation/">
-    <span class="plc-step__title">Orientation</span>
-    <span class="plc-step__meta">Pre-assessment · Tooling</span>
+  <a class="plc-step" data-sprint-id="u1" href="units/plc-basics-scan-cycle/">
+    <span class="plc-step__title">1 · PLC basics &amp; scan cycle</span>
+    <span class="plc-step__meta">Process image · response time</span>
   </a>
-  <a class="plc-step" data-sprint-id="s1" href="../sprints/01-architecture-and-io/">
-    <span class="plc-step__title">Architecture &amp; I/O</span>
-    <span class="plc-step__meta">Bolton Ch. 1–2</span>
+  <a class="plc-step" data-sprint-id="u2" href="units/ladder-logic-from-zero/">
+    <span class="plc-step__title">2 · Ladder logic from zero</span>
+    <span class="plc-step__meta">Seal-in · interlocks · edges</span>
   </a>
-  <a class="plc-step" data-sprint-id="s2" href="../sprints/02-digital-foundations/">
-    <span class="plc-step__title">Digital Foundations</span>
-    <span class="plc-step__meta">Bolton Ch. 3–4</span>
+  <a class="plc-step" data-sprint-id="u3" href="units/io-wiring-in-practice/">
+    <span class="plc-step__title">3 · I/O wiring in practice</span>
+    <span class="plc-step__meta">PNP/NPN · sensors · 4–20 mA</span>
   </a>
-  <a class="plc-step" data-sprint-id="s3" href="../sprints/03-ladder-and-fbd/">
-    <span class="plc-step__title">Ladder &amp; FBD</span>
-    <span class="plc-step__meta">Bolton Ch. 5</span>
+  <a class="plc-step" data-sprint-id="u4" href="units/timers-ton-tof-tp/">
+    <span class="plc-step__title">4 · Timers TON, TOF, TP</span>
+    <span class="plc-step__meta">Decision guide · flasher</span>
   </a>
-  <a class="plc-step" data-sprint-id="s4" href="../sprints/04-iec-61131-languages/">
-    <span class="plc-step__title">IEC 61131-3 Languages</span>
-    <span class="plc-step__meta">Bolton Ch. 6</span>
+  <a class="plc-step" data-sprint-id="u5" href="units/counters-ctu-ctd-ctud/">
+    <span class="plc-step__title">5 · Counters CTU, CTD, CTUD</span>
+    <span class="plc-step__meta">Edges · batch counting</span>
   </a>
-  <a class="plc-step" data-sprint-id="s5" href="../sprints/05-timers-counters-registers/">
-    <span class="plc-step__title">Timers · Counters · Registers</span>
-    <span class="plc-step__meta">Bolton Ch. 7–12</span>
+  <a class="plc-step" data-sprint-id="u6" href="units/structured-text-from-zero/">
+    <span class="plc-step__title">6 · Structured Text from zero</span>
+    <span class="plc-step__meta">IF/CASE/FOR · state machines</span>
   </a>
-  <a class="plc-step" data-sprint-id="s6" href="../sprints/06-program-design-and-safety/">
-    <span class="plc-step__title">Design &amp; Safety</span>
-    <span class="plc-step__meta">Bolton Ch. 13–14</span>
+  <a class="plc-step" data-sprint-id="u7" href="units/sfc-sequences/">
+    <span class="plc-step__title">7 · SFC sequences</span>
+    <span class="plc-step__meta">Steps · transitions · branches</span>
   </a>
-  <a class="plc-step plc-step--capstone" data-sprint-id="cap" href="../sprints/07-capstone/">
-    <span class="plc-step__title">Capstone — Burner Sequence</span>
-    <span class="plc-step__meta">Synthesis · SFC</span>
+  <a class="plc-step" data-sprint-id="u8" href="units/analog-scaling-pid-basics/">
+    <span class="plc-step__title">8 · Analog scaling &amp; PID</span>
+    <span class="plc-step__meta">NORM_X/SCALE_X · alarms</span>
+  </a>
+  <a class="plc-step" data-sprint-id="u9" href="units/safety-honest-limits/">
+    <span class="plc-step__title">9 · Safety with honest limits</span>
+    <span class="plc-step__meta">Stop categories · PL/SIL</span>
+  </a>
+  <a class="plc-step" data-sprint-id="u10" href="units/tia-portal-hands-on/">
+    <span class="plc-step__title">10 · TIA Portal hands-on</span>
+    <span class="plc-step__meta">PLCSIM · watch/force · diagnostics</span>
   </a>
 </div>
 
@@ -160,7 +170,7 @@ hide:
   <a class="plc-card plc-card--violet" href="../interactive-tools/ladder-simulator/index.html">
     <span class="plc-card__icon">🪜</span>
     <span class="plc-card__title">Ladder Playground</span>
-    <span class="plc-card__body">Build rungs with contacts, coils, timers, counters — single-page, zero install. Perfect for sprint 3.</span>
+    <span class="plc-card__body">Build rungs with contacts, coils, logic gates, seal-in and SR latch — single-page, zero install. Supports Unit 2 (no timers/counters in this tool).</span>
     <span class="plc-card__cta">Build a rung</span>
   </a>
   <a class="plc-card plc-card--cyan" href="../interactive-tools/scan-cycle-visualizer/index.html">
@@ -172,7 +182,7 @@ hide:
   <a class="plc-card plc-card--green" href="../interactive-tools/number-converter/index.html">
     <span class="plc-card__icon">🔢</span>
     <span class="plc-card__title">Number Base Converter</span>
-    <span class="plc-card__body">Denary · binary · octal · hex · BCD with click-to-toggle bits. The fastest way to internalise Sprint 2.</span>
+    <span class="plc-card__body">Denary · binary · octal · hex · BCD with click-to-toggle bits. Supports the optional Sprint 2 (legacy number systems).</span>
     <span class="plc-card__cta">Toggle bits</span>
   </a>
   <a class="plc-card plc-card--red" href="../interactive-tools/timer-counter-playground/index.html">
@@ -193,19 +203,18 @@ hide:
 
 ```mermaid
 flowchart LR
-    Start([📚 Start]) --> S0[Sprint 0<br/>Orientation]
-    S0 --> S1[Sprint 1<br/>Architecture & I/O]
-    S1 --> S2[Sprint 2<br/>Digital]
-    S2 --> S3[Sprint 3<br/>Ladder & FBD]
-    S3 --> S4[Sprint 4<br/>IEC Languages]
-    S4 --> S5[Sprint 5<br/>Timers & Counters]
-    S5 --> S6[Sprint 6<br/>Design & Safety]
-    S6 --> Cap[🏆 Capstone<br/>Burner Sequence]
+    U1[Unit 1<br/>Scan cycle] --> U2[Unit 2<br/>Ladder]
+    U2 --> U3[Unit 3<br/>I/O wiring]
+    U3 --> U4[Unit 4<br/>Timers]
+    U4 --> U5[Unit 5<br/>Counters]
+    U5 --> U6[Unit 6<br/>Structured Text]
+    U6 --> U7[Unit 7<br/>SFC]
+    U7 --> U8[Unit 8<br/>Analog & PID]
+    U8 --> U9[Unit 9<br/>Safety]
+    U9 --> U10[Unit 10<br/>TIA Portal + PLCSIM]
 
-    classDef sprint fill:#ede9fe,stroke:#7c3aed,stroke-width:1.5px,color:#1f2937;
-    classDef cap fill:#f59e0b,stroke:#b45309,stroke-width:2px,color:#1c1917;
-    class S0,S1,S2,S3,S4,S5,S6 sprint;
-    class Cap cap;
+    classDef unit fill:#ede9fe,stroke:#7c3aed,stroke-width:1.5px,color:#1f2937;
+    class U1,U2,U3,U4,U5,U6,U7,U8,U9,U10 unit;
 ```
 
 <h2 class="plc-section-title">📦 What's in the box</h2>
@@ -214,7 +223,7 @@ flowchart LR
   <div class="plc-card plc-card--blue">
     <span class="plc-card__icon">📑</span>
     <span class="plc-card__title">One-page cheat sheets</span>
-    <span class="plc-card__body">Every sprint distilled into a printable single-page reference, indexed against Bolton's chapters.</span>
+    <span class="plc-card__body">The optional Bolton sprints distilled into printable single-page references, indexed against Bolton's chapters.</span>
   </div>
   <div class="plc-card plc-card--violet">
     <span class="plc-card__icon">🧠</span>
@@ -237,14 +246,19 @@ flowchart LR
 
 | | | |
 |---|---|---|
-| 📖 [Glossary](../reference/glossary.md) | ⚙️ [IEC 61131-3 quickref](../reference/iec-61131-3-quickref.md) | 🏭 [Manufacturer mapping](../reference/manufacturer-mapping.md) |
+| 📖 [Glossary](../reference/glossary.md) | 🌍 [Arabic–Danish glossary](../reference/glossary-ar-da.md) | ⚙️ [IEC 61131-3 quickref](../reference/iec-61131-3-quickref.md) |
+| 🏭 [Manufacturer mapping](../reference/manufacturer-mapping.md) | 📚 [Further reading](../reference/further-reading.md) | ❓ [Daily questions answer key](units/daily-questions-answer-key.md) |
 
 ---
 
-> **Source text** · Bolton, W. (2009). *Programmable Logic Controllers* (5th ed.). Newnes / Elsevier. ISBN 978-1-85617-751-1. This site is a study companion — it doesn't reproduce the book.
+> **Optional source text** · Bolton, W. (2009). *Programmable Logic Controllers* (5th ed.). Newnes / Elsevier. ISBN 978-1-85617-751-1. Only the sprint companion follows it; the ten units need no book, and nothing here reproduces it.
 >
 > **Contributing** · Issues & PRs welcome on [GitHub](https://github.com/gaferto612/PLC-Course). See [CONTRIBUTING.md](../CONTRIBUTING.md). MIT licensed.
 
-## No textbook? Start with the self-contained units
+## Optional companion: the Bolton sprints
 
-Nine complete lessons teach PLC from zero — scan cycle, ladder, I/O wiring, timers, counters, Structured Text, SFC, analog/PID and safety — with worked exercises and solutions, no Bolton book required: [Self-contained units](units/index.md). Arabic versions of every unit are linked from each lesson.
+If you already own Bolton's *Programmable Logic Controllers* (5th edition),
+the older [sprint pages](../sprints/00-orientation/README.md) walk its
+chapters with cheat sheets and a burner capstone. They are a companion, not
+a requirement: the ten units above are the main, corrected path, in
+[English](units/index.md) and [Arabic](ar/index.md).

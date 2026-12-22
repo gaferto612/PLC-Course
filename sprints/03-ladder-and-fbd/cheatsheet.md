@@ -6,6 +6,8 @@ description: >-
 ---
 # Sprint 3 Cheat Sheet — Ladder & FBD
 
+> **Self-contained unit:** [Unit 2 · Ladder logic from zero](../../docs/units/ladder-logic-from-zero.md) teaches this material without the textbook. This sprint is the optional Bolton companion.
+
 ## 🪜 Ladder Symbols
 
 ```

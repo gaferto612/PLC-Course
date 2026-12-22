@@ -1,12 +1,13 @@
 ---
 title: Flashcard bundle — all sprints
 description: >-
-  The complete PLC-FastTrack spaced-repetition deck covering all six sprints, in Obsidian
-  Spaced Repetition format and ready to import into Anki.
+  The complete PLC-FastTrack spaced-repetition deck covering all six sprints plus the
+  self-contained units (TIA Portal/PLCSIM, PROFINET, PID, counters), in Obsidian
+  Spaced Repetition format. This file is the current source; the prebuilt Anki .apkg lags it.
 ---
 # PLC-FastTrack Flashcard Bundle (Obsidian Spaced-Repetition format)
 
-A consolidated set of flashcards covering all six sprints. Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki.
+A consolidated set of flashcards covering all six sprints plus a units section (TIA Portal/PLCSIM, PROFINET, PID, CTUD) for the [ten self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current; the prebuilt Anki `.apkg` lags it (56 sprint cards, no units section yet) — see the [Anki README](../anki/README.md).
 
 Tags: `#plc-fasttrack`. Per-sprint tag e.g. `#sprint-1`.
 
@@ -290,3 +291,71 @@ A **permissive** must be satisfied before an action is allowed to *start* (fan p
 Why is the trial-for-ignition timeout in burner control safety-critical?
 ?
 Multiple ignition attempts with unburned gas in the firebox cause explosions. A strict timeout (typically 5–10 seconds) followed by lockout prevents this.
+
+---
+
+## Units — TIA Portal, PROFINET, PID, counters
+
+In TIA Portal, what are KOP, FUP, SCL and GRAPH?
+?
+Siemens names for the IEC languages: KOP = Ladder (LD), FUP = Function Block Diagram (FBD), SCL = Structured Text (ST), GRAPH = SFC. Same logic, different editors — pick per task, not per habit.
+
+What is PLCSIM, and what does a successful PLCSIM test prove — and not prove?
+?
+PLCSIM simulates an S7 CPU on your PC so you can download and run your program without hardware. It proves your logic behaves as written for the inputs you test. It does not prove wiring, sensor behaviour, timing on real hardware, or safety — those need the real installation and its procedures.
+
+Why must every TON/CTU instance have its own instance DB in TIA Portal?
+?
+The instance DB is that timer/counter's own memory (elapsed time, count, edge state). Two timers sharing one instance overwrite each other every scan and both misbehave. One function-block instance, one instance DB, named after its job.
+
+What do you check in the load dialogue before confirming a download in TIA Portal?
+?
+The target device (PLCSIM, not a real production PLC) and the PG/PC interface (the communication path to that target). Downloading to the wrong PLC can stop or alter a running process.
+
+What is the difference between modifying a value in a watch table and forcing it?
+?
+Modify writes a value the program and field can still overrule — a test-bench input in simulation. Forcing overrides the program and the real inputs/outputs until explicitly removed. Never force safety signals; remove every force and verify removal.
+
+Your edited program behaves as if your fix never happened. Which TIA diagnostic do you check, and what does it compare?
+?
+Online/offline comparison: TIA compares the program in the CPU with the project on your computer and flags blocks that differ. Divergence means you edited without downloading, or someone changed the online program.
+
+Where do you look first when a CPU faults or stops unexpectedly in TIA Portal?
+?
+The diagnostic buffer (Online & diagnostics): the CPU's timestamped logbook of starts, stops, mode changes and faults. Read the first event in the chain before guessing; module information then confirms device identity and firmware.
+
+What is PROFINET, in one sentence, and what two things identify a device on it?
+?
+PROFINET is Siemens' industrial Ethernet for connecting PLCs to distributed I/O and field devices. A device is identified by its device name and IP address; a name/IP mismatch or broken link is a first check when a station is unreachable. (Recognition level here — distributed I/O in depth is a later topic.)
+
+What do NORM_X and SCALE_X each do in Siemens analog scaling?
+?
+NORM_X converts raw counts to a 0.0–1.0 fraction of the nominal range (0–27648); SCALE_X converts that fraction to engineering units. NORM_X does not clamp or validate: an overflow value 32767 gives a fraction of about 1.185, so check raw counts for error values before scaling.
+
+A Siemens 4–20 mA channel reads 32767 counts. What is it, and what must the program do?
+?
+32767 is the overflow/error value (excess current, or a diagnostic substitute on a detected fault such as wire break) — not a very high measurement. Announce a fault with bad quality; never scale it into a plausible-looking engineering value. First field check: measure the actual loop current.
+
+What is anti-windup in a PID loop, and what failure does it prevent?
+?
+Anti-windup stops the integral term from accumulating while the output is saturated (pinned at 0% or 100%). Without it, the integral winds up far beyond what the output can deliver and the process overshoots badly when it finally responds.
+
+On a PID trend, why show PV, SP and OP together?
+?
+PV alone cannot tell you whether the loop is in control: SP shows where PV should be, and OP shows what the controller is doing about the error. A flat PV with a moving OP points at the sensor/measurement, not at tuning.
+
+What are QU and QD on a CTUD counter, and when is each TRUE?
+?
+QU (count-up output) is TRUE when CV >= PV; QD (count-down output) is TRUE when CV <= 0. A CTUD counts up on CU rising edges and down on CD rising edges, so one counter can track, for example, parts entering and leaving a buffer.
+
+A CTU counter has PV = 0. What is Q before any pulse arrives, and why is that a beginner trap?
+?
+Q is already TRUE, because Q means CV >= PV and 0 >= 0. A preset of zero is not "count nothing, output off" — it is "target already reached". Check PV before blaming the wiring.
+
+What is EDM in a safety circuit, and what does a refusal to reset usually mean?
+?
+EDM (external device monitoring) is the feedback loop through the contactors' auxiliary contacts that proves they actually dropped out. If it refuses to reset, a contactor may be welded or the feedback wiring is wrong — the safety relay is doing its job; find the cause, never bridge the loop.
+
+What is the difference between STO and SS1 in a drive, and which stop category is each?
+?
+STO (safe torque off) removes torque immediately — Cat 0 behaviour. SS1 (safe stop 1) decelerates under control, then removes torque — Cat 1 behaviour. An emergency stop is Cat 0 or Cat 1, never Cat 2; a standard CPU program is not a safety path for either.

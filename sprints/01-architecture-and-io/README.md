@@ -6,6 +6,8 @@ description: >-
 ---
 # Sprint 1 — Architecture & I/O Reality
 
+> **Self-contained units:** [Unit 1 · PLC basics & scan cycle](../../docs/units/plc-basics-scan-cycle.md) and [Unit 3 · I/O wiring in practice](../../docs/units/io-wiring-in-practice.md) teach this material without the textbook. This sprint is the optional Bolton companion.
+
 > **Bolton chapters:** 1–2
 > **Time budget:** 5–7 hours
 > **Core concept:** A PLC is a hardened computer that scans inputs, runs logic, and updates outputs in a deterministic cycle — the I/O devices are where the physical world meets the program.

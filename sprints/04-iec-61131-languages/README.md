@@ -6,6 +6,8 @@ description: >-
 ---
 # Sprint 4 — ST and SFC (and reading legacy IL)
 
+> **Self-contained units:** [Unit 6 · Structured Text from zero](../../docs/units/structured-text-from-zero.md) and [Unit 7 · SFC sequences](../../docs/units/sfc-sequences.md) teach this material without the textbook. This sprint is the optional Bolton companion.
+
 > **Bolton chapter:** 6
 > **Time budget:** 6–8 hours
 > **Core concept:** IEC 61131-3 standardizes interchangeable languages so you pick the right tool for each part of the program — text for math, ladder for interlocks, SFC for sequences. Instruction List (IL) was deprecated in the 2013 third edition and removed in the 2025 fourth edition; reading IL/AWL/STL remains a maintenance skill for legacy plants, and new code is written in ST.

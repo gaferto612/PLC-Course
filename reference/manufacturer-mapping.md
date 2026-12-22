@@ -6,6 +6,8 @@ description: >-
 ---
 # Manufacturer Mapping
 
+> Companion to the [ten self-contained units](../docs/units/index.md); see also the [glossary](glossary.md) and [further reading](further-reading.md).
+
 Same concepts, different names. This table is your Rosetta Stone for moving between vendor documentation.
 
 ## Languages

@@ -6,6 +6,8 @@ description: >-
 ---
 # Sprint 4 Cheat Sheet — ST, SFC + legacy IL
 
+> **Self-contained units:** [Unit 6 · Structured Text from zero](../../docs/units/structured-text-from-zero.md) and [Unit 7 · SFC sequences](../../docs/units/sfc-sequences.md) teach this material without the textbook. This sprint is the optional Bolton companion.
+
 ## 📜 The IEC 61131-3 Languages
 
 | Language | Style | Best for | Siemens name |

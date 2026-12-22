@@ -1,5 +1,7 @@
 # 🚗 Car Factory PLC Simulator
 
+> **Supports [Unit 7 · SFC sequences](../../docs/units/sfc-sequences.md) and [Unit 6 · Structured Text](../../docs/units/structured-text-from-zero.md)** of the ten self-contained units (the main path).
+
 A single-file interactive simulator that runs a small four-station automotive
 assembly line under live PLC control. Open
 [`index.html`](index.html) in any browser — no build, no install, no server.

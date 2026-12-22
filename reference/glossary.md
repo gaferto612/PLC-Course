@@ -6,7 +6,9 @@ description: >-
 ---
 # Glossary
 
-A working glossary for PLC-FastTrack. Add terms as you encounter them in Bolton.
+> Vocabulary for the [ten self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
+
+A working glossary for PLC-FastTrack: the vocabulary of the ten self-contained units and the optional Bolton sprints.
 
 ## A
 
@@ -191,3 +193,38 @@ A working glossary for PLC-FastTrack. Add terms as you encounter them in Bolton.
 **Watchdog timer** — Firmware scan-time supervision configured in the CPU hardware/settings; faults the CPU and drives outputs safe if a task overruns its configured limit. Application code does not "pet" it.
 
 **Word** — 16-bit value. Double word = 32 bit.
+
+## Unit vocabulary (Units 4–10)
+
+**Anti-windup** — PID feature that stops the integral term accumulating while the output is saturated, preventing a large overshoot when the process finally responds.
+
+**Cat 2 Stop** — see *Cat 0/1/2 Stop*: controlled stop with power retained. Never an emergency-stop function.
+
+**EDM (External Device Monitoring)** — Safety-relay feedback loop through contactor auxiliary contacts proving they dropped out; refusal to reset usually means a welded contactor or feedback wiring fault. Never bridge it.
+
+**FUP** — *Funktionsplan* — Siemens name for Function Block Diagram (FBD).
+
+**Hysteresis (deadband)** — Deliberate difference between switch-on and switch-off thresholds (e.g. alarm on at 80%, off at 78%) so a signal hovering at the limit does not chatter.
+
+**Instance DB** — The private memory of one function-block instance (a timer's elapsed time, a counter's count). Each TON/CTU needs its own; sharing one instance DB between two timers corrupts both.
+
+**Live zero** — The 4 mA floor of a 4–20 mA loop: 4 mA means a real 0% reading, so 0 mA unambiguously means a broken wire or dead transmitter.
+
+**NORM_X / SCALE_X** — Siemens analog scaling pair: NORM_X converts raw counts (nominal 0–27648) to a 0.0–1.0 fraction; SCALE_X converts the fraction to engineering units. NORM_X neither clamps nor validates — check raw counts for error values (32767 overflow, −32768 underflow) before scaling.
+
+**PLCSIM** — Siemens' simulated S7 CPU on a PC, used in TIA Portal to download and test a program without hardware. Proves logic behaviour for tested inputs; proves nothing about wiring or safety.
+
+**PROFINET** — Siemens industrial Ethernet connecting PLCs to distributed I/O and field devices; devices are identified by device name and IP address.
+
+**STO / SS1** — Drive safety functions: STO (safe torque off) removes torque immediately (Cat 0 behaviour); SS1 (safe stop 1) decelerates under control then removes torque (Cat 1). Emergency stop is Cat 0 or Cat 1, never Cat 2.
+
+**Selvhold** — Danish schematic term for seal-in/latching: the output's own contact in parallel with the start condition. (Danish column pending native review, as in the units.)
+
+**TIA Portal** — Siemens engineering environment (STEP 7 for PLC programming, WinCC for HMI) for S7-1200/S7-1500 projects: hardware configuration, KOP/FUP/SCL/GRAPH editors, PLCSIM, watch/force tables and diagnostics.
+
+**TP** — Pulse timer: one fixed-length output pulse per rising edge, independent of the input afterwards. See *TON / TOF / TP*.
+
+**CTUD** — see *CTU / CTD / CTUD*: the bidirectional counter, QU TRUE at CV >= PV, QD TRUE at CV <= 0.
+
+**Watch table / Force table** — TIA Portal test tools: a watch table monitors tags and can modify values in simulation; a force table overrides program and field signals until removed. Never force safety signals; remove and verify every force.
+

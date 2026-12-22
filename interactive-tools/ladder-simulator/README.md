@@ -1,5 +1,7 @@
 # Ladder Simulator & Lab Auto-Grader
 
+> **Supports [Unit 2 · Ladder logic from zero](../../docs/units/ladder-logic-from-zero.md)** — gates, seal-in and SR latch. This tool has **no timers or counters**; those are [Unit 4](../../docs/units/timers-ton-tof-tp.md) and [Unit 5](../../docs/units/counters-ctu-ctd-ctud.md) with the timer/counter playground.
+
 Two tools in one folder:
 
 ## 🤖 `grader.py` — Auto-grades structured-text submissions

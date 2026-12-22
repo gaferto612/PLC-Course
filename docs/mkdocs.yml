@@ -1,5 +1,5 @@
 site_name: PLC-FastTrack
-site_description: An interactive course based on Bolton's Programmable Logic Controllers, 5th Edition
+site_description: Ten self-contained PLC units in English and Arabic (scan cycle to TIA Portal/PLCSIM), with simulators, labs, a 122-question bank and flashcards. No textbook needed; Bolton sprints are an optional companion.
 site_url: https://gaferto612.github.io/PLC-Course/
 repo_url: https://github.com/gaferto612/PLC-Course
 repo_name: gaferto612/PLC-Course
@@ -98,9 +98,6 @@ markdown_extensions:
 
 # Files outside of the explicit nav are still built (handy for cross-links from
 # sprint READMEs into the lab folders) but are excluded from the top-level nav.
-not_in_nav: |
-  /workbooks/README.md
-  /flashcards/anki/README.md
 
 # MkDocs warns by default for things like absolute links — keep this informative
 # without breaking the build.
@@ -131,8 +128,37 @@ exclude_docs: |
 nav:
   - Home: README.md
   - Quick start: docs/index.md
+  - Self-contained units (main path):
+      - Start here (no textbook needed): docs/units/index.md
+      - "Unit 1 · PLC basics & scan cycle": docs/units/plc-basics-scan-cycle.md
+      - "Unit 2 · Ladder logic from zero": docs/units/ladder-logic-from-zero.md
+      - "Unit 3 · I/O wiring in practice": docs/units/io-wiring-in-practice.md
+      - "Unit 4 · Timers TON, TOF, TP": docs/units/timers-ton-tof-tp.md
+      - "Unit 5 · Counters CTU, CTD, CTUD": docs/units/counters-ctu-ctd-ctud.md
+      - "Unit 6 · Structured Text from zero": docs/units/structured-text-from-zero.md
+      - "Unit 7 · SFC sequences": docs/units/sfc-sequences.md
+      - "Unit 8 · Analog scaling & PID basics": docs/units/analog-scaling-pid-basics.md
+      - "Unit 9 · Safety with honest limits": docs/units/safety-honest-limits.md
+      - "Unit 10 · TIA Portal hands-on (PLCSIM)": docs/units/tia-portal-hands-on.md
+      - Daily questions — answer key (122): docs/units/daily-questions-answer-key.md
+  - بالعربية — الدروس العشرة:
+      - الصفحة العربية: docs/ar/index.md
+      - "الدرس 1 · أساسيات PLC ودورة المسح": docs/ar/plc-basics-scan-cycle.md
+      - "الدرس 2 · Ladder من الصفر": docs/ar/ladder-logic-from-zero.md
+      - "الدرس 3 · توصيل I/O عملياً": docs/ar/io-wiring-in-practice.md
+      - "الدرس 4 · المؤقّتات TON وTOF وTP": docs/ar/timers-ton-tof-tp.md
+      - "الدرس 5 · العدّادات CTU وCTD وCTUD": docs/ar/counters-ctu-ctd-ctud.md
+      - "الدرس 6 · Structured Text من الصفر": docs/ar/structured-text-from-zero.md
+      - "الدرس 7 · تسلسلات SFC": docs/ar/sfc-sequences.md
+      - "الدرس 8 · القياس التناظري وأساسيات PID": docs/ar/analog-scaling-pid-basics.md
+      - "الدرس 9 · السلامة بحدود صادقة": docs/ar/safety-honest-limits.md
+      - "الدرس 10 · TIA Portal عملياً مع PLCSIM": docs/ar/tia-portal-hands-on.md
+      - قاموس عربي–دنماركي–إنجليزي: reference/glossary-ar-da.md
+      - Sprint 0 — التهيئة (اختياري): docs/ar/sprint-00.md
+      - ورقة مرجعية Sprint 0: docs/ar/sprint-00-cheatsheet.md
+      - التقييم القبلي: docs/ar/sprint-00-pre-assessment.md
   - Progress dashboard: docs/progress.md
-  - Sprints:
+  - Sprints (optional Bolton companion):
       - Sprint 0 — Orientation: sprints/00-orientation/README.md
       - Sprint 0 cheat sheet: sprints/00-orientation/cheatsheet.md
       - Sprint 0 pre-assessment: sprints/00-orientation/pre-assessment.md
@@ -163,41 +189,17 @@ nav:
       - Number Base Converter: interactive-tools/number-converter/index.html
       - Scan Cycle Visualizer: interactive-tools/scan-cycle-visualizer/index.html
       - Timer / Counter Playground: interactive-tools/timer-counter-playground/index.html
+  - Workbooks:
+      - Workbooks overview & notebooks: workbooks/README.md
   - Reference:
       - Glossary: reference/glossary.md
+      - Arabic–Danish–English glossary: reference/glossary-ar-da.md
       - IEC 61131-3 Quickref: reference/iec-61131-3-quickref.md
       - Manufacturer Mapping: reference/manufacturer-mapping.md
       - Further Reading: reference/further-reading.md
-  - Self-contained units:
-      - Start here (no textbook needed): docs/units/index.md
-      - PLC basics & scan cycle: docs/units/plc-basics-scan-cycle.md
-      - Ladder logic from zero: docs/units/ladder-logic-from-zero.md
-      - I/O wiring in practice: docs/units/io-wiring-in-practice.md
-      - Timers TON, TOF, TP: docs/units/timers-ton-tof-tp.md
-      - Counters CTU, CTD, CTUD: docs/units/counters-ctu-ctd-ctud.md
-      - Structured Text from zero: docs/units/structured-text-from-zero.md
-      - SFC sequences: docs/units/sfc-sequences.md
-      - Analog scaling & PID basics: docs/units/analog-scaling-pid-basics.md
-      - Safety with honest limits: docs/units/safety-honest-limits.md
-      - TIA Portal hands-on (PLCSIM): docs/units/tia-portal-hands-on.md
-      - Daily questions — answer key: docs/units/daily-questions-answer-key.md
-  - بالعربية (تجريبي):
-      - الصفحة العربية: docs/ar/index.md
-      - Sprint 0 — التهيئة: docs/ar/sprint-00.md
-      - ورقة مرجعية Sprint 0: docs/ar/sprint-00-cheatsheet.md
-      - التقييم القبلي: docs/ar/sprint-00-pre-assessment.md
-      - المؤقّتات TON وTOF وTP: docs/ar/timers-ton-tof-tp.md
-      - أساسيات PLC ودورة المسح: docs/ar/plc-basics-scan-cycle.md
-      - Ladder من الصفر: docs/ar/ladder-logic-from-zero.md
-      - توصيل I/O عملياً: docs/ar/io-wiring-in-practice.md
-      - العدّادات CTU وCTD وCTUD: docs/ar/counters-ctu-ctd-ctud.md
-      - Structured Text من الصفر: docs/ar/structured-text-from-zero.md
-      - تسلسلات SFC: docs/ar/sfc-sequences.md
-      - القياس التناظري وأساسيات PID: docs/ar/analog-scaling-pid-basics.md
-      - السلامة بحدود صادقة: docs/ar/safety-honest-limits.md
-      - TIA Portal عملياً مع PLCSIM: docs/ar/tia-portal-hands-on.md
-      - قاموس عربي–دنماركي: reference/glossary-ar-da.md
+      - Daily questions — answer key (122): docs/units/daily-questions-answer-key.md
   - Flashcards:
-      - All sprints (Obsidian): flashcards/obsidian/all-sprints.md
+      - All sprints + units (Obsidian source): flashcards/obsidian/all-sprints.md
+      - Anki deck: flashcards/anki/README.md
   - Contributing: CONTRIBUTING.md
   - Audit report: AUDIT-REPORT.md

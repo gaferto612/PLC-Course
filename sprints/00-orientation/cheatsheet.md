@@ -6,6 +6,8 @@ description: >-
 ---
 # Orientation Cheat Sheet
 
+> **Main path first:** the [ten self-contained units](../../docs/units/index.md) (English and Arabic, no textbook) are the course's main path. This sprint is the optional Bolton companion's orientation.
+
 A one-page map of what you're about to learn.
 
 ## The Six Pillars

@@ -6,6 +6,8 @@ description: >-
 ---
 # Sprint 6 — Program Design, Safety & Fault Diagnosis
 
+> **Self-contained unit:** [Unit 9 · Safety with honest limits](../../docs/units/safety-honest-limits.md) teaches the safety material without the textbook. This sprint is the optional Bolton companion.
+
 > **Bolton chapters:** 13–14
 > **Time budget:** 7–9 hours
 > **Core concept:** Working PLC code is the easy part — *safe, debuggable, maintainable* code is what separates a hobbyist from a control engineer.

@@ -1,5 +1,7 @@
 # 🔢 Number Base Converter
 
+> **Supports the optional Sprint 2** (number systems, incl. legacy octal/BCD). No self-contained unit teaches number systems in depth yet; the [ten units](../../docs/units/index.md) are the main path.
+
 A browser-based converter between denary, binary, octal, hexadecimal, and BCD,
 with a click-to-toggle bit pattern. Open
 [`index.html`](index.html) in any browser — no build, no install, no server.

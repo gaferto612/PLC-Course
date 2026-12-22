@@ -35,6 +35,9 @@ By the end of this unit you will be able to:
 4. Design a complete batch count: count 24 bottles, divert or stop, then
    reset and start again without losing a bottle or counting one twice.
 5. Diagnose double counting from chatter/bounce and choose filtering that does not swallow genuine parts.
+6. Avoid the common beginner mistakes: calling the counter inside a
+   condition, resetting at the wrong moment, and expecting counting to stop
+   at the preset value.
 
 **Prerequisites in one line:** you know that a BOOL signal is TRUE or FALSE
 and that a PLC program runs in a fast scan cycle, reading inputs, executing
