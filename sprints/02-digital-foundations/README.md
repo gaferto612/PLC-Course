@@ -1,20 +1,21 @@
 ---
 title: Sprint 2 — Digital Foundations
 description: >-
-  Bolton Ch. 3–4: convert fluently between denary, binary, octal, hex and BCD, handle two's
-  complement, and read I/O addressing across Siemens, Allen-Bradley and Mitsubishi.
+  Bolton Ch. 3–4: convert fluently between denary, binary and hex, handle two's complement,
+  read I/O addressing across Siemens, Allen-Bradley and Mitsubishi, and recognise legacy
+  octal/BCD notation when reading older systems.
 ---
 # Sprint 2 — Digital Foundations & Number Systems
 
 > **Bolton chapters:** 3–4
 > **Time budget:** 5–7 hours
-> **Core concept:** PLCs think in bits — fluency in binary, octal, hex, and BCD is the price of admission to addressing memory, decoding I/O, and reading manufacturer documentation.
+> **Core concept:** PLCs think in bits — fluency in binary and hex is the price of admission to addressing memory, decoding I/O, and reading manufacturer documentation. Octal and BCD are **legacy** notations: learn them to read older systems and documentation, not because modern tag-based work (TIA Portal, Studio 5000) uses them day to day.
 
 ---
 
 ## 🎯 Sprint Goals
 
-- Convert fluently between denary (decimal), binary, octal, hex, and BCD
+- Convert fluently between denary (decimal), binary and hex; recognise legacy octal and BCD well enough to read older systems
 - Understand 1's-complement and 2's-complement representations of negative numbers
 - Recognize bit, nibble, byte, word, and double-word in PLC data structures
 - Read and predict the bit pattern of any I/O address on Siemens, Allen-Bradley, and Mitsubishi

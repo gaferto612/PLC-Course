@@ -56,7 +56,8 @@ description: >-
 **Standards to know:**
 - ISO 13849-1 — Performance Levels (PL a–e)
 - IEC 62061 — SIL 1–3 for machinery
-- IEC 61508 — General functional safety (process)
+- IEC 61508 — Cross-sector functional-safety base standard (mainly aimed at manufacturers of safety-related systems); it is **not** "the process standard"
+- IEC 61511 — Functional safety for the **process industry** sector (the process-sector standard, applying IEC 61508 principles to process plants and their safety instrumented systems)
 
 ## 🔍 Fault Diagnosis Toolkit
 
@@ -64,7 +65,7 @@ description: >-
 |------|---------|
 | **Diagnostic LEDs** | Run/Stop/Error on the CPU; status on each I/O point |
 | **Status bits** | Internal flags showing module health, comms |
-| **Watchdog timer** | Detects program freeze; faults the CPU if not pet |
+| **Watchdog / scan-time supervision** | Firmware facility configured in CPU hardware/settings; faults the CPU if a task overruns its configured scan-time limit. Application code does not "pet" it |
 | **Force tables** | Override an input or output during commissioning |
 | **Online monitoring** | Watch live values during execution |
 | **Diagnostic buffer** | Time-stamped log of CPU events |
@@ -81,12 +82,15 @@ For each component, ask:
 3. **Severity:** 1–10 (10 = catastrophic)
 4. **Likelihood:** 1–10
 5. **Detectability:** 1–10 (10 = undetectable)
-6. **RPN:** Severity × Likelihood × Detectability
-7. **Mitigation:** what changes the score?
+6. **Action Priority (AIAG-VDA):** High / Medium / Low from the S/O/D combination (severity first) — this drives what you must act on
+7. **RPN (legacy, optional):** Severity × Likelihood × Detectability — a sorting aid only, never the decision
+8. **Mitigation:** what changes the score and the Action Priority?
 
-| Component | Failure Mode | Effect | S | L | D | RPN | Mitigation |
-|-----------|--------------|--------|---|---|---|-----|------------|
-| Level switch | Stuck closed | Pump runs dry | 8 | 3 | 4 | 96 | Add high-level timer + pressure switch |
+| Component | Failure Mode | Effect | S | L | D | Action Priority | RPN (legacy) | Mitigation |
+|-----------|--------------|--------|---|---|---|-----------------|--------------|------------|
+| Level switch | Stuck closed | Pump runs dry | 8 | 3 | 4 | *(from AIAG-VDA tables)* | 96 | Add high-level timer + pressure switch |
+
+> **Do not prioritise by RPN alone.** RPN multiplies ordinal 1–10 ranks, which is not mathematically sound, and equal RPNs can hide very different severity (e.g. S=10, O=1, D=2 and S=2, O=5, D=2 both give 20). Modern AIAG-VDA FMEA assigns an **Action Priority (High / Medium / Low)** from the Severity/Occurrence/Detection combination using its tables, with severity weighted first. Record the Action Priority alongside any legacy RPN, act on High (and justify any Medium you leave), and never let a low RPN bury a high-severity failure mode.
 
 ## 🐛 The Bug Hunter's Checklist
 

@@ -71,3 +71,14 @@ Gating `IN` on the phase is what makes the timer restart cleanly on every
 cycle instead of latching from the previous batch.
 
 Submit `solution.st`.
+
+---
+
+## ⚠️ Beginner simplification — what real systems add
+
+Documentation only — the graded transitions and outputs above are unchanged:
+
+- **Abort without alarm or lockout.** `Stop OR NOT EStop` quietly returns to idle. A real system distinguishes a normal stop from an e-stop/fault abort, raises an alarm, and typically latches a fault that needs a deliberate reset and a check of the tank state before restarting.
+- **Immediate restart.** Pressing `Start` again restarts at once, whatever the level or the reason for the abort. Real systems add restart permissives (level sane, valves proven closed, fault acknowledged) and often a restart delay/warning.
+- **No hysteresis.** The 80% / 10% thresholds are single points; a noisy level signal hovering at a threshold can chatter the phase. Real level control uses hysteresis/deadbands and signal filtering.
+- **No sensor-fault detection or timeouts.** A failed/frozen level transmitter (e.g. 0 mA wire break, stuck value) or a valve that never moves would hang or misrun this cycle forever. Real systems add under/over-range diagnostics, fill/drain timeouts, and valve feedback proving.

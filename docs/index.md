@@ -79,7 +79,7 @@ hide:
 
 > 💡 **Tip** · Tap the ○ on any step to mark it complete (`Alt`-click the card works too). Your progress lives in this browser's local storage, so the rail above stays accurate across visits — it never leaves your machine.
 
-<h2 class="plc-section-title">How a PLC Thinks — in 4 steps</h2>
+<h2 class="plc-section-title">How a PLC Thinks — in 4 steps (beginner model)</h2>
 
 <div class="plc-flow plc-reveal" markdown="0">
   <div class="plc-flow__step" data-icon="📥">
@@ -96,9 +96,11 @@ hide:
   </div>
   <div class="plc-flow__step" data-icon="🔁">
     <strong>4 · Housekeeping</strong>
-    <span>Comms, diagnostics, watchdog — then loop. Typical scan: 1–50 ms.</span>
+    <span>Comms and diagnostics in the simplified model — then loop. Typical cyclic-task scan: 1–50 ms.</span>
   </div>
 </div>
+
+> **Beginner simplification:** real PLCs multitask (cyclic, event/interrupt and safety tasks), run communications largely asynchronously rather than only between scans, and may update partial process images per task. The watchdog is firmware scan-time supervision configured in hardware/settings — application code does not "pet" it.
 
 <h2 class="plc-section-title">⚡ Try one scan, right now</h2>
 

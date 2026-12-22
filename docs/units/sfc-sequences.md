@@ -708,11 +708,11 @@ needed.
 | parallel divergence | parallel forgrening | تفرع متوازٍ |
 | convergence | sammenløb | التقاء |
 | batch | batch | دفعة |
-| interlock | spærring / interlock | قفل تشغيلي |
+| interlock | forrigling / interlock | قفل تشغيلي |
 | supervision | overvågning | إشراف |
 | stuck sequence | fastlåst sekvens | تسلسل عالق |
 | timeout | tidsudløb / timeout | مهلة |
-| scan cycle | cyklustid / scantid | دورة مسح |
+| scan cycle | scancyklus (duration: cyklustid) | دورة مسح |
 
 ## Optional further reading
 

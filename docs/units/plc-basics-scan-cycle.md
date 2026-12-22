@@ -606,7 +606,7 @@ Answer first, then compare.
 | CPU | CPU | وحدة معالجة |
 | input / output | indgang / udgang | مدخل / مخرج |
 | power supply | strømforsyning | مصدر قدرة |
-| scan cycle | cyklustid | دورة مسح |
+| scan cycle | scancyklus (duration: cyklustid) | دورة مسح |
 | process image | procesbillede | صورة العملية |
 | partial process image | delprocesbillede | صورة جزئية |
 | task | opgave / task | مهمة |

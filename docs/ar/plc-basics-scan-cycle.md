@@ -329,7 +329,7 @@ PLC اختصار Programmable Logic Controller: متحكّم منطقي قابل
 | وحدة معالجة | CPU | CPU |
 | مدخل / مخرج | input / output | indgang / udgang |
 | مصدر قدرة | power supply | strømforsyning |
-| دورة مسح | scan cycle | cyklustid |
+| دورة مسح | scan cycle | scancyklus (زمنها: cyklustid) |
 | صورة العملية | process image | procesbillede |
 | صورة جزئية | partial process image | delprocesbillede |
 | مهمة | task | opgave / task |

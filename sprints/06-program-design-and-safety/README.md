@@ -18,8 +18,8 @@ description: >-
 - Document code so the next maintenance engineer understands it
 - Distinguish Category 0, 1, and 2 stops; know when each is appropriate
 - Compare safety relays vs. safety PLCs; know the basics of ISO 13849 / IEC 62061
-- Use force tables, watchdog timers, and diagnostic LEDs for fault diagnosis
-- Conduct a basic FMEA for a simple system
+- Use force tables, CPU watchdog/scan-time diagnostics, and diagnostic LEDs for fault diagnosis (the watchdog is firmware supervision configured in hardware/settings — application code does not "pet" it)
+- Conduct a basic FMEA for a simple system, prioritising with AIAG-VDA Action Priority rather than RPN alone
 
 ---
 

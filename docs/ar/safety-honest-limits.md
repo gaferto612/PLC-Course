@@ -328,7 +328,7 @@ Start_Sequence := Process_Ready AND Start_Button_Pressed;
 | تقييم مخاطر | risk assessment | risikovurdering |
 | شدة الضرر | severity of harm | skadens alvorlighed |
 | احتمال | probability | sandsynlighed |
-| تصميم آمن بذاته | inherently safe design | indbygget sikkerhed |
+| تصميم آمن بذاته | inherently safe design | inherently safe design (engelsk term) |
 | حاجز / تسييج | guard / fencing | afskærmning |
 | تشابك | interlock | forrigling |
 | قفل حماية | guard locking | låsning af afskærmning |
@@ -342,7 +342,7 @@ Start_Sequence := Process_Ready AND Start_Button_Pressed;
 | مستوى سلامة | safety integrity level (SIL) | sikkerhedsintegritetsniveau |
 | مراقبة جهاز خارجي | external device monitoring (EDM) | overvågning af eksterne enheder |
 | كونتاكتور ملحوم | welded contactor | fastsvejset kontaktor |
-| إزالة عزم آمنة | safe torque off (STO) | sikker momentafbrydelse |
+| إزالة عزم آمنة | safe torque off (STO) | STO (engelsk term) |
 | إيقاف آمن 1 | safe stop 1 (SS1) | sikkert stop 1 |
 | تحقق واعتماد | validation | validering |
 | كتم / حجب جزئي | muting / blanking | muting / blanking |

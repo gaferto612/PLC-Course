@@ -1,7 +1,7 @@
 ---
 title: Sprint 1 — Architecture & I/O
 description: >-
-  Bolton Ch. 1–2: the five hardware blocks of a PLC, the four-phase scan cycle, discrete vs
+  Bolton Ch. 1–2: the five hardware blocks of a PLC, the beginner four-phase scan-cycle model, discrete vs
   analog I/O, sourcing and sinking sensors, and why a 5 ms pulse can vanish.
 ---
 # Sprint 1 — Architecture & I/O Reality
@@ -9,6 +9,8 @@ description: >-
 > **Bolton chapters:** 1–2
 > **Time budget:** 5–7 hours
 > **Core concept:** A PLC is a hardened computer that scans inputs, runs logic, and updates outputs in a deterministic cycle — the I/O devices are where the physical world meets the program.
+>
+> **Beginner simplification:** the four-phase loop (read inputs → execute → update outputs → housekeeping) is a teaching model, not a universal description. Modern PLCs multitask (cyclic, time-driven, event/interrupt and safety tasks), run communications largely asynchronously rather than only "between scans", and may update partial process images per task. Use the model to reason about latency and missed pulses; check the actual task/process-image configuration on real hardware.
 
 ---
 

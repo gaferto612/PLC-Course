@@ -20,12 +20,13 @@ Tags: `#plc-fasttrack`. Per-sprint tag e.g. `#sprint-1`.
 
 ## Sprint 1 — Architecture & I/O
 
-What are the four phases of a PLC scan cycle, in order?
+In the beginner four-phase model, what are the phases of a PLC scan cycle, in order — and what does the model simplify away?
 ?
 1. Read inputs (input image table is updated from the physical inputs)
 2. Execute program (rung-by-rung evaluation against the input image)
 3. Update outputs (output image table written to the physical outputs)
-4. Housekeeping (diagnostics, comms, watchdog reset)
+4. Housekeeping (diagnostics and comms, in the simplified model)
+It is a teaching simplification: modern PLCs multitask (cyclic, event/interrupt and safety tasks), run comms largely asynchronously rather than only between scans, and may update partial process images per task.
 
 What are the five core hardware blocks of a PLC?
 ?
@@ -35,7 +36,7 @@ What is the difference between a PNP (sourcing) and an NPN (sinking) sensor, and
 ?
 A **PNP / sourcing** sensor switches the **+24 V** side: current flows out of the sensor into the PLC terminal, so the module must **sink** it (a sinking input, usually sold as "PNP-compatible").
 An **NPN / sinking** sensor switches the **0 V** side: current flows out of the PLC terminal into the sensor, so the module must **source** it (a sourcing input, "NPN-compatible").
-The naming inverts across the terminal — always say which end you mean. Mixing the two on one card gives inverted logic or damages the module.
+The naming inverts across the terminal — always say which end you mean. If you mix them up, usually the input simply never turns on; damage is not automatic and depends on the wiring and module.
 
 What does a 4–20 mA signal represent and why is it preferred over 0–10 V for industrial transmitters?
 ?
@@ -43,7 +44,7 @@ A continuous analog value where 4 mA = 0% and 20 mA = 100%. The "live zero" at 4
 
 Why can a 5 ms input pulse be invisible to a PLC with a 50 ms scan time?
 ?
-Because the PLC only samples physical inputs once per scan, during the "Read Inputs" phase. If the pulse rises and falls entirely between two read phases, the input image never sees it. Solutions: faster scan, latching circuit, or a dedicated high-speed input module.
+Because a cyclic task typically samples physical inputs into its process image once per scan, during the "Read Inputs" phase of the beginner model. If the pulse rises and falls entirely between two updates, the input image never sees it. Solutions: faster task, latching circuit, interrupt/event task, or a dedicated high-speed input module.
 
 Give one discrete sensor and one analog sensor commonly found in industrial applications.
 ?
@@ -60,11 +61,11 @@ Relay outputs use mechanical contacts — flexible (AC or DC, wide voltage range
 
 What is "scan time" and why does it matter for control engineers?
 ?
-Scan time is the time it takes to complete one full PLC loop (read inputs → execute → update outputs → housekeeping). It determines the responsiveness of the system, the minimum detectable input pulse width, and the worst-case delay between an input change and an output reaction. Typical values are 1–50 ms.
+Scan time is the time a cyclic task takes to complete one loop (in the beginner model: read inputs → execute → update outputs → housekeeping). It determines responsiveness, the minimum detectable input pulse width, and the worst-case delay between an input change and an output reaction. Typical values are 1–50 ms. Modern PLCs run several tasks (plus asynchronous comms and interrupts), so "the" scan time is per task, not one universal loop.
 
-Where in the scan cycle does the PLC actually communicate with the programming device or other PLCs over a network?
+Does a modern PLC only communicate with the programming device or other PLCs "between scans"?
 ?
-During the housekeeping phase (sometimes called overhead or service phase) at the end of each scan. Communications run between scans, not during program execution, so heavy comms traffic can extend the overall scan time.
+No — that is the beginner four-phase model, which lumps comms into a housekeeping phase. Modern PLCs multitask and handle communications largely asynchronously alongside program execution (with configured communication load / time-slice limits), so heavy comms traffic can still affect task timing, but it is not confined to a gap between scans.
 
 ---
 
@@ -80,7 +81,7 @@ Convert hex 2F to decimal.
 
 What does BCD stand for and where do you encounter it?
 ?
-Binary-Coded Decimal — each decimal digit in 4 bits separately. Common with thumbwheel switches, 7-segment displays, and some operator interface devices.
+Binary-Coded Decimal — each decimal digit in 4 bits separately. A legacy encoding: thumbwheel switches, 7-segment displays and older devices. Modern tag-based work (TIA Portal, Studio 5000) rarely needs it; reading old systems does.
 
 How do you represent -5 in 8-bit two's complement?
 ?
@@ -90,7 +91,7 @@ How do you represent -5 in 8-bit two's complement?
 
 Why is the octal addressing on older Mitsubishi/Allen-Bradley a trap?
 ?
-Bit numbers jump from 7 to 10 (octal), not 7 to 8. So X10 is the 9th input, not the 11th.
+Bit numbers jump from 7 to 10 (octal), not 7 to 8. So X10 is the 9th input, not the 11th. This is legacy addressing (SLC/PLC-5 style; Mitsubishi X/Y numbering is still octal on many series) — modern Studio 5000 / TIA Portal work is tag-based.
 
 Name the five PLC data widths from smallest to largest, with their bit counts and unsigned ranges.
 ?
@@ -99,7 +100,7 @@ A nibble is exactly one hex digit or one BCD digit — which is why both notatio
 
 What is the difference between mass I/O copy, continuous update, and immediate I/O?
 ?
-**Mass I/O copy** — all inputs read at scan start, all outputs written at scan end. Deterministic and the default on most PLCs; costs up to one scan of latency.
+**Mass I/O copy** — inputs read into a process image at task start, outputs written at task end (on modern PLCs often a partial process image per task, alongside other tasks/interrupts and asynchronous comms — the single four-phase loop is a beginner simplification). Deterministic; costs up to one task cycle of latency.
 **Continuous update** — I/O accessed directly during the scan. Lower latency for a specific signal, but less deterministic and can race.
 **Immediate I/O** — a special instruction that bypasses the image table mid-scan. Fastest reaction, for fast standard-control signals — but faster is not safety-rated: it does not turn a standard PLC into a safety device.
 
@@ -158,7 +159,7 @@ When should you reach for FBD instead of ladder, and vice versa?
 
 What does IEC 61131-3 standardize?
 ?
-The five PLC programming languages (LD, FBD, IL, ST, SFC), data types, program organization units (POUs: programs, function blocks, functions), and configuration elements.
+The four current PLC programming languages (LD, FBD, ST, SFC) — IL was deprecated in 2013 and removed in IEC 61131-3:2025 — plus data types, program organization units (POUs: programs, function blocks, functions), and configuration elements.
 
 Which IEC 61131-3 language is best for sequence control like batch processes?
 ?
@@ -168,9 +169,9 @@ Which IEC 61131-3 language is best for math, loops, and complex conditions?
 ?
 ST — Structured Text.
 
-Which IEC 61131-3 language is being deprecated?
+Which IEC 61131-3 language was deprecated and then removed?
 ?
-IL — Instruction List. Edition 3 of IEC 61131-3 (2013) deprecates it in favor of ST.
+IL — Instruction List. Edition 3 of IEC 61131-3 (2013) deprecated it in favour of ST, and Edition 4 (IEC 61131-3:2025) removed it, leaving four current languages: LD, FBD, ST, SFC.
 
 What is the Siemens equivalent of Structured Text?
 ?
@@ -206,11 +207,11 @@ On rising edge of EN, Q goes high for exactly PT seconds and then falls, regardl
 
 What is a retentive timer?
 ?
-A timer that holds its accumulator value when EN goes false. Only a separate RES instruction resets it. Used for tracking total runtime across power cycles.
+A timer that holds its accumulator value when EN goes false, cleared only by an explicit reset (vendor-specific, e.g. Allen-Bradley's RES instruction; IEC counters use an `R` input). Tracking total runtime across power cycles additionally requires retentivity/memory configuration — keeping the value through a power loss is not inherent to the timer.
 
 How does a CTU counter work?
 ?
-Counts rising edges of CU input. ACC increments each rising edge. Q goes high when ACC ≥ PV. Reset via RES.
+Counts rising edges of the CU input. CV increments on each rising edge. Q goes high when CV ≥ PV. Reset via the IEC `R` input (CV := 0) — `RES` is a vendor-specific instruction name (e.g. Allen-Bradley), not the IEC CTU interface.
 
 At what value does a CTD (down-counter) assert its output, and why is this a common porting bug?
 ?
@@ -218,7 +219,7 @@ At **zero** — CTD is preloaded to PV by its `LD` input and counts *down*, so `
 
 What is an internal relay and when should you create one?
 ?
-A software-only memory bit with no physical wiring (M in Siemens/Mitsubishi, B3 in Allen-Bradley SLC). Use one whenever the same long Boolean expression appears in more than about two rungs: compute it once into the internal relay, then reference that bit. Also used for status flags, one-shots, and step markers.
+A software-only memory bit with no physical wiring (M in Siemens/Mitsubishi, B3 in legacy Allen-Bradley SLC addressing; modern ControlLogix/Studio 5000 is tag-based). Use one whenever the same long Boolean expression appears in more than about two rungs: compute it once into the internal relay, then reference that bit. Also used for status flags, one-shots, and step markers.
 
 Write the one-shot (rising-edge detector) pattern in Structured Text.
 ?
@@ -253,13 +254,13 @@ What is the difference between a safety relay and a safety PLC?
 ?
 A safety relay is a hardwired device with internal redundancy — fixed function, very high reliability. A safety PLC is programmable with certified safety logic and dual-channel hardware — flexible for complex multi-zone systems. Both are certified to safety standards; standard PLCs are not.
 
-What does FMEA stand for and what does the RPN value mean?
+What does FMEA stand for, and why should you not prioritise by RPN alone?
 ?
-Failure Modes and Effects Analysis. RPN = Risk Priority Number = Severity × Likelihood × Detectability. Higher RPN means more important to mitigate.
+Failure Modes and Effects Analysis. The legacy RPN (Risk Priority Number = Severity × Likelihood × Detectability) multiplies ordinal ranks, which is not sound, and equal RPNs can hide very different severity. Modern AIAG-VDA FMEA assigns an Action Priority (High/Medium/Low) from the S/O/D combination, severity first — act on High, and never let a low RPN bury a high-severity failure mode.
 
 What is the watchdog timer's purpose?
 ?
-Hardware timer that the program must "pet" (reset) periodically. If the program freezes or hangs, the watchdog times out and faults the CPU, putting outputs in safe state.
+It is firmware scan-time supervision configured in the CPU hardware/settings: if a task overruns its configured limit (freeze/hang), firmware faults the CPU and puts outputs in their safe state. Application code does not "pet" it — you configure the limit, you do not write watchdog logic in the program.
 
 Why are forces dangerous when left on a running system?
 ?

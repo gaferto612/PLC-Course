@@ -454,11 +454,11 @@ END_CASE;
 | تفرع متوازٍ | parallel divergence | parallel forgrening |
 | التقاء | convergence | sammenløb |
 | دفعة | batch | batch |
-| قفل تشغيلي | interlock | spærring / interlock |
+| قفل تشغيلي | interlock | forrigling / interlock |
 | إشراف / مراقبة خطوة | supervision | overvågning |
 | تسلسل عالق | stuck sequence | fastlåst sekvens |
 | مهلة | timeout | tidsudløb / timeout |
-| دورة مسح | scan cycle | cyklustid / scantid |
+| دورة مسح | scan cycle | scancyklus (زمنها: cyklustid) |
 
 ## قراءة إضافية اختيارية
 
