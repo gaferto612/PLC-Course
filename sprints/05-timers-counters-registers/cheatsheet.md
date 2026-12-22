@@ -151,7 +151,7 @@ END_IF;
 Last_Button := Button;
 ```
 
-**Self-resetting blink / heartbeat generator** (a 1 s square wave):
+**Self-resetting blink / heartbeat generator** (toggles `Heartbeat` every ~1 s, so the full period is ~2 s — not a 1 s square wave):
 
 ```pascal
 Blink_Timer(IN := NOT Blink_Timer.Q, PT := T#1s);
