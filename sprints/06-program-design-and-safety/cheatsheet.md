@@ -40,10 +40,10 @@ description: >-
 | Category | What happens | Use case |
 |----------|--------------|----------|
 | **Cat 0** | Immediate removal of power | Most reliable; fine for systems that coast safely (small motors) |
-| **Cat 1** | Controlled stop, then power removal | Required for hazardous motion (large motors, presses) |
-| **Cat 2** | Controlled stop, power maintained | Process where stopping is normal but power-off would cause damage |
+| **Cat 1** | Controlled stop, then power removal | Where a controlled deceleration is safer than coasting (large motors, presses) — if the risk assessment says so |
+| **Cat 2** | Controlled stop, power maintained | Process where stopping is normal but power-off would cause damage. **Never an emergency stop** |
 
-**Rule of thumb:** if a coast-down causes danger (kinetic energy, falling parts, hot surfaces), use Cat 1.
+**Emergency stop is Category 0 or Category 1 only — never Category 2** (IEC 60204-1). There is no rule that hazardous motion "requires" Cat 1: the choice comes from the risk assessment and the **measured stopping time** of the actual machine. If a coast-down causes danger (kinetic energy, falling parts, hot surfaces), Cat 1 is often the safer choice — verify it by measurement, not by category number.
 
 ## 🔐 Safety Architecture
 
@@ -51,7 +51,7 @@ description: >-
 |------|------------|-------------|
 | **Hardwired safety relay** (e.g., Pilz, Sick) | Dedicated relay logic for E-stops, gates | Simple machines, single safety zone |
 | **Safety PLC** (e.g., Siemens S7-1500F, Allen-Bradley GuardLogix) | Programmable, dual-channel, certified | Multi-zone, complex sequences, networks |
-| **Standard PLC for safety** | Just don't | Not certifiable, not legal in EU machinery |
+| **Standard PLC** | Normal control, monitoring, coordination | Cannot claim a functional-safety function on its own, but legitimately coexists with and monitors the safety system. What is legal on EU machinery depends on the risk assessment, the safety architecture and validation — not on a blanket ban |
 
 **Standards to know:**
 - ISO 13849-1 — Performance Levels (PL a–e)

@@ -64,7 +64,7 @@ Speed := (Current_mA - 4.0) / 16.0 * 100.0;
 
 ## 🧭 Sequential Function Chart (SFC) — Visual State Machines
 
-An SFC is **steps** (boxes) connected by **transitions** (horizontal bars with conditions). Exactly one step is active at a time per chain.
+An SFC is **steps** (boxes) connected by **transitions** (horizontal bars with conditions). In a single chain one step is active at a time — but a **parallel (simultaneous) divergence** activates steps in several branches at once, and they run concurrently until a parallel convergence joins them. That concurrency is the point of SFC for parallel processes; do not model an SFC as always having exactly one active step.
 
 ```
     ┌──────────┐

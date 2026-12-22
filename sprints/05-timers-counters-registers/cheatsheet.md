@@ -120,7 +120,7 @@ eng = (raw - raw_min) * (eng_max - eng_min) / (raw_max - raw_min) + eng_min
 
 | Platform | 4–20 mA maps to | Notes |
 |----------|-----------------|-------|
-| Siemens S7 | **0 … 27648** | The *nominal* range. Counts run on to 32767 in the over-range band, and negative below 4 mA, so a broken wire is detectable |
+| Siemens S7 | **0 … 27648** | The *nominal* range. Over-range runs 27649…32511; **32767 is the overflow value**, not a measurement. Below 4 mA counts go negative into under-range, and a broken wire drives the channel to the underflow value — that is how wire-break is detected |
 | Allen-Bradley (typical) | 0 … 32767, or engineering units directly | Configurable per channel in the module profile |
 | CODESYS / generic | Whatever the card's datasheet says | Always check |
 

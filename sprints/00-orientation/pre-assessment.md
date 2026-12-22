@@ -92,6 +92,6 @@ Give yourself 1 point per question. Half-credit is fine for partial answers.
 17. A timer that retains its accumulator value when disabled, only resetting on an explicit RES instruction
 18. To monitor the emergency stop circuit and reliably de-energize machine power even under fault conditions
 19. Fast inputs missed because pulse width is shorter than scan time; race conditions between rungs; latch traps
-20. Cat 0 = immediate removal of power. Cat 1 = controlled stop, then power removal
+20. Cat 0 = immediate removal of power. Cat 1 = controlled stop, then power removal. (An emergency stop is Cat 0 or Cat 1 only, never Cat 2; the choice follows the risk assessment and measured stopping time.)
 
 </details>
