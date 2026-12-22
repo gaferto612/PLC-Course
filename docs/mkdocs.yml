@@ -179,6 +179,7 @@ nav:
       - SFC sequences: docs/units/sfc-sequences.md
       - Analog scaling & PID basics: docs/units/analog-scaling-pid-basics.md
       - Safety with honest limits: docs/units/safety-honest-limits.md
+      - TIA Portal hands-on (PLCSIM): docs/units/tia-portal-hands-on.md
       - Daily questions — answer key: docs/units/daily-questions-answer-key.md
   - بالعربية (تجريبي):
       - الصفحة العربية: docs/ar/index.md
@@ -194,6 +195,7 @@ nav:
       - تسلسلات SFC: docs/ar/sfc-sequences.md
       - القياس التناظري وأساسيات PID: docs/ar/analog-scaling-pid-basics.md
       - السلامة بحدود صادقة: docs/ar/safety-honest-limits.md
+      - TIA Portal عملياً مع PLCSIM: docs/ar/tia-portal-hands-on.md
       - قاموس عربي–دنماركي: reference/glossary-ar-da.md
   - Flashcards:
       - All sprints (Obsidian): flashcards/obsidian/all-sprints.md
