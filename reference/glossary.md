@@ -6,9 +6,9 @@ description: >-
 ---
 # Glossary
 
-> Vocabulary for the [eleven self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
+> Vocabulary for the [twelve self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
 
-A working glossary for PLC-FastTrack: the vocabulary of the eleven self-contained units and the optional Bolton sprints.
+A working glossary for PLC-FastTrack: the vocabulary of the twelve self-contained units and the optional Bolton sprints.
 
 ## A
 
@@ -249,3 +249,8 @@ A working glossary for PLC-FastTrack: the vocabulary of the eleven self-containe
 **Library type / master copy** — TIA Portal library elements: a type is versioned and keeps its library link for deliberate updates; a master copy is an unlinked snapshot. Project library serves one project, global library shares between projects.
 
 **Compare / move / math boxes** — Ladder boxes beyond Boolean logic: CMP passes power flow on a true numeric answer; MOVE copies IN to OUT while EN is TRUE and OUT keeps its last value when EN is FALSE; ADD/SUB/MUL/DIV calculate, with ENO FALSE reporting an error.
+
+| HMI tag | The panel's named link to a PLC value; acquisition cycle sets its update rate (Unit 12) |
+| Alarm flood | More alarms than an operator can handle (>10 in 10 min, ISA-18.2 practice) |
+| Recipe / parameter set | A named set of setpoints downloaded as one record, staged and checked in the PLC |
+| Bypass (override) | Authorised, visible, alarmed, time-limited defeat of a non-safety signal; never for safety functions |

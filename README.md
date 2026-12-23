@@ -1,6 +1,6 @@
 # 🎛️ PLC-FastTrack
 
-> **Eleven self-contained PLC units in English and Arabic** — scan cycle, ladder
+> **Twelve self-contained PLC units in English and Arabic** — scan cycle, ladder
 > (including FBD and compare/move/math), I/O wiring, timers, counters,
 > Structured Text, SFC, analog scaling/PID, safety with honest limits,
 > hands-on TIA Portal with PLCSIM, and program structure and data (OB/FC/FB/DB/UDT).
@@ -9,7 +9,7 @@
 > teaches from zero with factory examples, worked exercises with solutions,
 > a self-check and a trilingual (English/Danish/Arabic) glossary.
 >
-> 🌍 **بالعربية:** الدروس الأحد عشر كاملة بالعربية، لا Sprint 0 فقط —
+> 🌍 **بالعربية:** الدروس الاثنا عشر كاملة بالعربية، لا Sprint 0 فقط —
 > [PLC-FastTrack بالعربية](https://gaferto612.github.io/PLC-Course/docs/ar/)
 
 **Honest scope:** this is a solid conceptual foundation for relearning PLC
@@ -20,10 +20,10 @@ or a recognised vocational qualification — especially for safety functions.
 
 ---
 
-## ▶️ Start here: the eleven units (main path)
+## ▶️ Start here: the twelve units (main path)
 
 Suggested pace if you study beside a job: one unit a week, exercises solved
-before reading the solutions — about eleven weeks for the eleven units.
+before reading the solutions — about twelve weeks for the twelve units.
 
 | # | Unit (English) | بالعربية |
 |---|---|---|
@@ -84,7 +84,7 @@ Daily practice: the [122-question bank](reference/daily-questions.txt) with a
 
 The older sprint pages remain as an **optional study companion** to
 W. Bolton, *Programmable Logic Controllers*, 5th edition (Newnes, 2009) —
-useful if you already own the book, **not required** for the eleven units, and
+useful if you already own the book, **not required** for the twelve units, and
 not the main path. Where the sprints and the units differ, the units are the
 corrected, current version (for example: IL was deprecated in 2013 and
 removed in IEC 61131-3:2025, leaving LD, FBD, ST and SFC as the current
@@ -133,7 +133,7 @@ manufacturer translations, and bug fixes in the auto-grader.
 
 Bolton, W. (2009). *Programmable Logic Controllers* (5th ed.). Newnes /
 Elsevier. ISBN: 978-1-85617-751-1. The sprint pages are a study companion to
-this book and do not reproduce it; the eleven units need no book at all.
+this book and do not reproduce it; the twelve units need no book at all.
 
 ## ⚖️ License
 

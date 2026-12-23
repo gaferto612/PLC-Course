@@ -2,14 +2,14 @@
 title: Daily questions — answer key
 description: >-
   Answer key for the 122 daily PLC challenge questions, aligned to the
-  eleven self-contained units, with a short explanation for every answer.
+  twelve self-contained units, with a short explanation for every answer.
 ---
 
 # Daily questions — answer key
 
-These answers match `reference/daily-questions.txt` question for question, in the same order and numbering: question 1 here is line 1 of the bank. Every question is aligned to the eleven self-contained units: topics the units do not teach (BCD/octal drills, shift registers, FMEA/RPN scoring, R_TRIG as a named block, simulating in CODESYS instead of PLCSIM) were replaced with questions on taught material, and the bank was rebalanced so Unit 10 (TIA Portal/PLCSIM) and Unit 5 (counters) are actually tested. Try the question first, then read the answer.
+These answers match `reference/daily-questions.txt` question for question, in the same order and numbering: question 1 here is line 1 of the bank. Every question is aligned to the twelve self-contained units: topics the units do not teach (BCD/octal drills, shift registers, FMEA/RPN scoring, R_TRIG as a named block, simulating in CODESYS instead of PLCSIM) were replaced with questions on taught material, and the bank was rebalanced so Unit 10 (TIA Portal/PLCSIM) and Unit 5 (counters) are actually tested. Try the question first, then read the answer.
 
-Topic distribution after the Unit 11 rebalance of 2026-12-22 (122 questions, primary topic): safety 18, analog/PID 13, Structured Text/languages 12, ladder/FBD 13, basics/scan 11, I/O wiring 11, TIA Portal/PLCSIM 12, program structure/data (Unit 11) 10, timers 9, counters 8, SFC 5. Ten questions were replaced for Unit 11 (3 safety, 2 analog/PID, 2 ST/languages, 1 basics/scan, 2 I/O wiring), keeping the Stage 0 rebalance intact: TIA/PLCSIM and counters stay tested, and safety plus analog/PID fall from 46 of 122 before Stage 0 to 31 now.
+Topic distribution after the Unit 12 rebalance of 2026-12-23 (122 questions, primary topic): safety 17, analog/PID 11, Structured Text/languages 12, ladder/FBD 11, basics/scan 10, I/O wiring 9, TIA Portal/PLCSIM 12, program structure/data (Unit 11) 10, HMI/alarms/recipes (Unit 12) 10, timers 9, counters 8, SFC 5 — approximate primary-topic counts summing to 124 because two questions span two units. Ten questions were replaced for Unit 12, keeping the earlier rebalances intact.
 
 !!! warning "Safety answers are study material"
     The safety and burner answers explain principles taught in [Safety with honest limits](safety-honest-limits.md) and the capstone. They do not qualify anyone to design, modify or validate a safety function or burner management system; that needs risk assessment, the applicable standards and qualified people.
@@ -360,17 +360,17 @@ Topic distribution after the Unit 11 rebalance of 2026-12-22 (122 questions, pri
 
 **Answer:** Deadband (hysteresis): trip at the limit, clear only below limit minus deadband. Add a short on/off delay so a wave or splash does not raise the alarm, and use separate high and high-high limits with different urgency.
 
-### 86. On a PID trend, why do you show PV, SP and OP together instead of PV alone?
+### 86. An operator acknowledges a high-level alarm and the level is still high. What should the alarm state show, and why is acknowledgement not a reset?
 
-**Answer:** PV alone says where you are; PV with SP shows error and PV with OP shows what the controller is doing about it. Most sick loops are field faults — stuck valve, frozen sensor — and the three lines together tell that story.
+**Answer:** Acknowledged-and-still-active: the operator has seen it, the condition remains, and the alarm stays visible until the level actually clears. Acknowledgement records awareness; only the process returning to normal (plus any reset logic) clears the alarm. Treating ack as reset hides live faults.
 
 ### 87. In PID terms, what does the P term leave behind, what does the I term remove, and what new hazard does I bring?
 
 **Answer:** P reacts to present error but leaves a steady offset. I accumulates error over time and removes the offset, but brings integral windup when the output saturates. D anticipates rate of change and amplifies noise, so many noisy loops run PI only.
 
-### 88. A PID output stays pinned at 100% while the error keeps pushing the same way, then the level overshoots badly. What is this called and what feature prevents it?
+### 88. What is an alarm flood, roughly how many alarms in 10 minutes counts as one, and what design choices prevent it?
 
-**Answer:** Integral windup: the integrator keeps accumulating while OP is saturated, then must unwind, causing overshoot. Anti-windup limits accumulation while OP is at its limit and error pushes further into saturation.
+**Answer:** More alarms than an operator can handle — ISA-18.2 practice calls >10 in 10 minutes a flood, versus ~1-2 manageable. Prevent it by design: rationalised priorities (~80% low), deadband and on/off delays, first-out capture, and suppressing consequential alarms, not by deleting alarms.
 
 ### 89. An SFC sequence is stuck and will not advance. What do you check first: the active step flags, the transition condition, or the actions — and in what order?
 
@@ -390,9 +390,9 @@ Topic distribution after the Unit 11 rebalance of 2026-12-22 (122 questions, pri
 
 **Answer:** Do not assume a clean +1 or −1: simultaneous up/down edges are a race whose result depends on the platform's internal order. Design so it cannot happen in normal operation — interlock the two directions in logic, or count entries and exits in a way that one scan cannot present both edges — and test the behaviour if it can.
 
-### 93. What is the difference between the normal process image and a partial process image or hardware interrupt, and when is the faster path justified?
+### 93. An HMI button sets a Start bit in the PLC. Why must the PLC logic not trust that bit as a maintained command, and how do you make it safe?
 
-**Answer:** The normal image is refreshed once per cycle for the main program. A partial image or hardware interrupt refreshes a defined set of inputs for a fast task or event, at the cost of complexity and timing surprises. Justify it only when the normal cycle demonstrably misses the event — and remember it does not make a standard PLC safety-rated.
+**Answer:** The HMI is not a hardwired contact: comms can freeze with the bit set, and a screen can be left showing a stale state. Use momentary set/reset or a pulse the PLC consumes and clears itself, with permissives and interlocks in the PLC deciding — and never use an HMI button as the safety path; the e-stop stays hardwired.
 
 ### 94. A PROFINET station in your TIA project is unreachable online. What do you check first: device name, IP address, or the program?
 
@@ -406,13 +406,13 @@ Topic distribution after the Unit 11 rebalance of 2026-12-22 (122 questions, pri
 
 **Answer:** One writer per global DB value, and choose the type for the range. Two writers to one global variable is the double-coil error in DB form: last writer wins and the fault looks intermittent. An INT total wraps past 32767 to negative; exact totals belong in DINT (and retentive, if they must survive power loss).
 
-### 97. A DINT counter overflows after months of running. What was the design mistake?
+### 97. What is the difference between an HMI tag and a PLC tag, and what does the acquisition cycle control?
 
-**Answer:** The count was allowed to run forever in a fixed-width type with no reset, rollover handling or wider type. Design the counter's life: reset per batch/shift, use DINT/LINT where totals grow, and alarm before the limit instead of discovering wrap-around months later.
+**Answer:** The PLC tag is the value in the controller; the HMI tag is the panel's named link to it over the connection. The acquisition cycle is how often the panel polls/updates that value: faster feels live but loads comms and panel; safety and fast interlocks never depend on HMI update speed.
 
-### 98. Why does integer division before scaling truncate your analog reading, and how do you prove it with one example?
+### 98. A recipe download from the HMI writes setpoints straight into the running DB. What staging pattern makes it safe?
 
-**Answer:** Integer division truncates toward zero: raw 10000, scaled as (10000/27648)*100 in integers, gives 0×100 = 0 instead of about 36%. Convert to REAL before dividing and the fraction survives.
+**Answer:** Stage the record in a separate recipe DB/UDT, range-check every value in the PLC, apply only when the process state allows it, then read back and show what was applied. Direct writes let a typo or wrong record hit a running process unchecked; the audit trail records who changed what.
 
 ### 99. Why can a standard CPU and standard program never be the safety path for an emergency stop, however well the logic is written?
 
@@ -422,33 +422,33 @@ Topic distribution after the Unit 11 rebalance of 2026-12-22 (122 questions, pri
 
 **Answer:** 30000 is overrange (27649–32511): above nominal top, direction real, accuracy not guaranteed — display with warning or clamp with a warning bit. 32767 is the overflow error value: announce a measurement fault and do not scale it into a calm-looking number. Nominal is 0–27648; underrange and -32768 underflow cover the low side and wire break.
 
-### 101. Why does a 4-20 mA loop use a live zero at 4 mA instead of starting at 0 mA like a 0-20 mA signal?
+### 101. Why do trends show PV, SP and output together, and what does a flat PV with a swinging output tell you?
 
-**Answer:** With 0-20 mA, zero level and a broken wire both give 0 mA and the PLC cannot tell information from blindness. The 4 mA live zero makes 0 mA unambiguously a fault, and the loop can also power the transmitter.
+**Answer:** Together they show cause and effect: whether the loop is chasing the setpoint or fighting the process. Flat PV with swinging output suggests a dead sensor, a stuck valve/actuator, or tuning far too aggressive — the trend separates sensor, actuator and tuning faults faster than numbers alone.
 
 ### 102. Inside FB_Motor, a TON and a CTU are declared in the Static section. What is that called, where does their data live, and why does each motor get its own timer and counter?
 
 **Answer:** Multi-instance: FBs called inside an FB, declared Static, with their instance data stored inside the calling FB's instance DB. No separate timer/counter DBs clutter the project, the FB carries its TON and CTU to other projects, and because each motor call has its own instance DB, each motor automatically gets its own timer and counter.
 
-### 103. What is the difference between a sinking output card and a sourcing output card?
+### 103. Hand/Auto and Local/Remote are both 'modes'. What must the PLC logic guarantee when the mode changes?
 
-**Answer:** A sourcing output supplies +24 V to a load returning to 0 V (the common European PNP pattern). A sinking output pulls the load terminal toward 0 V, with the load fed from +24 V. Match output type, load wiring and common rail — current direction is everything.
+**Answer:** Bumpless, deliberate transfer: outputs do not jump, a running motor does not restart by itself after a mode or power change, and only the selected source can command. Mode is PLC logic state shown on the HMI — not just which screen button is visible.
 
 ### 104. A 24 VDC output drives a contactor coil directly and the card fails after a month. What component was missing?
 
 **Answer:** A flyback suppression device across the coil — a freewheeling diode for DC. Without it, switch-off voltage spikes erode or puncture the output transistor until the card fails.
 
-### 105. What is flyback (inductive kickback), and how does a freewheeling diode fix it?
+### 105. A bypass (override) is needed for a faulty level switch. What four disciplines make it acceptable, and what must never be bypassed?
 
-**Answer:** An inductor resists current change: at switch-off the coil drives voltage sharply opposite to keep current flowing. A diode across the DC coil, cathode to +24 V, gives that current a safe circular path and clamps the spike, at the price of slightly slower release.
+**Answer:** Authorised (role/password), visible (banner/list on HMI), alarmed and time-limited with automatic expiry, and recorded. Safety functions — e-stop, safety interlocks — are never bypassed from the HMI; a bypass that can be forgotten is a latent fault.
 
 ### 106. Why must a stop button be NC in the field even though the ladder symbol can look like NO?
 
 **Answer:** The field contact is NC so TRUE continuously proves wire and button healthy; the ladder instruction is NO on a bit meaning 'stop circuit OK'. If the field contact were NO, a broken wire would silently remove the ability to stop. Same principle, two different places — do not confuse field wiring with program symbol.
 
-### 107. What is the difference between a maintained and a momentary pushbutton in logic terms?
+### 107. Basic Panel, Comfort Panel, Unified Comfort Panel: what actually differs for the programmer, beyond screen size?
 
-**Answer:** A momentary button is TRUE only while pressed, so logic must remember (seal-in, latch, edge). A maintained switch stays in its selected state, so logic can simply follow its level.
+**Answer:** Capability and generation: Basic = small machines, limited tags/screens/alarms, no scripting; Comfort = larger, VBScript, wider archiving; Unified = the successor platform (HTML5/SVG, JavaScript, parameter sets for recipes). Classic projects do not download unchanged to Unified — migration is a project, so check the exact panel before promising reuse.
 
 ### 108. How do you build a toggle (push-on/push-off) from a momentary button without double-triggering?
 
@@ -498,9 +498,9 @@ Topic distribution after the Unit 11 rebalance of 2026-12-22 (122 questions, pri
 
 **Answer:** OB1's scan rhythm wobbles, but a totaliser adding rate x interval needs the interval exactly; a cyclic interrupt OB is the metronome, interrupting OB1 at the configured period. Keep interrupt code short because it steals time from OB1, never put the whole plant in one, think about consistency of data shared with OB1, and expect a time error (OB80) if it repeatedly overruns its interval.
 
-### 120. What does "fail-safe" mean for a spring-return valve on loss of air, and which way should it fail for a cooling-water valve?
+### 120. The HMI data log fills the panel storage after a month. What design arithmetic should have prevented the surprise?
 
-**Answer:** Fail-safe means loss of air or power drives the valve by spring to its predetermined safe position. For cooling water that is usually fail-open, so cooling continues on failure — but the safe direction always comes from the process risk assessment, not from habit.
+**Answer:** Records/day x bytes/record x retention days, checked against the exact panel's storage and log limits before commissioning. Log on change or at a sane cycle, archive/export and rotate, and remember a panel log is not a historian — long-term history belongs in a proper historian/SCADA layer.
 
 ### 121. What is the difference between a hazard and a risk in a machinery risk assessment, and why does the same blade change risk inside a closed housing?
 
