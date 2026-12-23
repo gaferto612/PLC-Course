@@ -83,28 +83,28 @@ When do you choose a relay output module over a transistor output module, and wh
 A sensor datasheet says Sn = 8 mm, output voltage drop 1.5 V, leakage 0.8 mA. What three checks do you make before wiring it to a 24 V input?
 What do NORM_X and SCALE_X each do in Siemens analog scaling, and why does NORM_X alone not protect you from an overflow value?
 A high-level alarm chatters on and off at the limit. What two design features stop the chattering without hiding a real high level?
-On a PID trend, why do you show PV, SP and OP together instead of PV alone?
+An operator acknowledges a high-level alarm and the level is still high. What should the alarm state show, and why is acknowledgement not a reset?
 In PID terms, what does the P term leave behind, what does the I term remove, and what new hazard does I bring?
-A PID output stays pinned at 100% while the error keeps pushing the same way, then the level overshoots badly. What is this called and what feature prevents it?
+What is an alarm flood, roughly how many alarms in 10 minutes counts as one, and what design choices prevent it?
 An SFC sequence is stuck and will not advance. What do you check first: the active step flags, the transition condition, or the actions — and in what order?
 Why can a WHILE loop in ST trip the watchdog, and what rule keeps loops safe inside a scan?
 A conveyor photoeye flickers at the edge of a box. How do you debounce it in logic without masking real jams?
 On a CTUD counter, CU and CD both receive rising edges in the same scan. What should you assume about CV, and how do you design so it does not matter?
-What is the difference between the normal process image and a partial process image or hardware interrupt, and when is the faster path justified?
+An HMI button sets a Start bit in the PLC. Why must the PLC logic not trust that bit as a maintained command, and how do you make it safe?
 A PROFINET station in your TIA project is unreachable online. What do you check first: device name, IP address, or the program?
 A CTU counter is configured with PV = 0 and no pulses have arrived. Is Q TRUE or FALSE, and why does this trap beginners?
 A batch total in a global DB is written by two different blocks and an INT total wraps negative after a busy month. What two design rules were broken?
-A DINT counter overflows after months of running. What was the design mistake?
-Why does integer division before scaling truncate your analog reading, and how do you prove it with one example?
+What is the difference between an HMI tag and a PLC tag, and what does the acquisition cycle control?
+A recipe download from the HMI writes setpoints straight into the running DB. What staging pattern makes it safe?
 Why can a standard CPU and standard program never be the safety path for an emergency stop, however well the logic is written?
 A Siemens 4-20 mA channel reads 30000 counts, then later 32767. What does each value mean, and what should the program do with each?
-Why does a 4-20 mA loop use a live zero at 4 mA instead of starting at 0 mA like a 0-20 mA signal?
+Why do trends show PV, SP and output together, and what does a flat PV with a swinging output tell you?
 Inside FB_Motor, a TON and a CTU are declared in the Static section. What is that called, where does their data live, and why does each motor get its own timer and counter?
-What is the difference between a sinking output card and a sourcing output card?
+Hand/Auto and Local/Remote are both 'modes'. What must the PLC logic guarantee when the mode changes?
 A 24 VDC output drives a contactor coil directly and the card fails after a month. What component was missing?
-What is flyback (inductive kickback), and how does a freewheeling diode fix it?
+A bypass (override) is needed for a faulty level switch. What four disciplines make it acceptable, and what must never be bypassed?
 Why must a stop button be NC in the field even though the ladder symbol can look like NO?
-What is the difference between a maintained and a momentary pushbutton in logic terms?
+Basic Panel, Comfort Panel, Unified Comfort Panel: what actually differs for the programmer, beyond screen size?
 How do you build a toggle (push-on/push-off) from a momentary button without double-triggering?
 TIA Portal flags blocks as different in online/offline comparison. Give two causes and the safe next step for each.
 In SFC, what is the difference between an alternative branch and a parallel branch?
@@ -117,6 +117,6 @@ In ST, a CASE statement selects recipe steps by a State variable. What must the 
 A PLC program works on the bench but fails on site with longer cables. Name two electrical causes and one software cause.
 What is the difference between a hardwired interlock and a programmed interlock in terms of failure behavior?
 Why put a flow totaliser in a cyclic interrupt OB (for example OB35 at 100 ms) instead of OB1, and what discipline keeps interrupt code safe?
-What does "fail-safe" mean for a spring-return valve on loss of air, and which way should it fail for a cooling-water valve?
+The HMI data log fills the panel storage after a month. What design arithmetic should have prevented the surprise?
 What is the difference between a hazard and a risk in a machinery risk assessment, and why does the same blade change risk inside a closed housing?
 Choose the timer: (a) alarm only if level stays high 10 s; (b) fan runs on 3 min after stop; (c) one 2 s lubrication shot per press. Name each timer and the question that decides it.

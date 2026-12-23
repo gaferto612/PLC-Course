@@ -1,14 +1,14 @@
 ---
 title: Progress dashboard
 description: >-
-  Track your way through the eleven self-contained PLC units in one place — mark each unit
+  Track your way through the twelve self-contained PLC units in one place — mark each unit
   not started, in progress or done, with links to the unit, its Arabic version and its
   supporting practice. The optional Bolton sprints are listed secondarily below.
 hide:
   - toc
 ---
 
-# 📊 Progress Dashboard — the eleven units
+# 📊 Progress Dashboard — the twelve units
 
 One line per unit, in the suggested order. Set a status and it is remembered
 in this browser — no GitHub account, no Issues, nothing leaves your machine.
@@ -101,6 +101,12 @@ Portal/PLCSIM work.
         <td><a href="../units/program-structure-and-data/"><strong>11 · Program structure &amp; data</strong></a></td>
         <td>~5–6 h</td>
         <td>PLCSIM structured project · <a href="../ar/program-structure-and-data/">بالعربية</a></td>
+      </tr>
+      <tr data-sprint-id="u12">
+        <td class="plc-dash__status"></td>
+        <td><a href="../units/hmi-alarms-recipes/"><strong>12 · HMI, alarms &amp; recipes</strong></a></td>
+        <td>~5–6 h</td>
+        <td>PLCSIM + HMI simulation · <a href="../ar/hmi-alarms-recipes/">بالعربية</a></td>
       </tr>
     </tbody>
   </table>

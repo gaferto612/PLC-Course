@@ -1,7 +1,7 @@
 ---
 title: PLC-FastTrack — start here
 description: >-
-  Eleven self-contained PLC units in English and Arabic — scan cycle, ladder/FBD,
+  Twelve self-contained PLC units in English and Arabic — scan cycle, ladder/FBD,
   I/O wiring, timers, counters, Structured Text, SFC, analog/PID, safety, TIA Portal
   with PLCSIM, and program structure and data (OB/FC/FB/DB/UDT).
   No textbook needed; in-browser simulators and auto-graded labs support the units.
@@ -12,11 +12,11 @@ hide:
 <div class="plc-hero" markdown="0">
   <div class="plc-hero__inner">
     <span class="plc-hero__eyebrow"><span class="plc-dot"></span> RUN MODE · LIVE COURSE</span>
-    <h1>PLC fundamentals in <span class="plc-hero__accent">eleven units</span>, English and Arabic.</h1>
-    <p>Eleven self-contained lessons teach PLC from zero — scan cycle, ladder and FBD, I/O wiring, timers, counters, Structured Text, SFC, analog scaling/PID, safety with honest limits, hands-on TIA Portal with PLCSIM, and program structure and data. No textbook and no GitHub account needed. In-browser simulators, auto-graded labs, a 122-question bank and flashcards support the units; the older Bolton sprints remain as an optional companion.</p>
+    <h1>PLC fundamentals in <span class="plc-hero__accent">twelve units</span>, English and Arabic.</h1>
+    <p>Twelve self-contained lessons teach PLC from zero — scan cycle, ladder and FBD, I/O wiring, timers, counters, Structured Text, SFC, analog scaling/PID, safety with honest limits, hands-on TIA Portal with PLCSIM, and program structure and data. No textbook and no GitHub account needed. In-browser simulators, auto-graded labs, a 122-question bank and flashcards support the units; the older Bolton sprints remain as an optional companion.</p>
     <div class="plc-hero__actions">
       <a class="plc-btn plc-btn--primary" href="units/plc-basics-scan-cycle/">▶ Start Unit 1</a>
-      <a class="plc-btn plc-btn--ghost" href="ar/">🌍 بالعربية — الدروس الأحد عشر</a>
+      <a class="plc-btn plc-btn--ghost" href="ar/">🌍 بالعربية — الدروس الاثنا عشر</a>
       <a class="plc-btn plc-btn--ghost" href="../interactive-tools/car-factory-simulator/index.html">🚗 Try the factory sim</a>
     </div>
   </div>
@@ -41,9 +41,9 @@ hide:
   </div>
 </div>
 
-<h2 class="plc-section-title">The eleven units — main path</h2>
+<h2 class="plc-section-title">The twelve units — main path</h2>
 <div class="plc-rail" markdown="0"><span class="plc-rail__fill"></span></div>
-<small class="plc-rail__label">11 units · tick one off as you finish it</small>
+<small class="plc-rail__label">12 units · tick one off as you finish it</small>
 
 <div class="plc-roadmap plc-reveal" markdown="0">
   <a class="plc-step" data-sprint-id="u1" href="units/plc-basics-scan-cycle/">
@@ -89,6 +89,10 @@ hide:
   <a class="plc-step" data-sprint-id="u11" href="units/program-structure-and-data/">
     <span class="plc-step__title">11 · Program structure &amp; data</span>
     <span class="plc-step__meta">OB · FC/FB/DB · UDT · libraries</span>
+  </a>
+  <a class="plc-step" data-sprint-id="u12" href="units/hmi-alarms-recipes/">
+    <span class="plc-step__title">12 · HMI, alarms &amp; recipes</span>
+    <span class="plc-step__meta">WinCC · alarms · logging · modes</span>
   </a>
 </div>
 
@@ -220,7 +224,7 @@ flowchart LR
     U10 --> U11[Unit 11<br/>Structure & data]
 
     classDef unit fill:#ede9fe,stroke:#7c3aed,stroke-width:1.5px,color:#1f2937;
-    class U1,U2,U3,U4,U5,U6,U7,U8,U9,U10,U11 unit;
+    class U1,U2,U3,U4,U5,U6,U7,U8,U9,U10,U11,U12 unit;
 ```
 
 <h2 class="plc-section-title">📦 What's in the box</h2>
@@ -257,7 +261,7 @@ flowchart LR
 
 ---
 
-> **Optional source text** · Bolton, W. (2009). *Programmable Logic Controllers* (5th ed.). Newnes / Elsevier. ISBN 978-1-85617-751-1. Only the sprint companion follows it; the eleven units need no book, and nothing here reproduces it.
+> **Optional source text** · Bolton, W. (2009). *Programmable Logic Controllers* (5th ed.). Newnes / Elsevier. ISBN 978-1-85617-751-1. Only the sprint companion follows it; the twelve units need no book, and nothing here reproduces it.
 >
 > **Contributing** · Issues & PRs welcome on [GitHub](https://github.com/gaferto612/PLC-Course). See [CONTRIBUTING.md](../CONTRIBUTING.md). MIT licensed.
 
@@ -266,5 +270,5 @@ flowchart LR
 If you already own Bolton's *Programmable Logic Controllers* (5th edition),
 the older [sprint pages](../sprints/00-orientation/README.md) walk its
 chapters with cheat sheets and a burner capstone. They are a companion, not
-a requirement: the eleven units above are the main, corrected path, in
+a requirement: the twelve units above are the main, corrected path, in
 [English](units/index.md) and [Arabic](ar/index.md).

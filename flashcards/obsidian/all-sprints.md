@@ -7,7 +7,7 @@ description: >-
 ---
 # PLC-FastTrack Flashcard Bundle (Obsidian Spaced-Repetition format)
 
-A consolidated set of flashcards covering all six sprints plus a units section (TIA Portal/PLCSIM, program structure/data, PROFINET, PID, CTUD) for the [eleven self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current; the prebuilt Anki `.apkg` lags it (56 sprint cards, no units section yet) — see the [Anki README](../anki/README.md).
+A consolidated set of flashcards covering all six sprints plus a units section (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET, PID, CTUD) for the [twelve self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current; the prebuilt Anki `.apkg` lags it (56 sprint cards, no units section yet) — see the [Anki README](../anki/README.md).
 
 Tags: `#plc-fasttrack`. Per-sprint tag e.g. `#sprint-1`.
 
@@ -391,3 +391,37 @@ Retain totals, counters, recipes and setpoints. Never retain Run_Command or 'was
 Library type versus master copy in TIA Portal?
 ?
 A type is versioned and keeps its library link, so projects adopt new versions deliberately. A master copy is an unlinked snapshot: paste and forget. Project library serves one project; global library shares types between projects. Copy-paste into twelve projects is twelve private dialects, not a library.
+
+## Unit 12 — HMI, alarms, recipes and logging
+
+Acknowledgement versus reset on an alarm — what does each do?
+?
+Acknowledgement records that the operator has seen the alarm; the alarm stays active while the condition exists. Only the process returning to normal clears it. Ack is awareness, never a reset.
+
+What is an alarm flood, and what prevents it by design?
+?
+More alarms than an operator can handle (>10 in 10 minutes by ISA-18.2 practice). Prevent with rationalised priorities, deadband/delays, first-out capture and suppression of consequential alarms.
+
+Why must PLC logic not trust an HMI Start bit as a maintained command?
+?
+Comms can freeze with the bit set and screens go stale. Use a pulse the PLC consumes and clears, permissives/interlocks in the PLC decide, and the e-stop stays hardwired — an HMI button is never the safety path.
+
+HMI tag versus PLC tag, and what does the acquisition cycle control?
+?
+The PLC tag is the controller value; the HMI tag is the panel's link to it. The acquisition cycle is the panel's update rate for that value — faster loads comms; nothing safety-related depends on it.
+
+Safe recipe download pattern?
+?
+Stage in a recipe DB/UDT, range-check in the PLC, apply only in an allowed process state, read back and display, keep an audit trail. Never write unchecked values into the running DB.
+
+Four disciplines for an acceptable bypass?
+?
+Authorised, visible on the HMI, alarmed with automatic expiry, and recorded. Safety functions are never bypassed from the HMI.
+
+Basic vs Comfort vs Unified Comfort Panel for the programmer?
+?
+Basic: small, limited, no scripting. Comfort: larger, VBScript, wider archiving. Unified: successor platform, HTML5/SVG/JavaScript, parameter sets. Classic projects do not download unchanged to Unified.
+
+Panel data-log storage arithmetic?
+?
+Records/day x bytes/record x retention days, checked against the exact panel's limits before commissioning; log on change, export/rotate — a panel log is not a historian.
