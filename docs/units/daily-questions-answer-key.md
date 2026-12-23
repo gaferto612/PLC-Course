@@ -2,14 +2,14 @@
 title: Daily questions — answer key
 description: >-
   Answer key for the 122 daily PLC challenge questions, aligned to the
-  ten self-contained units, with a short explanation for every answer.
+  eleven self-contained units, with a short explanation for every answer.
 ---
 
 # Daily questions — answer key
 
-These answers match `reference/daily-questions.txt` question for question, in the same order and numbering: question 1 here is line 1 of the bank. Every question is aligned to the ten self-contained units: topics the units do not teach (BCD/octal drills, shift registers, FMEA/RPN scoring, R_TRIG as a named block, simulating in CODESYS instead of PLCSIM) were replaced with questions on taught material, and the bank was rebalanced so Unit 10 (TIA Portal/PLCSIM) and Unit 5 (counters) are actually tested. Try the question first, then read the answer.
+These answers match `reference/daily-questions.txt` question for question, in the same order and numbering: question 1 here is line 1 of the bank. Every question is aligned to the eleven self-contained units: topics the units do not teach (BCD/octal drills, shift registers, FMEA/RPN scoring, R_TRIG as a named block, simulating in CODESYS instead of PLCSIM) were replaced with questions on taught material, and the bank was rebalanced so Unit 10 (TIA Portal/PLCSIM) and Unit 5 (counters) are actually tested. Try the question first, then read the answer.
 
-Topic distribution after the 2026-12-22 rebalance (122 questions): safety 21, analog/PID 15, Structured Text/languages 14, ladder 13, basics/scan 12, I/O wiring 13, TIA Portal/PLCSIM 12, timers 9, counters 8, SFC 6. Before: safety 26, analog/PID 20, ladder 12, I/O 12, ST/languages 12, basics/scan 11, timers 7, SFC 5, counters 3, TIA Portal 2, and 12 questions with no unit home.
+Topic distribution after the Unit 11 rebalance of 2026-12-22 (122 questions, primary topic): safety 18, analog/PID 13, Structured Text/languages 12, ladder/FBD 13, basics/scan 11, I/O wiring 11, TIA Portal/PLCSIM 12, program structure/data (Unit 11) 10, timers 9, counters 8, SFC 5. Ten questions were replaced for Unit 11 (3 safety, 2 analog/PID, 2 ST/languages, 1 basics/scan, 2 I/O wiring), keeping the Stage 0 rebalance intact: TIA/PLCSIM and counters stay tested, and safety plus analog/PID fall from 46 of 122 before Stage 0 to 31 now.
 
 !!! warning "Safety answers are study material"
     The safety and burner answers explain principles taught in [Safety with honest limits](safety-honest-limits.md) and the capstone. They do not qualify anyone to design, modify or validate a safety function or burner management system; that needs risk assessment, the applicable standards and qualified people.
@@ -56,9 +56,9 @@ Topic distribution after the 2026-12-22 rebalance (122 questions): safety 21, an
 
 **Answer:** Scan (cycle) time is the time for one full read–execute–write cycle. A pulse that starts and ends between two input reads never appears in the process image, so the program never sees it.
 
-### 11. Name three types of proximity sensors and what each detects.
+### 11. What is the difference between a library type and a master copy in TIA Portal, and why is copy-pasting a motor block into twelve projects not a library?
 
-**Answer:** Inductive detects metal targets, capacitive detects most materials including liquids and plastics through non-metal walls, and photoelectric detects interruption or reflection of a light beam by almost any object. Choose by target material, range and environment, not by habit.
+**Answer:** A library type is versioned and keeps its link to the library, so a new version of FB_Motor can be adopted deliberately by projects using it. A master copy is an unlinked snapshot: paste and forget, no version, no update path. Copy-pasting into twelve projects creates twelve private dialects that drift apart; a project library serves one project, a global library shares types between projects.
 
 ### 12. What is the difference between a Cat 0 stop and a Cat 1 stop?
 
@@ -88,9 +88,9 @@ Topic distribution after the 2026-12-22 rebalance (122 questions): safety 21, an
 
 **Answer:** CV = 23 and Q is still FALSE, because a CTU's Q means CV >= PV. The next rising edge makes CV = 24, so Q becomes TRUE — the divert/stop point in a batch count. Counting does not stop at PV by itself; your logic must reset or stop the batch.
 
-### 19. What is the difference between a safety relay and a safety PLC?
+### 19. What does startup OB100 do, when does it run, and what must it never do?
 
-**Answer:** A safety relay is a dedicated, certified device for one defined function: dual channels in, monitored outputs out, EDM feedback checked. A safety PLC is programmable and certified, handling many zones and functions with redundant hardware and self-monitoring. Both are classified safety devices; a standard PLC is not.
+**Answer:** OB100 is the startup organization block: the operating system runs it once during startup (power-on, STOP to RUN) before cyclic OB1 execution. Use it to initialise state, clear 'was running' latches and prepare setpoints. It must never start machinery: startup code prepares, operators and permissives decide. The first-scan flag is the related one-cycle signal inside OB1.
 
 ### 20. On a CTUD counter, what do the R and LD inputs each do, and why does resetting at the wrong moment lose a part?
 
@@ -146,9 +146,9 @@ Topic distribution after the 2026-12-22 rebalance (122 questions): safety 21, an
 
 **Answer:** It will usually be missed entirely, because it may fall between input reads and the input filter may reject it. Fix it with a longer pulse, a faster task or hardware interrupt, a high-speed counter, or a sensor that latches — and check filter settings.
 
-### 33. Why do PLCs use 24 VDC for discrete I/O instead of 5 V logic levels?
+### 33. Which variables deserve the Retain setting in an optimized DB — a batch total, a pump Run_Command, a recipe setpoint, a motor start counter — and why?
 
-**Answer:** 24 VDC gives a wide noise margin over the TRUE threshold, suits industrial sensors and contactors, and is a safe extra-low voltage. 5 V logic levels are for inside electronics and would drown in factory noise and voltage drop.
+**Answer:** Retain the batch total, recipe setpoint and start counter: totals, recipes and maintenance history should survive power loss (reviewed before use). Never retain Run_Command or 'was running' state: after power returns, motion needs a deliberate start. In optimized DBs Retain is set per variable; retentive memory is limited, so spend it defensibly.
 
 ### 34. What is the difference between a 2-wire and a 3-wire proximity sensor?
 
@@ -162,9 +162,9 @@ Topic distribution after the 2026-12-22 rebalance (122 questions): safety 21, an
 
 **Answer:** The loop current falls to 0 mA, below the 4 mA live zero, and Siemens counts go to underflow (about -32768 where no substitute is inserted). Because a real zero reading is 4 mA, 0 mA can only mean a broken loop, so the PLC can alarm it.
 
-### 37. Scale a Siemens analog input: raw value 13824 on a 4-20 mA channel. What percentage is that, using the 0-27648 nominal range?
+### 37. Why does a reusable motor belong in an FB rather than an FC, and what must each of two pump calls have of its own?
 
-**Answer:** 13824 is half of 27648, so 50% of range, i.e. 12 mA on a 4-20 mA channel. Anchors: 6912 = 25%, 20736 = 75%.
+**Answer:** A motor must remember seal-in, fault latch, timer and counter state between scans, so it is an FB; an FC is a memoryless calculation. Each pump call needs its own instance DB and its own data record (for example Plant_Data.Pump1 and Plant_Data.Pump2) with its own Start, Stop_OK, feedback and permissive parameters. Sharing an instance DB makes the pumps overwrite each other every scan.
 
 ### 38. Why must analog scaling arithmetic be done in REAL before converting to INT?
 
@@ -238,17 +238,17 @@ Topic distribution after the 2026-12-22 rebalance (122 questions): safety 21, an
 
 **Answer:** It assigns the result every scan with no memory: release Start and Motor goes FALSE at once. The seal-in rung remembers through its own contact, so a momentary Start keeps the motor running until Stop.
 
-### 56. In ST, what is the difference between `Motor := Start;` and `Motor = Start;`, and why is mixing them up dangerous?
+### 56. A global DB declares Level_Sensors as Array[1..8] of BOOL and a FOR loop runs 1 TO 10. What happens at elements 9 and 10, and how do you guard a computed index?
 
-**Answer:** `:=` assigns a value to Motor; `=` compares Motor with Start and returns a BOOL without changing Motor. Writing `=` where you meant `:=` silently does nothing to the output, and some compilers accept it as a valid expression.
+**Answer:** Elements 9 and 10 do not exist in Array[1..8], so accessing them is a programming error: logged with the CPU staying in RUN on an S7-1200, STOP on an S7-1500 without OB121 or local error handling. Loop bounds must match the declaration, and a computed index is checked before access, for example only when (i >= 1) AND (i <= 8).
 
 ### 57. What is the difference between a FUNCTION and a FUNCTION_BLOCK in IEC 61131-3?
 
 **Answer:** A FUNCTION computes outputs from inputs with no retained instance memory between calls. A FUNCTION_BLOCK has instances, each with its own stored data, so it can remember state like a timer or counter.
 
-### 58. Why can a FUNCTION_BLOCK instance remember values between calls but a FUNCTION cannot?
+### 58. What is a UDT (PLC data type), how does it differ from an inline STRUCT, and how is a Motor_UDT used as an FB InOut parameter?
 
-**Answer:** Because the FB instance data lives in its instance DB (or instance variable) between calls. A function has only local working variables for the call, so nothing persists once it returns.
+**Answer:** A UDT is a named, reusable bundle of variables (Motor_UDT: Run_Command, Running, Fault, Start_Count) usable in DBs, FB interfaces and other UDTs; edit it once and every variable of the type follows. An inline STRUCT is declared where used and changes only there. As an FB InOut parameter, Status : Motor_UDT lets FB_Motor work directly on the caller's record in a global DB and hand it back updated.
 
 ### 59. In SFC, what is the difference between the N, S, and P action qualifiers?
 
@@ -284,9 +284,9 @@ Topic distribution after the 2026-12-22 rebalance (122 questions): safety 21, an
 
 **Answer:** Timers and counters are state machines that must see every scan to measure time and catch edges. Called only when an IF is true, the instance freezes while skipped: elapsed time stalls, edges are missed, and Q can stick. Call every instance once per scan, unconditionally, and gate its inputs instead.
 
-### 67. Why should you never force an output on a running machine without a second person at the E-stop?
+### 67. An S7-1500 accesses outside a DB at runtime with no OB121 loaded. What happens, what changes if an empty OB121 is loaded, and how does an S7-1200 differ?
 
-**Answer:** Forcing defeats the program's judgement; a second person at the E-stop is the independent stop if the machine moves unexpectedly. Better still: stop, isolate, and test without forcing live outputs.
+**Answer:** That is a programming error. Without OB121 (or local error handling in the block) an S7-1500 goes to STOP. With an empty OB121 loaded it stays in RUN after the faulty instruction, which is why loading one is a decision, not a habit. An S7-1200 has no OB121/OB122: the error is logged in the diagnostic buffer and the CPU stays in RUN. OB82/OB86 events are likewise ignored if not configured on both families.
 
 ### 68. A machine stops intermittently with no fault on the HMI. What are your first three checks?
 
@@ -402,9 +402,9 @@ Topic distribution after the 2026-12-22 rebalance (122 questions): safety 21, an
 
 **Answer:** Q is TRUE already: a CTU's Q means CV >= PV, and 0 >= 0. Beginners expect PV = 0 to mean 'count nothing, output off', but it means 'target already reached'. Always check the preset value before blaming wiring or edges.
 
-### 96. What is two's complement, and what is -1 in 16-bit two's complement hex?
+### 96. A batch total in a global DB is written by two different blocks and an INT total wraps negative after a busy month. What two design rules were broken?
 
-**Answer:** Two's complement represents negative integers by inverting the bits and adding one, so addition hardware works for signed values. -1 in 16 bits is all ones: 0xFFFF.
+**Answer:** One writer per global DB value, and choose the type for the range. Two writers to one global variable is the double-coil error in DB form: last writer wins and the fault looks intermittent. An INT total wraps past 32767 to negative; exact totals belong in DINT (and retentive, if they must survive power loss).
 
 ### 97. A DINT counter overflows after months of running. What was the design mistake?
 
@@ -426,9 +426,9 @@ Topic distribution after the 2026-12-22 rebalance (122 questions): safety 21, an
 
 **Answer:** With 0-20 mA, zero level and a broken wire both give 0 mA and the PLC cannot tell information from blindness. The 4 mA live zero makes 0 mA unambiguously a fault, and the loop can also power the transmitter.
 
-### 102. Why do 4-20 mA loops use twisted pair and shield grounding at one end only?
+### 102. Inside FB_Motor, a TON and a CTU are declared in the Static section. What is that called, where does their data live, and why does each motor get its own timer and counter?
 
-**Answer:** Twisted pair makes induced noise affect both wires equally so it cancels, and the screen intercepts interference. Earthing the screen at one end only, as plant standard and manual direct, avoids earth-loop currents flowing in the screen; route analogue pairs away from power cables.
+**Answer:** Multi-instance: FBs called inside an FB, declared Static, with their instance data stored inside the calling FB's instance DB. No separate timer/counter DBs clutter the project, the FB carries its TON and CTU to other projects, and because each motor call has its own instance DB, each motor automatically gets its own timer and counter.
 
 ### 103. What is the difference between a sinking output card and a sourcing output card?
 
@@ -494,9 +494,9 @@ Topic distribution after the 2026-12-22 rebalance (122 questions): safety 21, an
 
 **Answer:** A hardwired interlock removes power through physical contacts and fails toward stop on a broken wire. A programmed interlock depends on input, scan, logic and output all working, so one fault can defeat it silently. Safety functions need the classified, monitored path; programmed interlocks are operational protection.
 
-### 119. Why should safety logic be auditable ladder (or certified blocks) rather than clever compact ST?
+### 119. Why put a flow totaliser in a cyclic interrupt OB (for example OB35 at 100 ms) instead of OB1, and what discipline keeps interrupt code safe?
 
-**Answer:** Safety functions must be inspectable, testable and validated by others, often with certified blocks and defined fault behaviour. Clever compact code hides failure modes and defeats review; clarity is a safety property. The standard PLC still only coordinates — the classified device performs the safety function.
+**Answer:** OB1's scan rhythm wobbles, but a totaliser adding rate x interval needs the interval exactly; a cyclic interrupt OB is the metronome, interrupting OB1 at the configured period. Keep interrupt code short because it steals time from OB1, never put the whole plant in one, think about consistency of data shared with OB1, and expect a time error (OB80) if it repeatedly overruns its interval.
 
 ### 120. What does "fail-safe" mean for a spring-return valve on loss of air, and which way should it fail for a cooling-water valve?
 

@@ -1,13 +1,13 @@
 ---
 title: Self-contained units — no textbook needed
 description: >-
-  Ten complete PLC lessons that teach from zero with factory examples and
+  Eleven complete PLC lessons that teach from zero with factory examples and
   worked exercises. No Bolton textbook and no GitHub account required.
 ---
 
 # Self-contained units — no textbook needed
 
-These ten lessons are the rebuilt core of PLC-FastTrack. Each one teaches its
+These eleven lessons are the rebuilt core of PLC-FastTrack. Each one teaches its
 topic from zero — diagrams, ladder and Structured Text, worked examples with
 numbers, common beginner errors, exercises with full solutions, and a
 self-check — so you can learn without owning any textbook. The older sprint
@@ -27,6 +27,7 @@ Suggested order:
 8. [Analog scaling and PID basics](analog-scaling-pid-basics.md)
 9. [Safety with honest limits](safety-honest-limits.md)
 10. [TIA Portal hands-on with PLCSIM](tia-portal-hands-on.md) — the practical unit: build, compile, simulate and diagnose a small S7-1200 project. Unlike the first nine, following it hands-on needs Siemens TIA Portal (21-day trial) on a Windows PC; reading it needs nothing.
+11. [Program structure and data in TIA Portal](program-structure-and-data.md) — OB catalog, FC/FB/DB/UDT, a reusable motor FB for two pumps, arrays, retentivity and libraries. Hands-on parts reuse the Unit 10 project in PLCSIM.
 
 Practising with the daily challenge? The [daily questions answer key](daily-questions-answer-key.md) gives the answer and a short explanation for all 122 questions, in bank order.
 
@@ -49,6 +50,7 @@ where the exercises inside the unit are currently the only practice.
 | 8 · Analog & PID | ~4 h | Units 3, 6 | Lab 03 uses analog thresholds only. **No scaling/PID tool or lab yet** — worked numbers in the unit are the practice | Daily bank (analog/PID), flashcards units section |
 | 9 · Safety | ~4 h | Units 2, 7 | [Lab 06](../../challenge-labs/lab-06-emergency-stop/README.md) (standard-PLC coordination around a Cat 1 stop); Lab 05; [Workbook 06](../../workbooks/README.md) (FMEA); Sprint 6 | Daily bank (safety), flashcards Sprint 6 + units section |
 | 10 · TIA Portal | ~6–8 h | Units 2, 4, 6 (9 for force limits) | PLCSIM itself, with the unit's test script. **No separate tool or lab yet** | Daily bank (TIA/PLCSIM), flashcards units section |
+| 11 · Program structure & data | ~5–6 h | Units 2, 4, 6, 10 | PLCSIM with the unit's structured tank-and-pump test script. **No separate tool or lab yet** | Daily bank (structure/data), flashcards units section |
 
 Reference shelf for all units: [glossary](../../reference/glossary.md),
 [Arabic–Danish–English glossary](../../reference/glossary-ar-da.md),

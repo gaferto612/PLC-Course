@@ -2,12 +2,12 @@
 title: Flashcard bundle — all sprints
 description: >-
   The complete PLC-FastTrack spaced-repetition deck covering all six sprints plus the
-  self-contained units (TIA Portal/PLCSIM, PROFINET, PID, counters), in Obsidian
+  self-contained units (TIA Portal/PLCSIM, program structure/data, PROFINET, PID, counters), in Obsidian
   Spaced Repetition format. This file is the current source; the prebuilt Anki .apkg lags it.
 ---
 # PLC-FastTrack Flashcard Bundle (Obsidian Spaced-Repetition format)
 
-A consolidated set of flashcards covering all six sprints plus a units section (TIA Portal/PLCSIM, PROFINET, PID, CTUD) for the [ten self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current; the prebuilt Anki `.apkg` lags it (56 sprint cards, no units section yet) — see the [Anki README](../anki/README.md).
+A consolidated set of flashcards covering all six sprints plus a units section (TIA Portal/PLCSIM, program structure/data, PROFINET, PID, CTUD) for the [eleven self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current; the prebuilt Anki `.apkg` lags it (56 sprint cards, no units section yet) — see the [Anki README](../anki/README.md).
 
 Tags: `#plc-fasttrack`. Per-sprint tag e.g. `#sprint-1`.
 
@@ -294,7 +294,7 @@ Multiple ignition attempts with unburned gas in the firebox cause explosions. A 
 
 ---
 
-## Units — TIA Portal, PROFINET, PID, counters
+## Units — TIA Portal, program structure/data, PROFINET, PID, counters
 
 In TIA Portal, what are KOP, FUP, SCL and GRAPH?
 ?
@@ -359,3 +359,35 @@ EDM (external device monitoring) is the feedback loop through the contactors' au
 What is the difference between STO and SS1 in a drive, and which stop category is each?
 ?
 STO (safe torque off) removes torque immediately — Cat 0 behaviour. SS1 (safe stop 1) decelerates under control, then removes torque — Cat 1 behaviour. An emergency stop is Cat 0 or Cat 1, never Cat 2; a standard CPU program is not a safety path for either.
+
+What does startup OB100 do, and what must it never do?
+?
+OB100 runs once during startup (power-on, STOP to RUN) before cyclic OB1: initialise state, clear 'was running' latches, prepare setpoints. It must never start machinery — startup code prepares, operators and permissives decide.
+
+An S7-1500 accesses outside a DB with no OB121 loaded. What happens, and how does an S7-1200 differ?
+?
+Programming error: the S7-1500 goes to STOP without OB121 or local error handling; an empty OB121 keeps it in RUN after the faulty instruction, so loading one is a decision. The S7-1200 has no OB121/OB122: the error is logged and the CPU stays in RUN. OB82/OB86 are ignored if not configured on both families.
+
+FC or FB for a reusable motor, and what does each pump call need?
+?
+FB: a motor remembers seal-in, fault, timer and counter state; an FC is a memoryless calculation. Each call needs its own instance DB and its own data record with its own parameters — sharing an instance DB makes two pumps overwrite each other every scan.
+
+What is a multi-instance inside FB_Motor?
+?
+An FB called inside an FB: the TON and CTU declared Static in FB_Motor, their data stored inside the motor's instance DB. No separate timer DBs, the FB carries them to other projects, and each motor automatically gets its own timer and counter.
+
+What is the one-writer rule for a global DB?
+?
+Many blocks may read a global DB value; exactly one place writes it. Two writers is the double-coil error in DB form: last writer wins, fault looks intermittent.
+
+Level_Sensors is Array[1..8] of BOOL and a loop runs 1 TO 10. What happens?
+?
+Elements 9 and 10 do not exist: a programming error — logged, CPU stays in RUN on S7-1200; STOP on S7-1500 without OB121/local handling. Loop bounds match the declaration; guard computed indexes before access.
+
+Which variables deserve Retain, and which must never have it?
+?
+Retain totals, counters, recipes and setpoints. Never retain Run_Command or 'was running' state: after power returns, motion needs a deliberate start. In optimized DBs Retain is per variable; retentive memory is limited.
+
+Library type versus master copy in TIA Portal?
+?
+A type is versioned and keeps its library link, so projects adopt new versions deliberately. A master copy is an unlinked snapshot: paste and forget. Project library serves one project; global library shares types between projects. Copy-paste into twelve projects is twelve private dialects, not a library.

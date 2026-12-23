@@ -8,7 +8,7 @@ Why is double-coiling considered a programming bug?
 What does IEC 61131-3 standardize?
 IEC 61131-3 once listed five languages. Which four remain current (LD, FBD, ST, SFC), what happened to IL, and which language is best suited for batch sequences?
 What is "scan time" and why does a fast input pulse risk being missed?
-Name three types of proximity sensors and what each detects.
+What is the difference between a library type and a master copy in TIA Portal, and why is copy-pasting a motor block into twelve projects not a library?
 What is the difference between a Cat 0 stop and a Cat 1 stop?
 Why must STOP buttons typically be wired with NC contacts?
 What is a retentive timer and when would you use one?
@@ -16,7 +16,7 @@ In TIA Portal, what is the difference between a compile error and a compile warn
 Why is the watchdog timer important in a PLC?
 What is the function of an internal relay (memory bit) in a ladder program?
 A CTU counter has PV = 24 and has counted 23 bottles. What are CV and Q, and what happens on the next bottle's rising edge?
-What is the difference between a safety relay and a safety PLC?
+What does startup OB100 do, when does it run, and what must it never do?
 On a CTUD counter, what do the R and LD inputs each do, and why does resetting at the wrong moment lose a part?
 Why is the seal-in latch the most common rung pattern in industrial control?
 What does SFC stand for and how does it differ visually from ladder?
@@ -30,11 +30,11 @@ Why is the SCL/ST language better than ladder for math-heavy operations?
 What is the typical fault behavior expected of a 4-20 mA transmitter when its wire breaks?
 What is the difference between the input image table and reading a physical input directly mid-scan?
 A sensor pulse lasts 2 ms but the scan time is 10 ms. What happens, and how do you fix it?
-Why do PLCs use 24 VDC for discrete I/O instead of 5 V logic levels?
+Which variables deserve the Retain setting in an optimized DB — a batch total, a pump Run_Command, a recipe setpoint, a motor start counter — and why?
 What is the difference between a 2-wire and a 3-wire proximity sensor?
 A PNP (sourcing) sensor is wired to a sinking input module. Is that correct or a wiring error, and why? What pairing would actually leave the input permanently off?
 What does a broken wire look like on a 4-20 mA loop, and why can the PLC detect it?
-Scale a Siemens analog input: raw value 13824 on a 4-20 mA channel. What percentage is that, using the 0-27648 nominal range?
+Why does a reusable motor belong in an FB rather than an FC, and what must each of two pump calls have of its own?
 Why must analog scaling arithmetic be done in REAL before converting to INT?
 In ST, a FOR loop walks `Temp_Sensor[1..10]`. Why must the loop stay inside 1..10, and what can happen if it asks for element 11?
 Why does a PLC input filter exist, what does it trade away, and when would you shorten it?
@@ -53,9 +53,9 @@ A batch counter must keep its count through a power failure. What decides whethe
 A pushbutton is held down for five seconds in front of an IEC CTU counter. How many counts does it add, why is no separate one-shot needed, and what actually causes double counting?
 What happens if the same coil is written by two rungs and the first rung is true but the second is false?
 In ST, what does `Motor := Start AND NOT Stop;` do differently from the equivalent ladder rung with a seal-in?
-In ST, what is the difference between `Motor := Start;` and `Motor = Start;`, and why is mixing them up dangerous?
+A global DB declares Level_Sensors as Array[1..8] of BOOL and a FOR loop runs 1 TO 10. What happens at elements 9 and 10, and how do you guard a computed index?
 What is the difference between a FUNCTION and a FUNCTION_BLOCK in IEC 61131-3?
-Why can a FUNCTION_BLOCK instance remember values between calls but a FUNCTION cannot?
+What is a UDT (PLC data type), how does it differ from an inline STRUCT, and how is a Motor_UDT used as an FB InOut parameter?
 In SFC, what is the difference between the N, S, and P action qualifiers?
 An SFC step must run a pump for exactly 10 seconds even if the step exits early. Which qualifier pattern do you need?
 What makes SFC better than a ladder state machine for a batch recipe with parallel branches?
@@ -64,7 +64,7 @@ A forced output is holding a valve open while the logic commands it closed. What
 What is the difference between Siemens KOP, FUP, SCL, and GRAPH?
 In TIA Portal, why do you put reusable logic in a function block with an instance DB instead of copying rungs?
 In ST, why must a TON timer instance be called on every scan, and what goes wrong if you call it only inside an IF that is sometimes false?
-Why should you never force an output on a running machine without a second person at the E-stop?
+An S7-1500 accesses outside a DB at runtime with no OB121 loaded. What happens, what changes if an empty OB121 is loaded, and how does an S7-1200 differ?
 A machine stops intermittently with no fault on the HMI. What are your first three checks?
 What does it mean when a safety relay's feedback loop (EDM) refuses to reset?
 Why must an E-stop be hardwired (or safety-rated) instead of being a normal PLC input?
@@ -93,13 +93,13 @@ On a CTUD counter, CU and CD both receive rising edges in the same scan. What sh
 What is the difference between the normal process image and a partial process image or hardware interrupt, and when is the faster path justified?
 A PROFINET station in your TIA project is unreachable online. What do you check first: device name, IP address, or the program?
 A CTU counter is configured with PV = 0 and no pulses have arrived. Is Q TRUE or FALSE, and why does this trap beginners?
-What is two's complement, and what is -1 in 16-bit two's complement hex?
+A batch total in a global DB is written by two different blocks and an INT total wraps negative after a busy month. What two design rules were broken?
 A DINT counter overflows after months of running. What was the design mistake?
 Why does integer division before scaling truncate your analog reading, and how do you prove it with one example?
 Why can a standard CPU and standard program never be the safety path for an emergency stop, however well the logic is written?
 A Siemens 4-20 mA channel reads 30000 counts, then later 32767. What does each value mean, and what should the program do with each?
 Why does a 4-20 mA loop use a live zero at 4 mA instead of starting at 0 mA like a 0-20 mA signal?
-Why do 4-20 mA loops use twisted pair and shield grounding at one end only?
+Inside FB_Motor, a TON and a CTU are declared in the Static section. What is that called, where does their data live, and why does each motor get its own timer and counter?
 What is the difference between a sinking output card and a sourcing output card?
 A 24 VDC output drives a contactor coil directly and the card fails after a month. What component was missing?
 What is flyback (inductive kickback), and how does a freewheeling diode fix it?
@@ -116,7 +116,7 @@ The HMI level looks wrong but the program scaling looks right. How does measurin
 In ST, a CASE statement selects recipe steps by a State variable. What must the ELSE branch do, and why?
 A PLC program works on the bench but fails on site with longer cables. Name two electrical causes and one software cause.
 What is the difference between a hardwired interlock and a programmed interlock in terms of failure behavior?
-Why should safety logic be auditable ladder (or certified blocks) rather than clever compact ST?
+Why put a flow totaliser in a cyclic interrupt OB (for example OB35 at 100 ms) instead of OB1, and what discipline keeps interrupt code safe?
 What does "fail-safe" mean for a spring-return valve on loss of air, and which way should it fail for a cooling-water valve?
 What is the difference between a hazard and a risk in a machinery risk assessment, and why does the same blade change risk inside a closed housing?
 Choose the timer: (a) alarm only if level stays high 10 s; (b) fan runs on 3 min after stop; (c) one 2 s lubrication shot per press. Name each timer and the question that decides it.

@@ -696,4 +696,6 @@ The following is optional:
   one before any thought of real plant work.
 
 Next: repeat the mini-project from a blank project without looking, then
-try the automatic variant that starts at low level. Arabic: [../ar/tia-portal-hands-on.md](../ar/tia-portal-hands-on.md).
+continue to [Program structure and data in TIA Portal](program-structure-and-data.md),
+which restructures this tank-and-pump program into FB, global DB and UDT
+form. Arabic: [../ar/tia-portal-hands-on.md](../ar/tia-portal-hands-on.md).

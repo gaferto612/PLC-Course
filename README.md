@@ -1,14 +1,15 @@
 # 🎛️ PLC-FastTrack
 
-> **Ten self-contained PLC units in English and Arabic** — scan cycle, ladder,
-> I/O wiring, timers, counters, Structured Text, SFC, analog scaling/PID,
-> safety with honest limits, and hands-on TIA Portal with PLCSIM.
+> **Eleven self-contained PLC units in English and Arabic** — scan cycle, ladder
+> (including FBD and compare/move/math), I/O wiring, timers, counters,
+> Structured Text, SFC, analog scaling/PID, safety with honest limits,
+> hands-on TIA Portal with PLCSIM, and program structure and data (OB/FC/FB/DB/UDT).
 >
 > No textbook and no GitHub account are needed for the units. Each unit
 > teaches from zero with factory examples, worked exercises with solutions,
 > a self-check and a trilingual (English/Danish/Arabic) glossary.
 >
-> 🌍 **بالعربية:** الدروس العشرة كاملة بالعربية، لا Sprint 0 فقط —
+> 🌍 **بالعربية:** الدروس الأحد عشر كاملة بالعربية، لا Sprint 0 فقط —
 > [PLC-FastTrack بالعربية](https://gaferto612.github.io/PLC-Course/docs/ar/)
 
 **Honest scope:** this is a solid conceptual foundation for relearning PLC
@@ -19,10 +20,10 @@ or a recognised vocational qualification — especially for safety functions.
 
 ---
 
-## ▶️ Start here: the ten units (main path)
+## ▶️ Start here: the eleven units (main path)
 
 Suggested pace if you study beside a job: one unit a week, exercises solved
-before reading the solutions — about ten weeks for the ten units.
+before reading the solutions — about eleven weeks for the eleven units.
 
 | # | Unit (English) | بالعربية |
 |---|---|---|
@@ -36,9 +37,10 @@ before reading the solutions — about ten weeks for the ten units.
 | 8 | [Analog scaling and PID basics](docs/units/analog-scaling-pid-basics.md) | [القياس التناظري وأساسيات PID](docs/ar/analog-scaling-pid-basics.md) |
 | 9 | [Safety with honest limits](docs/units/safety-honest-limits.md) | [السلامة بحدود صادقة](docs/ar/safety-honest-limits.md) |
 | 10 | [TIA Portal hands-on with PLCSIM](docs/units/tia-portal-hands-on.md) | [TIA Portal عملياً مع PLCSIM](docs/ar/tia-portal-hands-on.md) |
+| 11 | [Program structure and data in TIA Portal](docs/units/program-structure-and-data.md) | [بنية البرنامج والبيانات في TIA Portal](docs/ar/program-structure-and-data.md) |
 
-Unit 10 is the practical one: following it hands-on needs Siemens TIA Portal
-(21-day trial) on a Windows PC; reading it needs nothing. The
+Units 10–11 are the practical ones: following them hands-on needs Siemens
+TIA Portal (21-day trial) on a Windows PC; reading them needs nothing. The
 [units index](docs/units/index.md) maps each unit to its supporting lab,
 tool, workbook and question set — including where no practical support
 exists yet. Track your way through the units on the
@@ -82,7 +84,7 @@ Daily practice: the [122-question bank](reference/daily-questions.txt) with a
 
 The older sprint pages remain as an **optional study companion** to
 W. Bolton, *Programmable Logic Controllers*, 5th edition (Newnes, 2009) —
-useful if you already own the book, **not required** for the ten units, and
+useful if you already own the book, **not required** for the eleven units, and
 not the main path. Where the sprints and the units differ, the units are the
 corrected, current version (for example: IL was deprecated in 2013 and
 removed in IEC 61131-3:2025, leaving LD, FBD, ST and SFC as the current
@@ -131,7 +133,7 @@ manufacturer translations, and bug fixes in the auto-grader.
 
 Bolton, W. (2009). *Programmable Logic Controllers* (5th ed.). Newnes /
 Elsevier. ISBN: 978-1-85617-751-1. The sprint pages are a study companion to
-this book and do not reproduce it; the ten units need no book at all.
+this book and do not reproduce it; the eleven units need no book at all.
 
 ## ⚖️ License
 
