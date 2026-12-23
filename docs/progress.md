@@ -1,21 +1,21 @@
 ---
 title: Progress dashboard
 description: >-
-  Track your way through the ten self-contained PLC units in one place — mark each unit
+  Track your way through the eleven self-contained PLC units in one place — mark each unit
   not started, in progress or done, with links to the unit, its Arabic version and its
   supporting practice. The optional Bolton sprints are listed secondarily below.
 hide:
   - toc
 ---
 
-# 📊 Progress Dashboard — the ten units
+# 📊 Progress Dashboard — the eleven units
 
 One line per unit, in the suggested order. Set a status and it is remembered
 in this browser — no GitHub account, no Issues, nothing leaves your machine.
 The status here and the roadmap on the [start page](index.md) are the same
 data, so ticking one updates the other. Times are reading plus solving the
-six exercises before reading their solutions; Unit 10 includes installing
-and first use of TIA Portal/PLCSIM.
+six exercises before reading their solutions; Units 10–11 include TIA
+Portal/PLCSIM work.
 
 <div class="plc-dash" markdown="0">
   <div class="plc-dash__summary">
@@ -95,6 +95,12 @@ and first use of TIA Portal/PLCSIM.
         <td><a href="../units/tia-portal-hands-on/"><strong>10 · TIA Portal hands-on (PLCSIM)</strong></a></td>
         <td>~6–8 h</td>
         <td>PLCSIM itself · <a href="../ar/tia-portal-hands-on/">بالعربية</a></td>
+      </tr>
+      <tr data-sprint-id="u11">
+        <td class="plc-dash__status"></td>
+        <td><a href="../units/program-structure-and-data/"><strong>11 · Program structure &amp; data</strong></a></td>
+        <td>~5–6 h</td>
+        <td>PLCSIM structured project · <a href="../ar/program-structure-and-data/">بالعربية</a></td>
       </tr>
     </tbody>
   </table>

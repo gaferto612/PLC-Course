@@ -4,8 +4,9 @@ description: >-
   A self-contained English unit on Ladder Diagram to IEC 61131-3: power rails
   and rungs, NO and NC contacts, coils, AND and OR, seal-in latching, a motor
   start/stop circuit rung by rung, interlocks, Set and Reset, P and N edge
-  contacts, and converting between Ladder and Structured Text — no textbook
-  and no GitHub account needed.
+  contacts, converting between Ladder and Structured Text, FBD (FUP)
+  boxes and wires, and compare/move/math boxes — no textbook and no
+  GitHub account needed.
 ---
 
 # Ladder Logic from Zero
@@ -26,6 +27,7 @@ By the end you will be able to:
 4. Design a seal-in motor start/stop circuit, stop wired NC in the field, and explain why.
 5. Use interlocks, Set/Reset and P/N edge contacts; avoid the double coil.
 6. Convert simple conditions between Ladder and Structured Text without changing meaning.
+7. Read and write the same logic in FBD (FUP), convert LAD ↔ FBD in TIA Portal, and use compare, move and math boxes with EN/ENO.
 
 **Prerequisite in one line:** a BOOL is only TRUE or FALSE — the scan cycle is explained below.
 
@@ -442,6 +444,200 @@ Brackets are the drawing's structure, not decoration. Subtlety: IF without ELSE 
 
 Next: [timers TON, TOF and TP](timers-ton-tof-tp.md) inside rungs; [I/O wiring in practice](io-wiring-in-practice.md) for the wires feeding contacts; [PLC basics and the scan cycle](plc-basics-scan-cycle.md) underneath it all.
 
+## FBD (FUP): the same logic as boxes and wires
+
+Ladder draws logic as a relay circuit. **Function Block Diagram**
+(FBD; Siemens German name **FUP**, *Funktionsplan*) draws the same
+logic as boxes joined by wires: inputs enter a box on the left, the
+box does its job, results leave on the right and travel along wires
+to the next box. If you can read a rung aloud, you can read FBD — the
+sentence is identical, only the drawing changed. FBD is one of the
+current IEC 61131-3 languages (LD, FBD, ST, SFC), and in Danish
+documentation you will meet it as *funktionsblokdiagram*.
+
+The basic boxes are the logic gates you already know. An **AND box**
+output is TRUE only when every input is TRUE — series contacts. An
+**OR box** is TRUE when any input is TRUE — parallel contacts. A
+small circle on an input pin means **negation**: that input is
+inverted before the box sees it, exactly an NC contact. An
+**assignment** at the end of a wire writes the result to a tag, the
+FBD form of an ordinary coil: written every scan, TRUE and FALSE.
+Set/Reset boxes exist too, with the same explicit-memory meaning as
+`-(S)-` and `-(R)-` coils.
+
+Here is this unit's seal-in motor, redrawn in FBD. Start and the
+motor's own state enter an OR box; that result and the healthy stop
+enter an AND box; the AND output is assigned to `Motor_Run`, and a
+feedback wire carries `Motor_Run` back into the OR box — the seal-in
+branch, drawn as a wire instead of a parallel contact:
+
+```text
+Start_Button ----+
+                 |  +------+      +------+
+Motor_Run -------+--| OR   |------| AND  |---- Motor_Run (assignment)
+  ^                 +------+      |      |
+  |          Stop_OK -------------+------+
+  +--------------------------------------- (feedback wire)
+```
+
+Read it aloud exactly as the rung: "Motor_Run if (Start or Motor_Run
+already) and Stop_OK healthy." Press Start: OR output TRUE, AND
+passes it, `Motor_Run` TRUE, feedback holds the OR input after Start
+is released. Stop pressed (Stop_OK FALSE): AND output FALSE,
+assignment writes FALSE, feedback dies, and releasing Stop does not
+restart. Same behaviour, same fail-safe stop wiring in the field —
+the NC field contact and honest `Stop_OK` naming matter just as much
+in FBD, because the drawing language never fixes the wiring.
+
+Timers are boxes too, and FBD shows their pins honestly. The
+"proven running" TON from the TIA unit:
+
+```text
+                 +---------------+
+Motor_Run -------| TON           |
+                 | IN         Q  |---- Motor_Proven (assignment)
+        T#5s ----| PT         ET |
+                 +---------------+
+```
+
+`IN` is the condition, `PT` the preset time, `Q` the delayed output,
+`ET` the elapsed time. The instance DB rules are unchanged: one
+timer, one instance, called every scan, condition on `IN` — in FBD
+you simply see every pin instead of hiding ET in the DB.
+
+**Reading FBD without panic.** Start at the assignment on the right
+and walk wires leftwards, naming each box: "Motor_Proven if TON.Q;
+TON.Q after Motor_Run held for T#5s." Negation circles are NC
+contacts; a wire splitting to several boxes is one signal used
+several times, not several signals; a box output feeding back into
+an earlier box is memory — seal-in, latch or state — and deserves
+the same suspicion as a seal-in branch. Execution order still
+matters: networks run top to bottom, and inside a network the signal
+flow is left to right, so a value written by a lower network is seen
+by upper networks next scan, exactly as with rungs.
+
+**When is FBD chosen?** Ladder wins where electricians read
+start/stop and interlock circuits like schematics — most discrete
+machine logic, and most night-shift fault hunts. FBD wins where the
+logic is a chain of functions: analogue scaling feeding a limit
+check feeding an alarm, calculations with many intermediate values,
+and library blocks wired pin to pin, because wires show data flow
+better than contacts do. Process and chemical plants often standardise
+on FBD for exactly that reason. One more fact worth knowing before
+you meet it: in Siemens safety programming, the safety program is
+written in LAD or FBD (F-LAD/F-FBD) with certified instructions on a
+fail-safe CPU — reading FBD is therefore also reading the language
+safety logic is audited in. That changes nothing about limits: a
+standard CPU program in FBD is still not a safety path, an emergency
+stop is Cat 0 or Cat 1, never Cat 2, and safety signals are never
+forced.
+
+**Converting LAD ↔ FBD in TIA Portal.** For a block whose networks
+can be represented in both languages, right-click the block in the
+project tree and choose *Switch programming language*, then LAD or
+FBD; TIA Portal redraws the networks. Treat conversion as a change,
+not a view: compile afterwards, read warnings, and prove behaviour in
+PLCSIM against the same test script before and after. Not every
+network converts cleanly — some instructions and constructions exist
+in one drawing only — and converting a block in a running plant is
+work under site procedures, never a casual tidy-up. For learning,
+convert your own seal-in project both ways and read each version
+aloud; when both readings give the same sentence, you own both
+languages.
+
+Exercise 1 at the end of this unit now also asks you to draw its rung
+in FBD, so the conversion is practised, not just described.
+
+## Ladder beyond Boolean: compare, move and math boxes
+
+Real rungs do more than contacts and coils. Three box families turn
+ladder from pure logic into measurement and arithmetic, and you will
+meet them in every analogue or batch program. In Siemens KOP they sit
+in the rung like a contact with pins; power flow enters on the left
+(**EN**, enable) and leaves on the right (**ENO**, enable output)
+when the box executed without error. That EN/ENO idea is the whole
+recognition point: a box only runs while its EN path is TRUE, and
+ENO lets the next element know it ran — chain boxes by EN/ENO, or
+gate a box behind contacts when it must only execute on condition.
+
+**Compare boxes** ask a question about numbers and pass power flow
+when the answer is TRUE: `CMP ==`, `<>`, `>`, `>=`, `<`, `<=`, with
+two inputs of the same type. A high-level alarm rung becomes: contact
+`Level_Valid` in series with a compare box `Level_Percent >= 90.0`,
+then the alarm coil. Read aloud: "Alarm if level valid and level at
+least 90 percent." Comparisons of REAL values need care: never test
+a measured REAL for exact equality (`== 90.0` may never be precisely
+true); use `>=` with a threshold, and add hysteresis or a TON delay
+so a level rippling at the limit does not chatter the alarm.
+
+**Move boxes** copy a value from IN to OUT while EN is TRUE:
+`MOVE` with `IN := 50.0`, `OUT := Level_Setpoint` loads a setpoint
+when its rung is enabled. The trap is the mirror of the coil trap:
+when EN goes FALSE, MOVE does nothing and OUT **keeps its last
+value** — Set-like memory, not an ordinary coil following the rung.
+A setpoint that "will not change back" is usually a MOVE whose EN
+path stopped being TRUE. If you want a value written every scan,
+enable the MOVE every scan or use an assignment in SCL; if you want
+"load once on this event", gate EN with an edge contact and say so
+in the network comment.
+
+**Math boxes** calculate: `ADD`, `SUB`, `MUL`, `DIV` with inputs
+IN1, IN2 (more can be added) and output OUT. Types must agree, and
+the old warnings apply with full force: INT arithmetic overflows at
+32767, integer DIV truncates the fraction, and dividing by zero is
+an error ENO reports by going FALSE — check the divisor or accept
+the fault honestly. Worked scaling example, the level transmitter
+from the analog unit, in ladder boxes: raw counts 0–27648 in
+`Level_Raw` (INT), percent out. Convert first, then divide, then
+multiply — three boxes chained by EN/ENO:
+
+```text
+|  EN        +-----------+ ENO   +-----------+ ENO   +-----------+ 
+|----] [-----| CONV      |-------| DIV       |-------| MUL       |--
+|  Level_OK  | INT->REAL |       | IN1  IN2  |       | IN1  IN2  |
+|            | IN    OUT |       |  / 27648.0|       |  *  100.0 |
+|            +-----------+       +-----+-----+       +-----+-----+
+|                Level_Raw_Real        Level_Fraction    Level_Percent
+```
+
+With raw 13824: CONV gives 13824.0, DIV gives 0.5, MUL gives 50.0
+percent. Skip the CONV box and divide INT by INT and you get 0 or 1
+— the truncation trap wearing ladder clothes. Siemens also offers
+the ready-made `NORM_X`/`SCALE_X` pair for exactly this job; the
+box chain above is what they do inside, and recognising it means a
+scaling rung never looks like magic again. The same pattern serves
+totals (`ADD` accumulating into a DINT), differences (`SUB` for
+level change) and ratios (`DIV` guarded against zero).
+
+Discipline for all three families: name intermediate tags for their
+meaning (`Level_Fraction`, not `Temp1`), keep one calculation per
+network so online monitoring shows each step, watch ENO when a box
+"does nothing", and remember a box gated by EN that is FALSE leaves
+its output frozen at the last value — the single most common
+compare/move/math surprise. Exercise 6 now includes a compare-and-move
+part so this is practised before the self-check.
+
+A second worked example ties the three families together, the way a
+batch rung group actually looks. A tank must fill to a recipe
+setpoint, then announce "full". Network 1, compare: `Level_Valid`
+contact in series with `CMP >=` comparing `Level_Percent` against
+`Fill_Setpoint`, driving a `Tank_Full` coil — written every scan, so
+it follows the level honestly up and down. Network 2, move: a P edge
+contact on `Recipe_Load_Button` enables a MOVE copying
+`Recipe_Fill_Percent` into `Fill_Setpoint` — loaded once per press,
+then frozen, which is exactly what a setpoint should do while the
+batch runs. Network 3, math: a SUB box computes
+`Level_To_Go := Fill_Setpoint - Level_Percent` for the operator
+display, enabled every scan so the number counts down live. Read the
+three networks as three different memory behaviours: coil follows,
+MOVE remembers, math recomputes. Naming which behaviour each network
+has — before you write it — is the skill; the boxes themselves are
+the easy part. If `Tank_Full` never comes, monitor online and ask in
+order: is the compare's EN path TRUE, are both compare inputs the
+types and values you expect, and did the MOVE ever load the setpoint
+you think it loaded? That order finds the fault faster than staring
+at the coil.
+
 ## Common beginner errors
 
 **1. Stop NO in the field.** Bench-fine, silently deadly on a broken wire. NC in field, NO in program, bit named Stop_OK.
@@ -473,11 +669,12 @@ sketch the rung, then compare.
 ### Exercise 1 — Reading a rung
 
 A rung: A and B in series, that group in parallel with C, the whole in series
-with an NC contact on D, then coil Y. Write it in Structured Text, and give
-one state in which Y is TRUE even though A is FALSE.
+with an NC contact on D, then coil Y. (a) Write it in Structured Text, and give
+one state in which Y is TRUE even though A is FALSE. (b) Draw the same logic
+in FBD: which boxes, which pin is negated, and where does the assignment go?
 
 ??? success "Solution"
-    "Y if ((A and B) or C) and not D": `Y := ((A AND B) OR C) AND NOT D;`. Y is TRUE with A FALSE when C is TRUE and D FALSE; the C branch bypasses A-and-B, and B is then irrelevant.
+    (a) "Y if ((A and B) or C) and not D": `Y := ((A AND B) OR C) AND NOT D;`. Y is TRUE with A FALSE when C is TRUE and D FALSE; the C branch bypasses A-and-B, and B is then irrelevant. (b) FBD: A and B into an AND box; that output and C into an OR box; OR output and D into a second AND box with a negation circle on the D pin; AND output assigned to Y. Series became AND, parallel OR, NC contact became the negated pin — same sentence, boxes instead of contacts.
 
 ### Exercise 2 — Designing a complete motor rung
 
@@ -520,14 +717,18 @@ second per box; how do you stop one box being counted hundreds of times?
 ??? success "Solution"
     (a) NC Reverse_Run in the forward rung, NC Forward_Run in the reverse rung, Stop_OK in both. (b) Rising-edge `]P[` on the sensor bit: one scan at the rise however long TRUE lasts. IEC counters already edge-count; the edge contact is the general event solution.
 
-### Exercise 6 — Converting an IF
+### Exercise 6 — Converting an IF, plus compare and move
 
 Convert to Ladder and explain the difference:
 (a) `IF Temp_High THEN Alarm := TRUE; END_IF;`
 (b) `Alarm := Temp_High;`
+(c) A rung enables a MOVE (`IN := 80.0`, `OUT := Fill_Setpoint`) only while
+`Recipe_A_Selected` is TRUE. The operator selects recipe B (80.0 becomes
+65.0 in the recipe data) but `Recipe_A_Selected` goes FALSE. What is
+`Fill_Setpoint`, and what design change loads B correctly?
 
 ??? success "Solution"
-    (b) Ordinary coil: NO Temp_High to Alarm coil, written every scan, following temperature up and down. (a) Set behaviour: TRUE on high temperature, silent otherwise, staying TRUE after cooling until cleared — draw `-(S)-` plus a separate Reset rung for acknowledgement. (a) means "was high at least once"; (b) means "is high now".
+    (b) Ordinary coil: NO Temp_High to Alarm coil, written every scan, following temperature up and down. (a) Set behaviour: TRUE on high temperature, silent otherwise, staying TRUE after cooling until cleared — draw `-(S)-` plus a separate Reset rung for acknowledgement. (a) means "was high at least once"; (b) means "is high now". (c) `Fill_Setpoint` stays 80.0: MOVE with EN FALSE does nothing and OUT keeps its last value. Load on an event instead — a P edge on a Load button (or on recipe selection change) enabling a MOVE from the selected recipe value — and compare `Fill_Setpoint` against the recipe with a `CMP <>` box to announce "setpoint not loaded" until they match.
 
 ## Quick self-check
 
@@ -564,6 +765,10 @@ Answer without looking back, then compare with the answers below.
 | Set / Reset | `-(S)-` / `-(R)-` | writes only on condition; explicit memory |
 | Double coil | two ordinary coils on one bit | error: the last erases the first |
 | Edge P / N | `]P[` / `]N[` | one scan at the rise / fall |
+| FBD (FUP) | boxes and wires | AND/OR boxes, negation circle = NC, assignment = coil |
+| Compare box | `CMP >=` etc. | passes power flow when the numeric answer is TRUE |
+| Move box | `MOVE` IN → OUT | copies while EN TRUE; OUT keeps last value when EN FALSE |
+| Math boxes | `ADD/SUB/MUL/DIV` | convert types first; ENO FALSE reports an error |
 
 ## Glossary
 
@@ -589,6 +794,8 @@ Answer without looking back, then compare with the answers below.
 | scan cycle | scancyklus (duration: cyklustid) | دورة مسح |
 | overload | overbelastning | حمل زائد |
 | control room | kontrolrum | غرفة تحكم |
+| function block diagram (FBD/FUP) | funktionsblokdiagram | مخطط الكتل الوظيفية |
+| compare / move / math box | sammenlignings-/flytte-/regneboks | صندوق مقارنة / نقل / حساب |
 
 ## Optional further reading
 

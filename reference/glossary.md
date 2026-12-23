@@ -6,9 +6,9 @@ description: >-
 ---
 # Glossary
 
-> Vocabulary for the [ten self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
+> Vocabulary for the [eleven self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
 
-A working glossary for PLC-FastTrack: the vocabulary of the ten self-contained units and the optional Bolton sprints.
+A working glossary for PLC-FastTrack: the vocabulary of the eleven self-contained units and the optional Bolton sprints.
 
 ## A
 
@@ -194,7 +194,7 @@ A working glossary for PLC-FastTrack: the vocabulary of the ten self-contained u
 
 **Word** — 16-bit value. Double word = 32 bit.
 
-## Unit vocabulary (Units 4–10)
+## Unit vocabulary (Units 4–11)
 
 **Anti-windup** — PID feature that stops the integral term accumulating while the output is saturated, preventing a large overshoot when the process finally responds.
 
@@ -228,3 +228,24 @@ A working glossary for PLC-FastTrack: the vocabulary of the ten self-contained u
 
 **Watch table / Force table** — TIA Portal test tools: a watch table monitors tags and can modify values in simulation; a force table overrides program and field signals until removed. Never force safety signals; remove and verify every force.
 
+**Organization block (OB)** — Interface between CPU operating system and user program; only the OS starts an OB, on its event: OB1 cyclic, OB100 startup, OB30–38 cyclic interrupt, OB82 diagnostic, OB86 rack/station failure. OB121 (programming error) and OB122 (I/O access error) exist on S7-1500, not S7-1200.
+
+**Function (FC)** — Reusable calculation with no memory between calls: parameters in, result out. Scaling is the classic FC.
+
+**Function block (FB)** — Reusable job with memory: each call has its own instance DB holding parameters and static data, so one FB runs many motors independently.
+
+**Multi-instance** — An FB called inside an FB (a TON/CTU declared Static in a motor FB); its data lives in the calling FB's instance DB.
+
+**Global DB** — Shared plant data block any block can access symbolically. Discipline: one writer per value, many readers.
+
+**UDT (PLC data type)** — Named reusable bundle of variables (Motor_UDT, Tank_UDT) used in DBs, FB interfaces and other UDTs; edit once, every variable of the type follows. An inline STRUCT changes only where declared.
+
+**Array** — One variable with numbered elements, e.g. `Array[1..8] of BOOL`; index must stay inside declared bounds or it is a programming error.
+
+**Retentivity (Retain)** — Per-variable setting in optimized DBs deciding what survives power loss/warm restart: totals, counters, recipes yes; run commands never.
+
+**Cyclic interrupt OB** — OB30–38, run by the OS at a configured fixed interval, interrupting OB1; for sampling/totalising that needs an exact rhythm. Keep it short.
+
+**Library type / master copy** — TIA Portal library elements: a type is versioned and keeps its library link for deliberate updates; a master copy is an unlinked snapshot. Project library serves one project, global library shares between projects.
+
+**Compare / move / math boxes** — Ladder boxes beyond Boolean logic: CMP passes power flow on a true numeric answer; MOVE copies IN to OUT while EN is TRUE and OUT keeps its last value when EN is FALSE; ADD/SUB/MUL/DIV calculate, with ENO FALSE reporting an error.
