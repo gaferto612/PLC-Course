@@ -6,9 +6,9 @@ description: >-
 ---
 # Glossary
 
-> Vocabulary for the [fourteen self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
+> Vocabulary for the [fifteen self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
 
-A working glossary for PLC-FastTrack: the vocabulary of the fourteen self-contained units and the optional Bolton sprints.
+A working glossary for PLC-FastTrack: the vocabulary of the fifteen self-contained units and the optional Bolton sprints.
 
 ## A
 
@@ -194,7 +194,7 @@ A working glossary for PLC-FastTrack: the vocabulary of the fourteen self-contai
 
 **Word** — 16-bit value. Double word = 32 bit.
 
-## Unit vocabulary (Units 4–14)
+## Unit vocabulary (Units 4–15)
 
 **Anti-windup** — PID feature that stops the integral term accumulating while the output is saturated, preventing a large overshoot when the process finally responds.
 
@@ -275,3 +275,11 @@ A working glossary for PLC-FastTrack: the vocabulary of the fourteen self-contai
 | PROFIdrive telegram | Standard cyclic drive interface (control/status word + speed setpoint/actual); designed comms-loss behaviour required (Unit 14) |
 | PT100 | Platinum RTD, 100 Ω at 0 °C, ~0.385 Ω/°C, IEC 60751; 3-wire default, transmitter for distance/fault signalling (Unit 14) |
 | Sensor failure behaviour | Broken wire / bad value must read as alarmed/safe state with designed process reaction, never frozen truth (Unit 14) |
+| Backup set / restore test | Program archive + HMI + parameters + network plan + passwords + versions + as-built + log; 3-2-1 copies, restore-tested, fresh after every change (Unit 15) |
+| Change management | What, why, risk, test, rollback written before a change; logged and archived after, including emergency fixes (Unit 15) |
+| Version Control Interface (VCI) | TIA Portal bridge synchronising blocks/tags/types to workspace files for Git history/diffs; `.zap` archive per release still restores everything (Unit 15) |
+| Zones and conduits | IEC 62443: assets grouped by security requirements into zones, inter-zone traffic only through controlled conduits, target security level SL 1–4 by risk (Unit 15) |
+| NIS2 / NIS 2-loven | EU cybersecurity directive 2022/2555; in Denmark Act No. 434 of 6 May 2025, in force 1 July 2025, scope by sector and size (Unit 15) |
+| FAT / SAT | Factory Acceptance Test (builder, simulated signals, vs specification) / Site Acceptance Test (installed, real process, in its environment) (Unit 15) |
+| PID_Compact | Siemens PID technology object (S7-1200/S7-1500) in a cyclic interrupt OB; modes 0 inactive, 1 pretuning, 2 fine tuning, 3 automatic, 4 manual; standard control, not the safety path (Unit 8) |
+| As-built (som udført) | Drawing corrected to what was actually built and wired; paper must match plant (Unit 15) |

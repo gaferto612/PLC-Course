@@ -2,14 +2,14 @@
 title: Daily questions — answer key
 description: >-
   Answer key for the 122 daily PLC challenge questions, aligned to the
-  fourteen self-contained units, with a short explanation for every answer.
+  fifteen self-contained units, with a short explanation for every answer.
 ---
 
 # Daily questions — answer key
 
-These answers match `reference/daily-questions.txt` question for question, in the same order and numbering: question 1 here is line 1 of the bank. Every question is aligned to the fourteen self-contained units: topics the units do not teach (BCD/octal drills, shift registers, FMEA/RPN scoring, R_TRIG as a named block, simulating in CODESYS instead of PLCSIM) were replaced with questions on taught material, and the bank was rebalanced so Unit 10 (TIA Portal/PLCSIM) and Unit 5 (counters) are actually tested. Try the question first, then read the answer.
+These answers match `reference/daily-questions.txt` question for question, in the same order and numbering: question 1 here is line 1 of the bank. Every question is aligned to the fifteen self-contained units: topics the units do not teach (BCD/octal drills, shift registers, FMEA/RPN scoring, R_TRIG as a named block, simulating in CODESYS instead of PLCSIM) were replaced with questions on taught material, and the bank was rebalanced so Unit 10 (TIA Portal/PLCSIM) and Unit 5 (counters) are actually tested. Try the question first, then read the answer.
 
-Topic distribution after the Unit 14 rebalance of 2026-12-24 (122 questions, primary topic): safety 16, analog/PID 11, Structured Text/languages 10, ladder/FBD 8, basics/scan 9, I/O wiring 6, TIA Portal/PLCSIM 12, program structure/data (Unit 11) 10, HMI/alarms/recipes (Unit 12) 10, PROFINET/industrial comms (Unit 13) 8, motors/drives/sensors (Unit 14) 10, timers 7, counters 7, SFC/GRAPH 5 — approximate primary-topic counts; some questions span two units. Ten questions were replaced for Unit 14, keeping the earlier rebalances intact.
+Topic distribution after the Unit 15 rebalance of 2026-12-24 (122 questions, primary topic): safety 16, analog/PID including PID_Compact 13, Structured Text/languages 10, ladder/FBD 6, basics/scan 8, I/O wiring 6, TIA Portal/PLCSIM 12, program structure/data (Unit 11) 10, HMI/alarms/recipes (Unit 12) 10, PROFINET/industrial comms (Unit 13) 8, motors/drives/sensors (Unit 14) 10, professional practice (Unit 15) 8, timers 6, counters 6, SFC/GRAPH 5 — approximate primary-topic counts; some questions span two units. Ten questions were replaced for Unit 15 and PID_Compact, keeping the earlier rebalances intact.
 
 !!! warning "Safety answers are study material"
     The safety and burner answers explain principles taught in [Safety with honest limits](safety-honest-limits.md) and the capstone. They do not qualify anyone to design, modify or validate a safety function or burner management system; that needs risk assessment, the applicable standards and qualified people.
@@ -80,9 +80,9 @@ Topic distribution after the Unit 14 rebalance of 2026-12-24 (122 questions, pri
 
 **Answer:** It is firmware cycle-time supervision: if a scan exceeds the configured maximum, the CPU faults to a safe state instead of running stale logic forever. You set the limit in hardware configuration; you do not 'feed' it from application code.
 
-### 17. What is the function of an internal relay (memory bit) in a ladder program?
+### 17. A colleague says 'we have a backup': one eight-month-old project archive on the engineering PC, HMI never backed up, drive parameters only in the drives, archive never retrieved. What is missing, and what three rules turn files into a backup system?
 
-**Answer:** It stores an intermediate result so several rungs can use one named condition instead of repeating a long contact chain. It is memory inside the program, with no terminal on the module.
+**Answer:** Most of the set is missing: current program, HMI project, drive parameters, network plan (IP addresses, device names, topology), passwords stored properly, licence/software versions, as-built drawings and I/O list, and the change log. The three rules are 3-2-1 copies (three copies, two storage kinds, one away from the machine), restore tests (retrieve, compile and compare before a breakdown forces it), and freshness (archive after every accepted change).
 
 ### 18. A CTU counter has PV = 24 and has counted 23 bottles. What are CV and Q, and what happens on the next bottle's rising edge?
 
@@ -138,9 +138,9 @@ Topic distribution after the Unit 14 rebalance of 2026-12-24 (122 questions, pri
 
 ## Questions 31–60: Wiring, timers, counters and ladder
 
-### 31. What is the difference between the input image table and reading a physical input directly mid-scan?
+### 31. Before a planned change, online/offline comparison shows three blocks different with no log entry. What do you do, in what order, and what do you refuse?
 
-**Answer:** The image is a snapshot read once per scan, so every rung sees the same input state all scan long. Reading the physical terminal mid-scan can give different answers in different rungs and makes logic timing-dependent.
+**Answer:** Resolve the difference first: compare to see exactly what differs, ask who changed it and why, check shift and change logs, and decide deliberately which side is truth. Archive the current running state before touching anything so rollback exists, record the finding and decision, then proceed on the resolved base or postpone. Refuse to download over an unexplained difference — you may erase the fix keeping the line running — and refuse to skip the archive under production pressure.
 
 ### 32. A sensor pulse lasts 2 ms but the scan time is 10 ms. What happens, and how do you fix it?
 
@@ -178,9 +178,9 @@ Topic distribution after the Unit 14 rebalance of 2026-12-24 (122 questions, pri
 
 **Answer:** The VFD: rectifier–DC link–inverter at chosen voltage/frequency makes speed a process variable, and affinity laws (flow ∝ speed, head ∝ speed², power ∝ speed³) reward slowing instead of throttling. A soft starter only ramps voltage at start/stop. First check static versus friction head: with large static lift, head capability falling with speed² can stop flow entirely, so savings are calculated per duty (Unit 14).
 
-### 41. What is the difference between a TON timer's PT and its ET?
+### 41. What five questions must a change to a running PLC system answer before it happens, and when is the change finished?
 
-**Answer:** PT is the preset: the time you ask for. ET is elapsed time: how far the timer has counted so far, useful for displays and chaining.
+**Answer:** What exactly changes, why, what could it break, how it will be tested, and how it will be rolled back — written before the change, tested offline (for example in PLCSIM), downloaded in a planned window, and verified. The change is finished only when the archive, change log, drawings and parameter list agree with the running line, including emergency fixes logged the same shift. Anything touching interlocks, bypasses or safety functions follows formal risk assessment; a standard PLC is not the safety path.
 
 ### 42. A TOF timer's input goes false. When does its Q output go false?
 
@@ -190,9 +190,9 @@ Topic distribution after the Unit 14 rebalance of 2026-12-24 (122 questions, pri
 
 **Answer:** Q goes TRUE on the rising edge and stays TRUE for exactly PT, then goes FALSE even if IN is still TRUE. It will not retrigger until IN has gone FALSE and risen again.
 
-### 44. Why does a CTD counter assert its output at CV <= 0 instead of CV >= PV?
+### 44. Archived .zap snapshots versus Git with the TIA Portal Version Control Interface: what does each give you that the other does not?
 
-**Answer:** CTD counts down from PV toward zero, so 'done' is reaching the bottom: Q TRUE when CV <= 0. CTU is the mirror image, done at the top when CV >= PV.
+**Answer:** A .zap archive restores everything — program, hardware configuration, network settings and HMI — as one complete snapshot, but it is opaque: it cannot show which rung changed. VCI synchronises blocks, tag tables and data types to workspace files that Git tracks as text with history, differences and authors, but those exports do not replace the archive for complete restore. Practice uses both: VCI plus Git for history, a .zap archive for every released version. Multiuser Engineering solves simultaneous editing, a different problem.
 
 ### 45. What is the difference between QU and QD on a CTUD counter?
 
@@ -214,9 +214,9 @@ Topic distribution after the Unit 14 rebalance of 2026-12-24 (122 questions, pri
 
 **Answer:** Motor coil = (START OR Motor seal contact) AND Stop_OK, where Stop_OK is the NC field contact drawn as a NO instruction. The field contact is NC so a broken wire stops the motor; the program contact is NO because TRUE means 'stop circuit healthy'.
 
-### 50. What is the difference between a seal-in latch and an SR latch?
+### 50. In IEC 62443 language, what are a zone, a conduit and a security level, and why does reachability equal permission for classic PLC protocols?
 
-**Answer:** A seal-in remembers through its own contact and drops out when power or the stop chain breaks. An SR latch has explicit Set and Reset coils and can retain state independently; know which dominates if both are TRUE in your vendor's block.
+**Answer:** A zone groups assets sharing common security requirements (control, supervisory, operations, DMZ, office; safety separate). A conduit is the controlled path between zones — firewall rules, a jump host, a data diode. A security level (SL 1–4) states how strong protection must be, chosen by risk assessment. Modbus, PROFINET and PUT/GET carry no meaningful authentication, so anything that can reach the CPU can usually command it; architecture must decide reachability, with least privilege and time-limited, logged remote access.
 
 ### 51. A latch coil shows rung power flow but the stored bit is 0. Which one should the HMI display, and why?
 
@@ -328,17 +328,17 @@ Topic distribution after the Unit 14 rebalance of 2026-12-24 (122 questions, pri
 
 **Answer:** STO (Safe Torque Off) removes torque at once and the motor coasts: stop category 0, and it holds nothing, so a vertical axis can descend without a brake. SS1 brakes on a monitored ramp, then applies STO at standstill or on time limit: stop category 1.
 
-### 78. What is the difference between a normal process image, a partial process image and a hardware interrupt — and when is the faster path justified?
+### 78. What is NIS2 in Denmark at awareness level: which law, in force when, who is in scope, and what is an operator/technician's part?
 
-**Answer:** Normally the program works on the process image updated once per scan. A partial process image updates a defined subset more often, and a hardware interrupt runs a task immediately on a signal edge. The faster path is justified only when the process genuinely needs sub-scan response — it adds complexity and timing interactions, so it is a deliberate design choice, not a default.
+**Answer:** NIS2 is EU directive 2022/2555 on cybersecurity for essential and important entities in listed sectors. In Denmark it is the NIS 2-loven (Act No. 434 of 6 May 2025), in force since 1 July 2025, with registration via virk.dk and sector supervision coordinated by Styrelsen for Samfundssikkerhed (SAMSIK). Scope depends on sector and size and is a management/legal assessment. The technician's part is awareness: follow site procedures for access, remote login and incident reporting, and report the strange thing instead of fixing it quietly.
 
 ### 79. A sensor changes just after the input image is read. Why can the worst-case response time approach twice the cycle time, plus input and output delays?
 
 **Answer:** If the change just misses the input read, it waits almost a full cycle to be seen, then the program runs and the output changes after that cycle's execution. Worst case is therefore about two cycle times plus sensor, filter and output delays — response time is not cycle time.
 
-### 80. Cycle time is 10 ms and the input filter is 3 ms. How long must a pulse (and the gap after it) last to be guaranteed seen, roughly?
+### 80. FAT versus SAT: where does each happen, with what signals, proving what — and what makes a test step a real test step?
 
-**Answer:** Longer than cycle time plus filter, about 13 ms, for both the pulse and the gap between pulses. That is roughly 38 guaranteed pulses per second at most; faster signals need interrupts or high-speed counting.
+**Answer:** FAT (Factory Acceptance Test) happens at the builder's premises with simulated signals, proving the built panel and program against the specification. SAT (Site Acceptance Test) happens after installation on site with real field devices and process, proving the installed system in its environment. A real test step states the action, the expected result written before the test, and a place to record the actual result, date and signature — 'check that it works' is not a test step. E-stop testing proves safety hardware at category 0 or 1, never category 2.
 
 ### 81. On the first cycle after power-up or restart, why must a program not assume outputs, timers and sequence steps are where they were before the stop?
 
@@ -386,9 +386,9 @@ Topic distribution after the Unit 14 rebalance of 2026-12-24 (122 questions, pri
 
 **Answer:** LLDP gives neighbour knowledge per port: which device is plugged into which port, shown in the topology view. Replacement without a programming device needs, arranged before the failure: configured port interconnections matching real cabling, the replacement option enabled, a spare of the correct type/firmware, plugged into exactly the configured position with the same modules. The controller then identifies it from its neighbours, assigns name, IP and parameters, and brings it into data exchange — after which inputs are proven and restart is still deliberate.
 
-### 92. On a CTUD counter, CU and CD both receive rising edges in the same scan. What should you assume about CV, and how do you design so it does not matter?
+### 92. PID_Compact on S7-1200/S7-1500: where is it called from, what do modes 0–4 mean, and why can Mode and State differ?
 
-**Answer:** Do not assume a clean +1 or −1: simultaneous up/down edges are a race whose result depends on the platform's internal order. Design so it cannot happen in normal operation — interlock the two directions in logic, or count entries and exits in a way that one scan cannot present both edges — and test the behaviour if it can.
+**Answer:** It is a technology object with its own instance DB, called from a cyclic interrupt OB (for example OB30), never OB1, because it needs a fixed sampling rhythm. Modes: 0 inactive, 1 pretuning, 2 fine tuning, 3 automatic, 4 manual. You write Mode and give a rising edge at ModeActivate; State reports where the controller actually is. After successful pretuning it switches itself to automatic, so State is 3 while Mode still says 1. It is standard control, not the safety path.
 
 ### 93. An HMI button sets a Start bit in the PLC. Why must the PLC logic not trust that bit as a maintained command, and how do you make it safe?
 
@@ -442,9 +442,9 @@ Topic distribution after the Unit 14 rebalance of 2026-12-24 (122 questions, pri
 
 **Answer:** Authorised (role/password), visible (banner/list on HMI), alarmed and time-limited with automatic expiry, and recorded. Safety functions — e-stop, safety interlocks — are never bypassed from the HMI; a bypass that can be forgotten is a latent fault.
 
-### 106. Why must a stop button be NC in the field even though the ladder symbol can look like NO?
+### 106. A PID_Compact level loop has range 0–5 m, setpoint 2.5 m and PV steady at 2.4 m. A colleague wants to run pretuning now. Will it start well, what arithmetic decides, and what do you check first?
 
-**Answer:** The field contact is NC so TRUE continuously proves wire and button healthy; the ladder instruction is NO on a bit meaning 'stop circuit OK'. If the field contact were NO, a broken wire would silently remove the ability to stop. Same principle, two different places — do not confuse field wiring with program symbol.
+**Answer:** No. Pretuning needs PV well away from setpoint: roughly |SP − PV| > 0.3 × span (1.5 m here) and > 0.5 × |SP| (1.25 m); 0.1 m fails both, so it refuses or measures noise. Check first: authorisation and plan, independent high-high protection alive, alarms and trend recording PV/SP/OP. Pretuning steps a real output on a real process; autotuning is not permission, and the loop is standard control, not the safety path.
 
 ### 107. Basic Panel, Comfort Panel, Unified Comfort Panel: what actually differs for the programmer, beyond screen size?
 
@@ -466,9 +466,9 @@ Topic distribution after the Unit 14 rebalance of 2026-12-24 (122 questions, pri
 
 **Answer:** The flash repeats every about PT plus one scan — about every second — because Q is TRUE for roughly one scan, which resets the timer and restarts counting. Each flash is very short, so it is not a 50% square wave. For one second on and one second off, use two timers.
 
-### 112. In ladder, what does a P (positive-edge) contact do that a plain NO contact does not, and where is it the right tool?
+### 112. The drawing shows a high-level limit of 4.2 m, the HMI shows 4.6 m, and the parameter list is missing. What principle is broken, what documents should agree, and what Danish terms name two of them?
 
-**Answer:** A plain NO contact passes power for as long as its bit is TRUE; a P contact passes power for one scan only, on the FALSE-to-TRUE transition. It is the right tool when one press must cause one action — toggling, incrementing, starting a step — however long the button is held.
+**Answer:** The paper must match the plant. As-built drawings (som udført — corrected to what was actually built and wired), the I/O list, parameter list, network plan, change log (ændringslog), signed FAT/SAT test protocols and the operating instruction (betjeningsvejledning) must agree with the running line. Resolve which limit is truth deliberately, red-line the drawing the same shift, and finish the change only when archive, log, drawing and parameter list agree. Danish glossary terms in this course are pending native review; site documents are the dictionary that counts.
 
 ### 113. Before downloading from TIA Portal, the load dialogue shows a target and a PG/PC interface. Why do you read both aloud, every time?
 

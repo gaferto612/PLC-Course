@@ -1,20 +1,20 @@
 ---
 title: Progress dashboard
 description: >-
-  Track your way through the fourteen self-contained PLC units in one place — mark each unit
+  Track your way through the fifteen self-contained PLC units in one place — mark each unit
   not started, in progress or done, with links to the unit, its Arabic version and its
   supporting practice. The optional Bolton sprints are listed secondarily below.
 hide:
   - toc
 ---
 
-# 📊 Progress Dashboard — the fourteen units
+# 📊 Progress Dashboard — the fifteen units
 
 One line per unit, in the suggested order. Set a status and it is remembered
 in this browser — no GitHub account, no Issues, nothing leaves your machine.
 The status here and the roadmap on the [start page](index.md) are the same
 data, so ticking one updates the other. Times are reading plus solving the
-six exercises before reading their solutions; Units 10–14 include TIA
+six exercises before reading their solutions; Units 10–15 include TIA
 Portal/PLCSIM work.
 
 <div class="plc-dash" markdown="0">
@@ -119,6 +119,12 @@ Portal/PLCSIM work.
         <td><a href="../units/motors-drives-and-sensors/"><strong>14 · Motors, drives &amp; sensors</strong></a></td>
         <td>~5–6 h</td>
         <td>Worked starter/sensor checks in the unit; no separate lab yet · <a href="../ar/motors-drives-and-sensors/">بالعربية</a></td>
+      </tr>
+      <tr data-sprint-id="u15">
+        <td class="plc-dash__status"></td>
+        <td><a href="../units/professional-practice/"><strong>15 · Professional practice</strong></a></td>
+        <td>~5–6 h</td>
+        <td>Worked backup/change/FAT-SAT checks in the unit; no separate lab yet · <a href="../ar/professional-practice/">بالعربية</a></td>
       </tr>
     </tbody>
   </table>

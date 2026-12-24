@@ -7,7 +7,7 @@ description: >-
 ---
 # PLC-FastTrack Flashcard Bundle (Obsidian Spaced-Repetition format)
 
-A consolidated set of flashcards covering all six sprints plus units sections (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET/industrial comms, motors/drives/sensors, PID, CTUD) for the [fourteen self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current; the prebuilt Anki `.apkg` lags it (56 sprint cards, no units section yet) — see the [Anki README](../anki/README.md).
+A consolidated set of flashcards covering all six sprints plus units sections (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET/industrial comms, motors/drives/sensors, professional practice, PID, CTUD) for the [fifteen self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current; the prebuilt Anki `.apkg` lags it (56 sprint cards, no units section yet) — see the [Anki README](../anki/README.md).
 
 Tags: `#plc-fasttrack`. Per-sprint tag e.g. `#sprint-1`.
 
@@ -493,3 +493,37 @@ PT100 is 100 Ω at 0 °C, about 0.385 Ω/°C (IEC 60751). Third wire lets the tr
 STO awareness: what it is, and two things it is not?
 ?
 STO (IEC 61800-5-2) removes drive torque — Cat 0 behaviour; SS1 ramps then STO — Cat 1. STO is not electrical isolation, and a standard PLC/drive command is not the safety path. E-stop is Cat 0 or 1, never Cat 2.
+
+## Unit 15 — Professional practice
+
+What belongs in a complete PLC backup set, beyond the program?
+?
+HMI project, drive/device parameters, IP addresses and device names/topology, passwords stored properly, licences and software/firmware versions, as-built drawings and I/O list, and the change log — with 3-2-1 copies, restore tests, and freshness after every change.
+
+Archive snapshots versus Git with VCI?
+?
+A `.zap` archive restores everything (program, hardware, HMI) as one snapshot but cannot show what changed. Git with the Version Control Interface tracks blocks/tags/types as text with history and diffs, but does not replace the archive for complete restore. Use both.
+
+Five change-management answers before any change?
+?
+What exactly changes, why, what could it break, how it will be tested, and how it will be rolled back — written before, verified in a planned window, logged and archived after, including 03:00 emergency fixes.
+
+Zones and conduits in one breath?
+?
+IEC 62443: group assets with common security requirements into zones, let inter-zone traffic pass only through controlled conduits (firewall rules, jump host), target security level SL 1–4 chosen by risk. Classic PLC protocols have no authentication, so reachability is permission.
+
+NIS2 in Denmark — awareness level?
+?
+EU directive 2022/2555 implemented as the NIS 2-loven (Act No. 434 of 6 May 2025), in force 1 July 2025, registration via virk.dk, sector supervision coordinated by SAMSIK. Scope depends on sector and size; your job is following site procedures and reporting the strange thing.
+
+FAT versus SAT?
+?
+FAT: at the builder, simulated signals, proving the built panel/program against the specification. SAT: on site after installation, real devices and process, proving the installed system in its environment. Both use written protocols with expected results.
+
+PID_Compact modes 0–4?
+?
+0 inactive, 1 pretuning (step response), 2 fine tuning (limited oscillation), 3 automatic, 4 manual. Called from a cyclic interrupt OB, never OB1; pretuning needs PV well away from setpoint; standard control, not the safety path.
+
+STO, FALSE output, HMI stop — isolation?
+?
+None of them. Isolation is physical: open the disconnector, lock, tag, prove dead with a tested instrument, earth where required, by qualified people. E-stop category 0 or 1, never category 2 — and still not lockout.
