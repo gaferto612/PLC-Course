@@ -166,6 +166,7 @@ nav:
       - "الدرس 14 · المحركات ومحوّلات التردد والحساسات": docs/ar/motors-drives-and-sensors.md
       - "الدرس 15 · الممارسة المهنية": docs/ar/professional-practice.md
       - قاموس عربي–دنماركي–إنجليزي: reference/glossary-ar-da.md
+      - المراحل المرافقة لكتاب Bolton: docs/ar/sprints-companion.md
       - Sprint 0 — التهيئة (اختياري): docs/ar/sprint-00.md
       - ورقة مرجعية Sprint 0: docs/ar/sprint-00-cheatsheet.md
       - التقييم القبلي: docs/ar/sprint-00-pre-assessment.md

@@ -109,7 +109,11 @@ languages).
 | 🏆 | [Capstone — Burner Start-up Sequence](sprints/07-capstone/README.md) | Synthesis |
 
 Each sprint page links back to the unit(s) that teach the same material
-self-containedly.
+self-containedly. Arabic readers: the short companion page
+[المراحل المرافقة لكتاب Bolton](docs/ar/sprints-companion.md) explains in
+Arabic what each sprint (0–6 and the Capstone) covers, its Bolton chapters,
+and which of the fifteen Arabic units teaches the same material without the
+book.
 
 ---
 
