@@ -1,17 +1,18 @@
 # 🎛️ PLC-FastTrack
 
-> **Fourteen self-contained PLC units in English and Arabic** — scan cycle, ladder
+> **Fifteen self-contained PLC units in English and Arabic** — scan cycle, ladder
 > (including FBD and compare/move/math), I/O wiring, timers, counters,
 > Structured Text, SFC (including GRAPH), analog scaling/PID, safety with
 > honest limits, hands-on TIA Portal with PLCSIM, program structure and
 > data (OB/FC/FB/DB/UDT), HMI/alarms/recipes, PROFINET and industrial
-> communications, and motors, drives and sensors.
+> communications, motors, drives and sensors, and professional
+> practice (backup, change, security, commissioning).
 >
 > No textbook and no GitHub account are needed for the units. Each unit
 > teaches from zero with factory examples, worked exercises with solutions,
 > a self-check and a trilingual (English/Danish/Arabic) glossary.
 >
-> 🌍 **بالعربية:** الدروس الأربعة عشر كاملة بالعربية، لا Sprint 0 فقط —
+> 🌍 **بالعربية:** الدروس الخمسة عشر كاملة بالعربية، لا Sprint 0 فقط —
 > [PLC-FastTrack بالعربية](https://gaferto612.github.io/PLC-Course/docs/ar/)
 
 **Honest scope:** this is a solid conceptual foundation for relearning PLC
@@ -22,10 +23,10 @@ or a recognised vocational qualification — especially for safety functions.
 
 ---
 
-## ▶️ Start here: the fourteen units (main path)
+## ▶️ Start here: the fifteen units (main path)
 
 Suggested pace if you study beside a job: one unit a week, exercises solved
-before reading the solutions — about fourteen weeks for the fourteen units.
+before reading the solutions — about fifteen weeks for the fifteen units.
 
 | # | Unit (English) | بالعربية |
 |---|---|---|
@@ -43,8 +44,9 @@ before reading the solutions — about fourteen weeks for the fourteen units.
 | 12 | [HMI, alarms, recipes and data logging](docs/units/hmi-alarms-recipes.md) | [HMI والإنذارات والوصفات وتسجيل البيانات](docs/ar/hmi-alarms-recipes.md) |
 | 13 | [PROFINET and industrial communications](docs/units/profinet-and-industrial-comms.md) | [PROFINET والاتصالات الصناعية](docs/ar/profinet-and-industrial-comms.md) |
 | 14 | [Motors, drives and sensors](docs/units/motors-drives-and-sensors.md) | [المحركات ومحوّلات التردد والحساسات](docs/ar/motors-drives-and-sensors.md) |
+| 15 | [Professional practice — backup, change, security and commissioning](docs/units/professional-practice.md) | [الممارسة المهنية — النسخ الاحتياطي والتغيير والأمن والإدخال بالخدمة](docs/ar/professional-practice.md) |
 
-Units 10–14 are the practical ones: following them hands-on needs Siemens
+Units 10–15 are the practical ones: following them hands-on needs Siemens
 TIA Portal (21-day trial) on a Windows PC; reading them needs nothing. The
 [units index](docs/units/index.md) maps each unit to its supporting lab,
 tool, workbook and question set — including where no practical support
@@ -89,7 +91,7 @@ Daily practice: the [122-question bank](reference/daily-questions.txt) with a
 
 The older sprint pages remain as an **optional study companion** to
 W. Bolton, *Programmable Logic Controllers*, 5th edition (Newnes, 2009) —
-useful if you already own the book, **not required** for the fourteen units, and
+useful if you already own the book, **not required** for the fifteen units, and
 not the main path. Where the sprints and the units differ, the units are the
 corrected, current version (for example: IL was deprecated in 2013 and
 removed in IEC 61131-3:2025, leaving LD, FBD, ST and SFC as the current
@@ -138,7 +140,7 @@ manufacturer translations, and bug fixes in the auto-grader.
 
 Bolton, W. (2009). *Programmable Logic Controllers* (5th ed.). Newnes /
 Elsevier. ISBN: 978-1-85617-751-1. The sprint pages are a study companion to
-this book and do not reproduce it; the fourteen units need no book at all.
+this book and do not reproduce it; the fifteen units need no book at all.
 
 ## ⚖️ License
 

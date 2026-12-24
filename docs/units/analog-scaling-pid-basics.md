@@ -334,6 +334,103 @@ A **bump test** is how specialists measure response: under planned safe conditio
 
 Yours, within site procedures: considered manual/auto switching, SP changes within shift limits, reporting sick fingerprints with time and conditions. That craft outweighs any parameter.
 
+## PID_Compact in TIA Portal: the loop as a technology object
+
+Everything above was the idea of PID. On Siemens S7-1200 and
+S7-1500 CPUs the idea ships as **PID_Compact**: a technology
+object with its own instance DB, configured in TIA Portal and
+called from a **cyclic interrupt OB** (for example OB30), never
+from OB1 — the controller needs a fixed sampling rhythm, and it
+monitors the time between calls. Facts in this section were
+checked against Siemens PID documentation in December 2026;
+parameter names and versions depend on CPU and firmware, so
+check the manual for your device. No prices are stated.
+
+The interface is the vocabulary of this unit wearing Siemens
+names. `Setpoint` is SP, `Input` is PV as a scaled REAL (or
+`Input_PER` as raw counts the block scales itself), `Output` is
+OP in percent (or `Output_PER` to an analog output). The
+instance DB holds configuration, limits, tuning parameters and
+state — which is why the HMI faceplate, the trend and the
+parameter list all read the same DB, and why backing up tuned
+parameters means uploading them into the project, not hoping
+the CPU remembers forever.
+
+Operating modes are numbered, and the numbers are worth
+memorising because the HMI and the diagnostic buffer speak them:
+
+| Mode / State | Meaning |
+|---|---|
+| 0 | Inactive — output forced to 0, no control |
+| 1 | Pretuning — step response, first parameter set |
+| 2 | Fine tuning — limited oscillation, refined parameters |
+| 3 | Automatic — closed-loop control to setpoint |
+| 4 | Manual — output follows `ManualValue` |
+
+You request a mode by writing `Mode` and giving a rising edge
+at `ModeActivate`; `State` reports where the controller
+actually is, and the two can differ — after successful
+pretuning the controller switches itself to automatic (State 3)
+while `Mode` still says 1. `ManualEnable` forces manual mode
+directly, which is how an operator faceplate takes a loop by
+hand; returning to automatic must be bumpless thinking, not a
+jump: the integral term is managed so OP does not leap, but a
+setpoint far from PV will still drive OP hard, correctly.
+
+**Pretuning** steps the output and watches PV respond: from the
+steepest slope and the dead time it calculates a first PID
+parameter set, then switches to automatic. It demands a stable
+PV well away from setpoint — Siemens requires roughly
+`|Setpoint − Input| > 0.3 × input span` and
+`|Setpoint − Input| > 0.5 × |Setpoint|` — because a step
+response measured in noise or against a limit is fiction.
+**Fine tuning** then generates a constant, limited oscillation
+around the setpoint and recalculates parameters from its
+amplitude and period; parameters from pretuning plus fine
+tuning are normally better than either alone. Before
+recalculating, the block backs up the previous parameters, and
+`LoadBackUp` restores them — the rollback habit from
+professional practice, built into the block.
+
+Worked check, generic tank: level range 0–5 m, setpoint 2.5 m,
+PV steady at 1.0 m. Pretuning distance: |2.5 − 1.0| = 1.5 m;
+0.3 × span = 1.5 m and 0.5 × setpoint = 1.25 m. The first
+condition needs strictly more than 1.5 m, so pretuning refuses
+or behaves poorly here — move the setpoint for the test (under
+authorisation, in a planned window) or start from a lower
+level. The arithmetic takes ten seconds and explains the
+"autotune does nothing" call.
+
+Honest limits, same as the tuning section above: autotuning is
+not permission. Pretuning steps a real output on a real
+process; on a near-full tank that step is an event, not an
+experiment. It needs process knowledge, authorisation, a plan,
+alarms and independent protection alive, and a trend recording
+PV, SP and OP. PID_Compact in a standard CPU is standard
+control, **not the safety path**: high-high overfill protection
+stays an independent device and input, and emergency stop
+stays category 0 or 1, never category 2. A well-tuned loop is
+a quality tool. It protects nothing by itself.
+
+```text
+OB30 (cyclic interrupt, e.g. every 100 ms)
+  |
+  +-- "PID_Level" (PID_Compact instance DB)
+        Setpoint := 2.5        (m, from HMI via checked limits)
+        Input    := Level_m    (scaled REAL, fault-checked)
+        Output   -> Fill_Valve_OP (%)
+        Mode / ModeActivate / ManualEnable / ManualValue
+        State    -> HMI faceplate + alarm on ErrorBits
+```
+
+In ladder the call is one box in the interrupt OB with those
+pins; in Structured Text it is one call with named parameters.
+Either way the discipline is identical: call it every cycle of
+its OB, feed it a fault-checked PV (never scaled 32767), clamp
+setpoints from the HMI to process limits, show State and errors
+on the faceplate, and record tuned parameters in the parameter
+list after every accepted tuning.
+
 ## Common beginner errors
 
 **1. Dividing by 20, forgetting the 4.** Denominator 16, subtraction first — always. The error is close enough to truth to derail a diagnosis.
@@ -388,10 +485,10 @@ A temperature transmitter ranged −20 to +80 °C outputs 16 mA. What is the tem
 
 ### Exercise 5 — action direction and windup
 
-A level loop with a 2.5 m target controls an **outlet** valve from the tank. (a) Reverse or direct acting? (b) After a long downstream stop, the valve stayed shut at 0% with the level above target; when the draw returned, the level fell far below target before settling. What phenomenon is likely?
+A level loop with a 2.5 m target controls an **outlet** valve from the tank. (a) Reverse or direct acting? (b) After a long downstream stop, the valve stayed shut at 0% with the level above target; when the draw returned, the level fell far below target before settling. What phenomenon is likely? (c) The loop is a PID_Compact in OB30 and a colleague wants to run pretuning now, PV steady at 2.4 m against the 2.5 m setpoint. Will it start well, and what do you check first?
 
 ??? success "Solution"
-    (a) **Direct acting**: level high → OP up → outlet opens further. Reverse would close it and run away to overflow. (b) **Integral windup** in the closing direction: saturated at 0% above target, integral accumulated negatively; on recovery the valve opened late and level undershot. Same fingerprint both ways: long saturation, then large overshoot.
+    (a) **Direct acting**: level high → OP up → outlet opens further. Reverse would close it and run away to overflow. (b) **Integral windup** in the closing direction: saturated at 0% above target, integral accumulated negatively; on recovery the valve opened late and level undershot. Same fingerprint both ways: long saturation, then large overshoot. (c) No: pretuning needs PV well away from setpoint — roughly |SP − PV| > 0.3 × span (here 1.5 m) and > 0.5 × |SP| (1.25 m); 0.1 m fails both. Check authorisation, plan, independent HH protection and trend first; autotuning steps a real output and is never a casual experiment.
 
 ### Exercise 6 — designing an alarm
 
@@ -431,6 +528,7 @@ Answer without looking back, then compare.
 | Alarms | H + HH, deadband, TON delay |
 | Trend | PV+SP+OP together; most sickness is field, not tuning |
 | Tuning | No live retuning without knowledge, authorisation, plan |
+| PID_Compact | Technology object in cyclic interrupt OB; modes 0 inactive, 1 pretuning, 2 fine tuning, 3 automatic, 4 manual; standard control, not the safety path |
 
 ## Glossary
 
@@ -462,6 +560,7 @@ Answer without looking back, then compare.
 | opening degree | åbningsgrad | درجة فتح |
 | level / pressure | niveau / tryk | مستوى / ضغط |
 | bump test | trintest | اختبار نبضة |
+| PID_Compact | PID_Compact (Siemens) | متحكم PID_Compact |
 
 ## Optional further reading
 
