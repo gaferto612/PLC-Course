@@ -7,7 +7,7 @@ description: >-
 ---
 # Lab 06 — Emergency Stop with Safety Relay (Cat 1 Stop)
 
-> **Supports:** [Unit 9 · Safety with honest limits](../../docs/units/safety-honest-limits.md) — standard-PLC coordination around a Cat 1 stop; the safety function itself lives in the safety-rated system, never in this standard program. The ten units are the main path; this lab is practice for them.
+> **Supports:** [Unit 9 · Safety with honest limits](../../docs/units/safety-honest-limits.md) — standard-PLC coordination around a Cat 1 stop; the safety function itself lives in the safety-rated system, never in this standard program. The fifteen units are the main path; this lab is practice for them.
 
 > **Sprint:** 6 — Design & Safety
 > **Time:** ~1.5 hours

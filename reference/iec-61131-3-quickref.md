@@ -7,7 +7,7 @@ description: >-
 ---
 # IEC 61131-3 Quick Reference
 
-> Companion to the [ten self-contained units](../docs/units/index.md); see also the [glossary](glossary.md) and [further reading](further-reading.md).
+> Companion to the [fifteen self-contained units](../docs/units/index.md); see also the [glossary](glossary.md) and [further reading](further-reading.md).
 
 A handy one-page cheat sheet for the standard.
 

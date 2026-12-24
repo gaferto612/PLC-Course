@@ -6,7 +6,7 @@ description: >-
 ---
 # Lab 02 — Conveyor Sort by Height
 
-> **Supports:** [Unit 2 · Ladder logic](../../docs/units/ladder-logic-from-zero.md) and [Unit 6 · Structured Text](../../docs/units/structured-text-from-zero.md) — edge detection. The ten units are the main path; this lab is practice for them.
+> **Supports:** [Unit 2 · Ladder logic](../../docs/units/ladder-logic-from-zero.md) and [Unit 6 · Structured Text](../../docs/units/structured-text-from-zero.md) — edge detection. The fifteen units are the main path; this lab is practice for them.
 
 > **Sprint:** 3 — Ladder & FBD (uses early shift register concept previewed)
 > **Languages allowed:** ST or LD

@@ -6,7 +6,7 @@ description: >-
 ---
 # Lab 05 — Boiler Burner Start-Up Sequence
 
-> **Supports:** [Unit 7 · SFC sequences](../../docs/units/sfc-sequences.md) and [Unit 9 · Safety with honest limits](../../docs/units/safety-honest-limits.md) — latching lockout — study material, not a burner-management design qualification. The ten units are the main path; this lab is practice for them.
+> **Supports:** [Unit 7 · SFC sequences](../../docs/units/sfc-sequences.md) and [Unit 9 · Safety with honest limits](../../docs/units/safety-honest-limits.md) — latching lockout — study material, not a burner-management design qualification. The fifteen units are the main path; this lab is practice for them.
 
 > **Sprint:** 6 — Design & Safety (preview of Capstone)
 > **Time:** ~2 hours

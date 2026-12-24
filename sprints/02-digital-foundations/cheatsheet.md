@@ -6,7 +6,7 @@ description: >-
 ---
 # Sprint 2 Cheat Sheet — Digital Foundations
 
-> **Self-contained units:** no unit teaches number systems in depth yet — this sprint remains the place for binary/hex and legacy octal/BCD literacy. Start from the [ten units](../../docs/units/index.md) for the main path; this sprint is the optional Bolton companion.
+> **Self-contained units:** no unit teaches number systems in depth yet — this sprint remains the place for binary/hex and legacy octal/BCD literacy. Start from the [fifteen units](../../docs/units/index.md) for the main path; this sprint is the optional Bolton companion.
 
 > **Legacy framing:** binary and hex are everyday tools. **Octal and BCD are legacy** — they survive in older Allen-Bradley (SLC/PLC-5) and some Mitsubishi addressing, thumbwheel switches and old documentation. Modern work in TIA Portal and Studio 5000 is tag-based. Learn octal/BCD as a *reading-old-systems* skill, not as the modern default.
 
