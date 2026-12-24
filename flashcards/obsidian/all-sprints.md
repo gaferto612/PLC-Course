@@ -7,7 +7,7 @@ description: >-
 ---
 # PLC-FastTrack Flashcard Bundle (Obsidian Spaced-Repetition format)
 
-A consolidated set of flashcards covering all six sprints plus units sections (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET/industrial comms, PID, CTUD) for the [thirteen self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current; the prebuilt Anki `.apkg` lags it (56 sprint cards, no units section yet) — see the [Anki README](../anki/README.md).
+A consolidated set of flashcards covering all six sprints plus units sections (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET/industrial comms, motors/drives/sensors, PID, CTUD) for the [fourteen self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current; the prebuilt Anki `.apkg` lags it (56 sprint cards, no units section yet) — see the [Anki README](../anki/README.md).
 
 Tags: `#plc-fasttrack`. Per-sprint tag e.g. `#sprint-1`.
 
@@ -459,3 +459,37 @@ Server on suitable S7-1500/S7-1200 firmware (licence by CPU, disabled by default
 Why keep PUT/GET closed, and what instead?
 ?
 Classic PUT/GET exposes absolute memory areas with no meaningful authentication; blocked by default on S7-1200/S7-1500. Offer OPC UA with security and an interface DB, plus network segmentation and controlled remote access. Contain any unavoidable legacy PUT/GET with documented reason and removal plan.
+
+## Unit 14 — Motors, drives and sensors
+
+Motor marked 400 V Δ / 690 V Y on a 400 V supply — which connection, and what happens in the other?
+?
+Delta. In star on 400 V each winding sees about 231 V: weak torque, high slip, possible overheating under load. Delta on 690 V would grossly over-voltage the windings.
+
+DOL versus star-delta starting current and torque?
+?
+DOL: full torque, roughly 6–8× full-load current. Star-delta: about one third of DOL line current and one third of DOL starting torque — light-starting loads only.
+
+Soft starter versus VFD in one breath?
+?
+Soft starter ramps voltage for start/stop only; no running speed control, no running energy saving. VFD rectifies to a DC link and inverts at chosen V/Hz, so speed is a process variable.
+
+Affinity laws, and the static-head trap?
+?
+Flow ∝ speed, head ∝ speed², power ∝ speed³ on centrifugal pumps/fans. With large static head, below some speed pump head cannot overcome lift and flow stops — calculate per duty.
+
+Contactor, overload relay, breaker — three jobs?
+?
+Contactor switches the motor; overload relay models motor heating and trips on sustained overcurrent (set near nameplate current); breaker/fuses handle short circuit fast. None proves the process is healthy.
+
+PROFINET to a running drive is lost — designed behaviour?
+?
+Drive stops in its configured watchdog reaction, PLC alarms naming the drive, sequence to fault state, deliberate restart. Never hold last speed blind or display stale speed as truth.
+
+Why is a 3-wire PT100 the industrial default?
+?
+PT100 is 100 Ω at 0 °C, about 0.385 Ω/°C (IEC 60751). Third wire lets the transmitter/module cancel lead resistance; 2-wire adds it (1 Ω ≈ 2.6 °C error), 4-wire removes it practically completely.
+
+STO awareness: what it is, and two things it is not?
+?
+STO (IEC 61800-5-2) removes drive torque — Cat 0 behaviour; SS1 ramps then STO — Cat 1. STO is not electrical isolation, and a standard PLC/drive command is not the safety path. E-stop is Cat 0 or 1, never Cat 2.
