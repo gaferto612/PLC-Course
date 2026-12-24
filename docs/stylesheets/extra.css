@@ -798,3 +798,269 @@ tr.is-progress .plc-dash__btn { border-color: var(--plc-amber); }
   .plc-dash__table td:last-child  { padding-bottom: 0.8rem; }
   .plc-dash__btn { width: auto; }
 }
+
+/* ==========================================================================
+   Stage 6 (2026-12-24) — long-form reading system on the landing identity.
+   Industrial professional: steel navy + signal amber on warm paper (light)
+   / deep slate (dark). Every text/background pair below was checked with
+   computed WCAG ratios (see validate.py): body, muted, links, code, table
+   header/zebra, admonition/foldable tints, header/nav and accent all
+   >= 4.5:1 in both schemes, most >= 7:1. Presentation only.
+   ========================================================================== */
+
+/* ---- Scheme tokens wired into Material itself -------------------------- */
+[data-md-color-scheme="default"] {
+  --md-default-bg-color: #f7f5f0;
+  --md-default-fg-color: #16202b;
+  --md-default-fg-color--light: #475569;
+  --md-default-fg-color--lighter: #64748b;
+  --md-default-fg-color--lightest: rgba(22, 32, 43, 0.12);
+  --md-primary-fg-color: #12365e;
+  --md-primary-fg-color--light: #1d4e82;
+  --md-primary-fg-color--dark: #0a2440;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: #dbeafe;
+  --md-accent-fg-color: #92400e;
+  --md-accent-fg-color--transparent: rgba(146, 64, 14, 0.10);
+  --md-typeset-a-color: #0b5394;
+  --md-code-bg-color: #e9eef4;
+  --md-code-fg-color: #16202b;
+  --md-footer-bg-color: #0a2440;
+  --md-footer-fg-color: #ffffff;
+  --plc-surface: #ffffff;
+  --plc-surface-alt: #eef1f4;
+  --plc-code-bg: #e9eef4;
+  --plc-table-head: #12365e;
+  --plc-green-text: #15803d;
+  --plc-tint-note: #e8f0f8;
+  --plc-tint-tip: #e6f4ea;
+  --plc-tint-warn: #fdf0dc;
+  --plc-tint-danger: #fdecec;
+}
+[data-md-color-scheme="slate"] {
+  --md-default-bg-color: #0d141d;
+  --md-default-fg-color: #e8eef4;
+  --md-default-fg-color--light: #b6c2cf;
+  --md-default-fg-color--lighter: #93a5b8;
+  --md-default-fg-color--lightest: rgba(232, 238, 244, 0.14);
+  --md-primary-fg-color: #0a1f38;
+  --md-primary-fg-color--light: #164e7e;
+  --md-primary-fg-color--dark: #061527;
+  --md-primary-bg-color: #ffffff;
+  --md-primary-bg-color--light: #cbd5e1;
+  --md-accent-fg-color: #fbbf24;
+  --md-accent-fg-color--transparent: rgba(251, 191, 36, 0.12);
+  --md-typeset-a-color: #8ecbff;
+  --md-code-bg-color: #0a1119;
+  --md-code-fg-color: #e8eef4;
+  --md-footer-bg-color: #061527;
+  --md-footer-fg-color: #ffffff;
+  --plc-surface: #16202c;
+  --plc-surface-alt: #1b2836;
+  --plc-code-bg: #0a1119;
+  --plc-table-head: #164e7e;
+  --plc-green-text: #4ade80;
+  --plc-tint-note: #16283c;
+  --plc-tint-tip: #14301f;
+  --plc-tint-warn: #33270f;
+  --plc-tint-danger: #381a1a;
+}
+
+/* ---- Long-form typeset (English) --------------------------------------- */
+.md-typeset {
+  font-size: 0.84rem;
+  line-height: 1.78;
+  color: var(--md-default-fg-color);
+}
+.md-typeset p, .md-typeset li { max-width: 72ch; }
+.md-typeset h1 {
+  font-weight: 800; letter-spacing: -0.02em; line-height: 1.18;
+  color: var(--md-default-fg-color);
+}
+.md-typeset h2 {
+  font-weight: 800; letter-spacing: -0.01em; line-height: 1.3;
+  margin-top: 2.2em; padding-bottom: 0.32em;
+  border-bottom: 2px solid var(--plc-amber);
+}
+.md-typeset h3 { font-weight: 700; margin-top: 1.7em; }
+.md-typeset h4 { font-weight: 700; }
+.md-typeset a { text-decoration-thickness: 1px; text-underline-offset: 0.16em; }
+.md-typeset a:hover { text-decoration-thickness: 2px; }
+.md-typeset blockquote {
+  border-inline-start: 4px solid var(--plc-amber);
+  background: var(--plc-surface);
+  color: var(--md-default-fg-color);
+  padding: 0.7em 1em; border-radius: 0 10px 10px 0;
+}
+[dir="rtl"] .md-typeset blockquote { border-radius: 10px 0 0 10px; }
+.md-typeset hr { border-bottom: 1px solid var(--plc-line); }
+::selection { background: #f59e0b; color: #1c1917; }
+:focus-visible { outline: 3px solid var(--plc-amber); outline-offset: 2px; }
+
+/* ---- Arabic RTL long-form ----------------------------------------------
+   Arabic script must never be letter-spaced (it breaks letter joining)
+   and needs a taller line-height and a real Arabic font stack: Inter has
+   no Arabic glyphs, so name system Arabic faces explicitly. */
+[lang="ar"], [dir="rtl"] .md-typeset {
+  font-family: "Noto Sans Arabic", "Segoe UI", Tahoma, "Geeza Pro",
+    "Inter", system-ui, sans-serif;
+  letter-spacing: 0;
+}
+[dir="rtl"] .md-typeset { line-height: 1.98; font-size: 0.88rem; }
+[dir="rtl"] .md-typeset h1, [dir="rtl"] .md-typeset h2,
+[dir="rtl"] .md-typeset h3, [dir="rtl"] .md-typeset h4 { letter-spacing: 0; }
+[dir="rtl"] .md-typeset ul, [dir="rtl"] .md-typeset ol {
+  padding-inline-start: 1.4em; padding-inline-end: 0;
+}
+[dir="rtl"] .plc-stat__label, [dir="rtl"] .plc-card__cta,
+[dir="rtl"] .plc-rail__label, [dir="rtl"] .plc-step__meta {
+  letter-spacing: 0; text-transform: none;
+}
+/* Code, ladder diagrams and numbers stay LTR inside Arabic prose. */
+[dir="rtl"] .md-typeset pre, [dir="rtl"] .md-typeset .highlight {
+  direction: ltr; text-align: left;
+}
+.md-typeset code { unicode-bidi: isolate; }
+[dir="rtl"] .md-typeset table:not([class]) th,
+[dir="rtl"] .md-typeset table:not([class]) td { text-align: right; }
+[dir="rtl"] .plc-card::before { left: auto; right: 0; }
+[dir="rtl"] .plc-card__cta::after { content: "←"; }
+[dir="rtl"] .plc-step { padding-left: 2.6rem; padding-right: 3rem; }
+[dir="rtl"] .plc-step::before { left: auto; right: 0.7rem; }
+[dir="rtl"] .plc-step__check { right: auto; left: 0.5rem; }
+[dir="rtl"] .plc-flow__step { padding: 1rem 3.2rem 1rem 1rem; }
+[dir="rtl"] .plc-flow__step::before { left: auto; right: 0.7rem; }
+
+/* ---- Code --------------------------------------------------------------- */
+.md-typeset pre > code, .md-typeset .highlight pre {
+  background: var(--plc-code-bg);
+  color: var(--md-code-fg-color);
+  border: 1px solid var(--plc-line);
+  border-radius: 10px;
+  font-size: 0.78rem; line-height: 1.58;
+  padding: 0.9em 1em;
+  overflow-x: auto;
+}
+.md-typeset code {
+  background: var(--plc-code-bg);
+  color: var(--md-code-fg-color);
+  border: 1px solid var(--plc-line);
+  border-radius: 5px;
+  padding: 0.08em 0.34em;
+  font-size: 0.86em;
+  overflow-wrap: anywhere;
+}
+.md-typeset pre code { border: 0; padding: 0; overflow-wrap: normal; }
+
+/* ---- Tables ------------------------------------------------------------- */
+.md-typeset__table { overflow-x: auto; }
+.md-typeset table:not([class]) {
+  font-size: 0.8rem; line-height: 1.55;
+  background: var(--plc-surface);
+}
+.md-typeset table:not([class]) th {
+  background: var(--plc-table-head); color: #ffffff;
+  text-align: start; padding: 0.62em 0.8em;
+}
+.md-typeset table:not([class]) td {
+  padding: 0.58em 0.8em; vertical-align: top;
+  border-top: 1px solid var(--plc-line);
+}
+.md-typeset table:not([class]) tbody tr:nth-child(even) {
+  background: var(--plc-surface-alt);
+}
+.plc-dash__table th { background: var(--plc-table-head); }
+[dir="rtl"] .plc-dash__table th, [dir="rtl"] .plc-dash__table td {
+  text-align: right;
+}
+
+/* ---- Admonitions + foldable solutions (details) ------------------------- */
+.md-typeset .admonition, .md-typeset details {
+  border: 1px solid var(--plc-line);
+  border-inline-start: 4px solid var(--md-typeset-a-color);
+  border-radius: 10px;
+  background: var(--plc-tint-note);
+  color: var(--md-default-fg-color);
+  box-shadow: var(--plc-shadow-sm);
+  font-size: 0.84rem;
+}
+.md-typeset .admonition-title, .md-typeset summary {
+  font-weight: 700; background: transparent;
+  color: var(--md-default-fg-color);
+}
+.md-typeset details > summary { cursor: pointer; padding-block: 0.65em; }
+.md-typeset details > summary:hover { text-decoration: underline; }
+.md-typeset .success, .md-typeset details.success {
+  border-inline-start-color: var(--plc-green-text);
+  background: var(--plc-tint-tip);
+}
+.md-typeset .tip, .md-typeset details.tip {
+  border-inline-start-color: var(--plc-green-text);
+  background: var(--plc-tint-tip);
+}
+.md-typeset .warning, .md-typeset details.warning,
+.md-typeset .caution, .md-typeset details.caution {
+  border-inline-start-color: #b45309;
+  background: var(--plc-tint-warn);
+}
+.md-typeset .danger, .md-typeset details.danger,
+.md-typeset .error, .md-typeset details.error {
+  border-inline-start-color: #b91c1c;
+  background: var(--plc-tint-danger);
+}
+.md-typeset .note, .md-typeset details.note,
+.md-typeset .info, .md-typeset details.info,
+.md-typeset .example, .md-typeset details.example,
+.md-typeset .question, .md-typeset details.question {
+  background: var(--plc-tint-note);
+}
+
+/* ---- Header, tabs, nav, TOC --------------------------------------------- */
+.md-header, .md-tabs { background: var(--md-primary-fg-color); color: #ffffff; }
+.md-tabs__link { color: var(--md-primary-bg-color--light); opacity: 1; }
+.md-tabs__link--active, .md-tabs__link:hover { color: #ffffff; }
+.md-nav__link { color: var(--md-default-fg-color--light); }
+.md-nav__link:hover, .md-nav__link:focus { color: var(--md-typeset-a-color); }
+.md-nav__item .md-nav__link--active {
+  color: var(--md-typeset-a-color); font-weight: 700;
+}
+.md-sidebar .md-nav__title { color: var(--md-default-fg-color); }
+.md-search__input { color: #16202b; }
+.md-footer-meta { background: var(--md-footer-bg-color); }
+
+/* ---- Landing contrast fixes found by the Stage 6 audit ------------------ */
+.plc-io__btn.is-pressed { background: #b45309; color: #ffffff; }
+.plc-step.is-done .plc-step__title { opacity: 1; color: var(--plc-ink-soft); }
+.plc-step.is-done .plc-step__title::after { color: var(--plc-green-text); }
+.plc-step.is-done .plc-step__check { color: var(--plc-green-text); }
+.plc-step--capstone::before {
+  background: linear-gradient(135deg, #b45309, #b91c1c); color: #ffffff;
+}
+
+/* ---- Mobile widths -------------------------------------------------------- */
+@media (max-width: 760px) {
+  .md-typeset { font-size: 0.86rem; line-height: 1.72; }
+  [dir="rtl"] .md-typeset { font-size: 0.9rem; line-height: 1.92; }
+  .md-typeset h1 { font-size: 1.55rem; }
+  .md-typeset h2 { font-size: 1.28rem; }
+  .md-typeset table:not([class]) { font-size: 0.76rem; }
+  .md-typeset pre > code { font-size: 0.74rem; }
+  .plc-hero { padding: 2.2rem 1.1rem 2rem; border-radius: 16px; }
+  .plc-cards { grid-template-columns: minmax(min(260px, 100%), 1fr); }
+  .plc-roadmap { grid-template-columns: minmax(min(210px, 100%), 1fr); }
+  .plc-stats { grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr)); }
+  .plc-flow, .plc-demo { padding: 1rem; }
+}
+
+/* ---- Reduced motion + print ---------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .plc-hero__eyebrow .plc-dot { animation: none; }
+  .plc-js .plc-reveal { opacity: 1; transform: none; transition: none; }
+  * { transition-duration: 0.01ms !important; }
+}
+@media print {
+  .md-header, .md-tabs, .md-sidebar, .md-footer, .md-search { display: none !important; }
+  .md-typeset { color: #000000; font-size: 11pt; line-height: 1.6; }
+  .md-typeset a { color: #000000; }
+  .md-typeset details { background: #ffffff; }
+}
