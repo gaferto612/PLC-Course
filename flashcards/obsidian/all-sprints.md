@@ -2,12 +2,12 @@
 title: Flashcard bundle — all sprints
 description: >-
   The complete PLC-FastTrack spaced-repetition deck covering all six sprints plus the
-  self-contained units (TIA Portal/PLCSIM, program structure/data, PROFINET, PID, counters), in Obsidian
+  self-contained units (TIA Portal/PLCSIM, program structure/data, HMI, PROFINET/comms, PID, counters), in Obsidian
   Spaced Repetition format. This file is the current source; the prebuilt Anki .apkg lags it.
 ---
 # PLC-FastTrack Flashcard Bundle (Obsidian Spaced-Repetition format)
 
-A consolidated set of flashcards covering all six sprints plus a units section (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET, PID, CTUD) for the [twelve self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current; the prebuilt Anki `.apkg` lags it (56 sprint cards, no units section yet) — see the [Anki README](../anki/README.md).
+A consolidated set of flashcards covering all six sprints plus units sections (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET/industrial comms, PID, CTUD) for the [thirteen self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current; the prebuilt Anki `.apkg` lags it (56 sprint cards, no units section yet) — see the [Anki README](../anki/README.md).
 
 Tags: `#plc-fasttrack`. Per-sprint tag e.g. `#sprint-1`.
 
@@ -326,7 +326,7 @@ The diagnostic buffer (Online & diagnostics): the CPU's timestamped logbook of s
 
 What is PROFINET, in one sentence, and what two things identify a device on it?
 ?
-PROFINET is Siemens' industrial Ethernet for connecting PLCs to distributed I/O and field devices. A device is identified by its device name and IP address; a name/IP mismatch or broken link is a first check when a station is unreachable. (Recognition level here — distributed I/O in depth is a later topic.)
+PROFINET is Siemens' industrial Ethernet for connecting PLCs to distributed I/O and field devices. The controller finds a device by its device name (NameOfStation); the IP address normally follows from the project. A name mismatch, duplicate name/IP or broken link is a first check when a station is unreachable (Unit 13).
 
 What do NORM_X and SCALE_X each do in Siemens analog scaling?
 ?
@@ -425,3 +425,37 @@ Basic: small, limited, no scripting. Comfort: larger, VBScript, wider archiving.
 Panel data-log storage arithmetic?
 ?
 Records/day x bytes/record x retention days, checked against the exact panel's limits before commissioning; log on change, export/rotate — a panel log is not a historian.
+
+## Unit 13 — PROFINET and industrial communications
+
+MAC address, device name, IP address — which does the PROFINET controller find a device by, and who assigns the IP?
+?
+By the device name (NameOfStation), stored retentively in the device and assigned at commissioning (selected by MAC, confirmed with flash-LED) or from configured topology. The IO controller normally assigns the IP address from the project at startup.
+
+A PROFINET station will not come online. Check order?
+?
+Power/link LEDs, accessible devices (MAC visible?), stored name vs configured name, IP/subnet/duplicates, configuration match (modules/slots/firmware), only then program addresses. Downloading names nothing and repairs no cable.
+
+What does LLDP give you, and what makes replacement without a programming device work?
+?
+Neighbour knowledge per port (topology view). Replacement needs configured port interconnections matching real cabling, the option enabled, correct spare type/firmware in exactly the configured position — then the controller names and parameterises it from its neighbours. Restart stays deliberate.
+
+ET 200 station dies mid-fill on S7-1500, no OB86. CPU? Program?
+?
+CPU generally logs and stays in RUN, running without that I/O. Program must distrust invalid inputs, outputs fall to substitute values (normally 0), sequence to Fault, alarm naming the station, deliberate restart. OB86 = station failure/return, OB82 = diagnostic interrupt. Empty OBs are not a reaction.
+
+IO-Link in one breath — and what is an IODD?
+?
+IEC 61131-9 point-to-point link, one smart sensor/actuator per master port, ordinary unshielded 3-wire cable up to 20 m: digital value plus parameters and diagnostics. IODD is the manufacturer's XML device description; archive the exact version. Master goes upward on PROFINET — last metre, not a fieldbus replacement.
+
+Modbus TCP/RTU honest limits?
+?
+Client/server register polling (TCP port 502, RTU over RS485), written register map, timeout/stale-data handling so frozen values are not shown as truth. Classic Modbus has no authentication or encryption: segmented machine network only, never safety.
+
+OPC UA done honestly?
+?
+Server on suitable S7-1500/S7-1200 firmware (licence by CPU, disabled by default), security policy with certificates and per-client users, designed interface DB instead of whole memory, subscriptions for historian/SCADA. Security None + anonymous login throws away the point.
+
+Why keep PUT/GET closed, and what instead?
+?
+Classic PUT/GET exposes absolute memory areas with no meaningful authentication; blocked by default on S7-1200/S7-1500. Offer OPC UA with security and an interface DB, plus network segmentation and controlled remote access. Contain any unavoidable legacy PUT/GET with documented reason and removal plan.
