@@ -1,10 +1,10 @@
 ---
 title: PLC-FastTrack — start here
 description: >-
-  Thirteen self-contained PLC units in English and Arabic — scan cycle, ladder/FBD,
+  Fourteen self-contained PLC units in English and Arabic — scan cycle, ladder/FBD,
   I/O wiring, timers, counters, Structured Text, SFC/GRAPH, analog/PID, safety, TIA
-  Portal with PLCSIM, program structure and data, HMI/alarms/recipes, and PROFINET
-  and industrial communications.
+  Portal with PLCSIM, program structure and data, HMI/alarms/recipes, PROFINET
+  and industrial communications, and motors, drives and sensors.
   No textbook needed; in-browser simulators and auto-graded labs support the units.
 hide:
   - navigation
@@ -13,11 +13,11 @@ hide:
 <div class="plc-hero" markdown="0">
   <div class="plc-hero__inner">
     <span class="plc-hero__eyebrow"><span class="plc-dot"></span> RUN MODE · LIVE COURSE</span>
-    <h1>PLC fundamentals in <span class="plc-hero__accent">thirteen units</span>, English and Arabic.</h1>
-    <p>Thirteen self-contained lessons teach PLC from zero — scan cycle, ladder and FBD, I/O wiring, timers, counters, Structured Text, SFC and GRAPH, analog scaling/PID, safety with honest limits, hands-on TIA Portal with PLCSIM, program structure and data, HMI with alarms and recipes, and PROFINET and industrial communications. No textbook and no GitHub account needed. In-browser simulators, auto-graded labs, a 122-question bank and flashcards support the units; the older Bolton sprints remain as an optional companion.</p>
+    <h1>PLC fundamentals in <span class="plc-hero__accent">fourteen units</span>, English and Arabic.</h1>
+    <p>Fourteen self-contained lessons teach PLC from zero — scan cycle, ladder and FBD, I/O wiring, timers, counters, Structured Text, SFC and GRAPH, analog scaling/PID, safety with honest limits, hands-on TIA Portal with PLCSIM, program structure and data, HMI with alarms and recipes, PROFINET and industrial communications, and motors, drives and sensors. No textbook and no GitHub account needed. In-browser simulators, auto-graded labs, a 122-question bank and flashcards support the units; the older Bolton sprints remain as an optional companion.</p>
     <div class="plc-hero__actions">
       <a class="plc-btn plc-btn--primary" href="units/plc-basics-scan-cycle/">▶ Start Unit 1</a>
-      <a class="plc-btn plc-btn--ghost" href="ar/">🌍 بالعربية — الدروس الثلاثة عشر</a>
+      <a class="plc-btn plc-btn--ghost" href="ar/">🌍 بالعربية — الدروس الأربعة عشر</a>
       <a class="plc-btn plc-btn--ghost" href="../interactive-tools/car-factory-simulator/index.html">🚗 Try the factory sim</a>
     </div>
   </div>
@@ -25,7 +25,7 @@ hide:
 
 <div class="plc-stats plc-reveal" markdown="0">
   <div class="plc-stat plc-stat--blue">
-    <span class="plc-stat__num" data-count="13">0</span>
+    <span class="plc-stat__num" data-count="14">0</span>
     <span class="plc-stat__label">Units · English + Arabic</span>
   </div>
   <div class="plc-stat plc-stat--amber">
@@ -42,9 +42,9 @@ hide:
   </div>
 </div>
 
-<h2 class="plc-section-title">The thirteen units — main path</h2>
+<h2 class="plc-section-title">The fourteen units — main path</h2>
 <div class="plc-rail" markdown="0"><span class="plc-rail__fill"></span></div>
-<small class="plc-rail__label">13 units · tick one off as you finish it</small>
+<small class="plc-rail__label">14 units · tick one off as you finish it</small>
 
 <div class="plc-roadmap plc-reveal" markdown="0">
   <a class="plc-step" data-sprint-id="u1" href="units/plc-basics-scan-cycle/">
@@ -98,6 +98,10 @@ hide:
   <a class="plc-step" data-sprint-id="u13" href="units/profinet-and-industrial-comms/">
     <span class="plc-step__title">13 · PROFINET &amp; industrial comms</span>
     <span class="plc-step__meta">ET 200 · IO-Link · Modbus · OPC UA</span>
+  </a>
+  <a class="plc-step" data-sprint-id="u14" href="units/motors-drives-and-sensors/">
+    <span class="plc-step__title">14 · Motors, drives &amp; sensors</span>
+    <span class="plc-step__meta">DOL · star-delta · VFD · PT100</span>
   </a>
 </div>
 
@@ -229,9 +233,10 @@ flowchart LR
     U10 --> U11[Unit 11<br/>Structure & data]
     U11 --> U12[Unit 12<br/>HMI & alarms]
     U12 --> U13[Unit 13<br/>PROFINET & comms]
+    U13 --> U14[Unit 14<br/>Motors & drives]
 
     classDef unit fill:#ede9fe,stroke:#7c3aed,stroke-width:1.5px,color:#1f2937;
-    class U1,U2,U3,U4,U5,U6,U7,U8,U9,U10,U11,U12,U13 unit;
+    class U1,U2,U3,U4,U5,U6,U7,U8,U9,U10,U11,U12,U13,U14 unit;
 ```
 
 <h2 class="plc-section-title">📦 What's in the box</h2>
@@ -268,7 +273,7 @@ flowchart LR
 
 ---
 
-> **Optional source text** · Bolton, W. (2009). *Programmable Logic Controllers* (5th ed.). Newnes / Elsevier. ISBN 978-1-85617-751-1. Only the sprint companion follows it; the thirteen units need no book, and nothing here reproduces it.
+> **Optional source text** · Bolton, W. (2009). *Programmable Logic Controllers* (5th ed.). Newnes / Elsevier. ISBN 978-1-85617-751-1. Only the sprint companion follows it; the fourteen units need no book, and nothing here reproduces it.
 >
 > **Contributing** · Issues & PRs welcome on [GitHub](https://github.com/gaferto612/PLC-Course). See [CONTRIBUTING.md](../CONTRIBUTING.md). MIT licensed.
 
@@ -277,5 +282,5 @@ flowchart LR
 If you already own Bolton's *Programmable Logic Controllers* (5th edition),
 the older [sprint pages](../sprints/00-orientation/README.md) walk its
 chapters with cheat sheets and a burner capstone. They are a companion, not
-a requirement: the thirteen units above are the main, corrected path, in
+a requirement: the fourteen units above are the main, corrected path, in
 [English](units/index.md) and [Arabic](ar/index.md).

@@ -2,14 +2,14 @@
 title: Daily questions — answer key
 description: >-
   Answer key for the 122 daily PLC challenge questions, aligned to the
-  thirteen self-contained units, with a short explanation for every answer.
+  fourteen self-contained units, with a short explanation for every answer.
 ---
 
 # Daily questions — answer key
 
-These answers match `reference/daily-questions.txt` question for question, in the same order and numbering: question 1 here is line 1 of the bank. Every question is aligned to the thirteen self-contained units: topics the units do not teach (BCD/octal drills, shift registers, FMEA/RPN scoring, R_TRIG as a named block, simulating in CODESYS instead of PLCSIM) were replaced with questions on taught material, and the bank was rebalanced so Unit 10 (TIA Portal/PLCSIM) and Unit 5 (counters) are actually tested. Try the question first, then read the answer.
+These answers match `reference/daily-questions.txt` question for question, in the same order and numbering: question 1 here is line 1 of the bank. Every question is aligned to the fourteen self-contained units: topics the units do not teach (BCD/octal drills, shift registers, FMEA/RPN scoring, R_TRIG as a named block, simulating in CODESYS instead of PLCSIM) were replaced with questions on taught material, and the bank was rebalanced so Unit 10 (TIA Portal/PLCSIM) and Unit 5 (counters) are actually tested. Try the question first, then read the answer.
 
-Topic distribution after the Unit 13 rebalance of 2026-12-23 (122 questions, primary topic): safety 16, analog/PID 11, Structured Text/languages 11, ladder/FBD 9, basics/scan 9, I/O wiring 7, TIA Portal/PLCSIM 12, program structure/data (Unit 11) 10, HMI/alarms/recipes (Unit 12) 10, PROFINET/industrial comms (Unit 13) 8, timers 8, counters 7, SFC/GRAPH 6 — approximate primary-topic counts summing to 124 because two questions span two units. Ten questions were replaced for Unit 13 and GRAPH, keeping the earlier rebalances intact.
+Topic distribution after the Unit 14 rebalance of 2026-12-24 (122 questions, primary topic): safety 16, analog/PID 11, Structured Text/languages 10, ladder/FBD 8, basics/scan 9, I/O wiring 6, TIA Portal/PLCSIM 12, program structure/data (Unit 11) 10, HMI/alarms/recipes (Unit 12) 10, PROFINET/industrial comms (Unit 13) 8, motors/drives/sensors (Unit 14) 10, timers 7, counters 7, SFC/GRAPH 5 — approximate primary-topic counts; some questions span two units. Ten questions were replaced for Unit 14, keeping the earlier rebalances intact.
 
 !!! warning "Safety answers are study material"
     The safety and burner answers explain principles taught in [Safety with honest limits](safety-honest-limits.md) and the capstone. They do not qualify anyone to design, modify or validate a safety function or burner management system; that needs risk assessment, the applicable standards and qualified people.
@@ -68,9 +68,9 @@ Topic distribution after the Unit 13 rebalance of 2026-12-23 (122 questions, pri
 
 **Answer:** An NC stop contact proves the wire and button are intact every scan because TRUE arrives continuously. A broken wire or loose terminal removes TRUE and stops the machine, exactly as pressing Stop would. Wired NO, the same break silently makes stopping impossible.
 
-### 14. What is a retentive timer and when would you use one?
+### 14. A 15 A pump motor starts direct-on-line, then the same motor is started star-delta. Estimate both starting currents and the star-delta torque, and which loads does star-delta rule out?
 
-**Answer:** A retentive timer keeps its elapsed value through input loss and, if configured in retentive memory, through power loss, resuming instead of restarting. Use it for accumulated run time or processes that must not restart their timing; retention is a memory configuration, not magic in the timer.
+**Answer:** DOL draws roughly 6–8× full-load current, about 90–120 A, with full starting torque. In star each winding sees line voltage/√3, so line current and torque are each about one third of DOL: roughly 30–40 A and one-third torque. That rules out loads needing high breakaway torque (loaded conveyor, compressor against pressure) and suits unloaded centrifugal pumps/fans (Unit 14).
 
 ### 15. In TIA Portal, what is the difference between a compile error and a compile warning, and which one blocks downloading?
 
@@ -150,9 +150,9 @@ Topic distribution after the Unit 13 rebalance of 2026-12-23 (122 questions, pri
 
 **Answer:** Retain the batch total, recipe setpoint and start counter: totals, recipes and maintenance history should survive power loss (reviewed before use). Never retain Run_Command or 'was running' state: after power returns, motion needs a deliberate start. In optimized DBs Retain is set per variable; retentive memory is limited, so spend it defensibly.
 
-### 34. What is the difference between a 2-wire and a 3-wire proximity sensor?
+### 34. Why is a 3-wire PT100 the industrial default, and what error does 1 ohm of lead resistance cause in a 2-wire reading?
 
-**Answer:** A 2-wire sensor sits in series with the input, so leakage current and voltage drop matter. A 3-wire sensor has separate supply wires and a switched output (PNP or NPN), giving cleaner switching and a defined output type.
+**Answer:** A PT100 is 100 Ω at 0 °C rising about 0.385 Ω/°C (IEC 60751). In 2-wire, lead resistance adds directly: 1 Ω looks like about 2.6 °C. The third wire lets the RTD module/transmitter measure and cancel lead resistance (equal leads assumed); 4-wire removes it practically completely. Over distance, a head transmitter to 4–20 mA also gives live-zero wire-break signalling (Unit 14).
 
 ### 35. A PNP (sourcing) sensor is wired to a sinking input module. Is that correct or a wiring error, and why? What pairing would actually leave the input permanently off?
 
@@ -174,9 +174,9 @@ Topic distribution after the Unit 13 rebalance of 2026-12-23 (122 questions, pri
 
 **Answer:** The bounds are part of the array declaration `ARRAY[1..10] OF REAL`; element 11 does not exist. Depending on platform, an out-of-bounds access faults the CPU or reads neighbouring memory and returns a plausible-looking wrong value. A loop over an array must have known, in-bounds limits — that is also what makes it safe inside a scan.
 
-### 40. Why does a PLC input filter exist, what does it trade away, and when would you shorten it?
+### 40. Soft starter versus VFD on a throttled centrifugal pump: which controls running speed and can save energy, and what honest check comes first?
 
-**Answer:** The filter rejects contact bounce and electrical noise so a flickering signal does not become many false edges. The trade is delay: a genuine pulse shorter than the filter time plus scan effects can be missed. Shorten it only for genuinely fast signals, accepting more noise sensitivity — and check the datasheet values first.
+**Answer:** The VFD: rectifier–DC link–inverter at chosen voltage/frequency makes speed a process variable, and affinity laws (flow ∝ speed, head ∝ speed², power ∝ speed³) reward slowing instead of throttling. A soft starter only ramps voltage at start/stop. First check static versus friction head: with large static lift, head capability falling with speed² can stop flow entirely, so savings are calculated per duty (Unit 14).
 
 ### 41. What is the difference between a TON timer's PT and its ET?
 
@@ -206,9 +206,9 @@ Topic distribution after the Unit 13 rebalance of 2026-12-23 (122 questions, pri
 
 **Answer:** If configured retentive, it resumes from its stored elapsed value after power returns instead of starting at zero. That is dangerous when a restarted process must re-prove a delay — for example a purge or cooling time that silently arrives already satisfied.
 
-### 48. In ladder, two NO contacts in parallel represent which logical operation?
+### 48. Contactor, overload relay and breaker/fuses on a motor starter: what job does each do, and what does none of them prove?
 
-**Answer:** OR: either contact TRUE completes a path to the coil. Parallel branches are the ladder form of logical OR.
+**Answer:** Contactor switches motor power (AC-3 duty) under PLC/coil control with auxiliary feedback. Overload relay models motor heating and trips on sustained overcurrent, set near nameplate current, trip contact hardwired in the coil circuit. Breaker magnetic trip/fuses clear short circuits fast. None proves the process is healthy — dry-running, closed valve or broken coupling need process signals and designed logic (Unit 14).
 
 ### 49. Write the seal-in rung for a motor: START (NO), STOP (NC field contact), MOTOR coil. Which instruction symbol does STOP get, and why?
 
@@ -230,9 +230,9 @@ Topic distribution after the Unit 13 rebalance of 2026-12-23 (122 questions, pri
 
 **Answer:** One count. IEC counters count rising edges internally — CTU remembers the previous CU state — so holding the button adds nothing and no external one-shot is needed. Double counting comes from the signal itself bouncing or chattering across the edge, or from calling the counter conditionally so it misses the FALSE between presses.
 
-### 54. What happens if the same coil is written by two rungs and the first rung is true but the second is false?
+### 54. A centrifugal pump absorbing 6 kW at full speed is slowed to 70% speed. Ideal absorbed power, head capability, and the static-head trap?
 
-**Answer:** The second rung wins: it executes later and overwrites the coil with FALSE. The motor never runs despite the first rung being TRUE — last write wins, every scan.
+**Answer:** Affinity laws: power ∝ speed³, so 0.7³=0.343 and ideal absorbed power is about 2.1 kW; head capability falls to 0.7²=49%. If static head dominates, shut-off head at 70% speed may be below the lift, the check valve never opens and flow is zero while the motor turns. Check pump curve, static/friction split, minimum flow/speed and motor cooling (Unit 14).
 
 ### 55. In ST, what does `Motor := Start AND NOT Stop;` do differently from the equivalent ladder rung with a seal-in?
 
@@ -300,9 +300,9 @@ Topic distribution after the Unit 13 rebalance of 2026-12-23 (122 questions, pri
 
 **Answer:** A normal input plus standard program is an operational stop at best — one fault can defeat it and nothing proves power was removed. An E-stop needs a classified safety path, category 0 or 1, that removes power or torque with monitored devices.
 
-### 71. What is the difference between a permissive and an interlock? Give one example of each.
+### 71. PROFINET communication to a running VFD is lost. What designed behaviour and HMI display are required, and what interface discipline prevents private dialects?
 
-**Answer:** A permissive must be true before starting (e.g. level OK, guard closed, downstream ready). An interlock stops or prevents motion when a condition becomes unsafe during running (e.g. guard opened, high-high level). Permissives gate the start; interlocks guard the run.
+**Answer:** Drive stops in its configured watchdog reaction (ramp/coast per process), PLC alarms naming the drive, sequence goes to its fault state, restart is deliberate through permissives. HMI must show stale/bad quality, never last speed as live truth. Use a standard PROFIdrive telegram wrapped in one FB instance per drive with a clean Run/Speed_SP/Running/Fault/Fault_Code interface (Unit 14).
 
 ### 72. A guard door opens while the machine is running. Is that a permissive failure, an interlock trip, or both?
 
@@ -344,9 +344,9 @@ Topic distribution after the Unit 13 rebalance of 2026-12-23 (122 questions, pri
 
 **Answer:** State may be retained, reset or half-finished depending on memory configuration, and the physical process moved while power was off. Startup logic must drive outputs to a known safe state, re-prove permissives and restart sequences deliberately, not resume blindly.
 
-### 82. When do you choose a relay output module over a transistor output module, and when is transistor the right choice?
+### 82. A tank has continuous level for PID control. Why must high-high overfill protection be an independent device/input, and how must its broken wire read?
 
-**Answer:** Relay outputs switch AC or DC at varied voltages and higher current, but slowly and with contact wear — good for rare switching of mixed loads. Transistor outputs switch 24 VDC fast and often with no wear, but only DC within their current limit.
+**Answer:** One fouled or failed transmitter must not both cause and hide an overfill. High-high protection is a separate point-level device (e.g. vibrating fork/float, material-compatible) on its own input, stopping filling independently of the control loop. Wiring/logic are chosen so a broken wire reads as high/alarmed — the safe state — not as 'level fine' (Unit 14).
 
 ### 83. A sensor datasheet says Sn = 8 mm, output voltage drop 1.5 V, leakage 0.8 mA. What three checks do you make before wiring it to a 24 V input?
 
@@ -376,9 +376,9 @@ Topic distribution after the Unit 13 rebalance of 2026-12-23 (122 questions, pri
 
 **Answer:** First read the active step flags (.X) to see where the sequence actually is, then check that step's transition condition input by input, then the actions. Guessing from machine noise wastes time; the chart already knows where it is stuck.
 
-### 90. Why can a WHILE loop in ST trip the watchdog, and what rule keeps loops safe inside a scan?
+### 90. A 15 A pump trips its overload twice a shift and a colleague proposes raising the setting to 20 A. What do you do instead, and what evidence could justify a change?
 
-**Answer:** A WHILE loop that never exits, or iterates too long, stretches one scan past the watchdog limit and faults the CPU. Keep loops bounded, do a fixed small amount of work per scan, and never wait inside a loop for a field signal.
+**Answer:** Treat tripping as information: measure current per phase against nameplate, check process state at trip (valve, level, flow, pressure, strainer), mechanical freedom, supply/phase balance, and starter condition/settings as found (recorded before touching). A change needs documented evidence — service-factor policy/manufacturer or plant standard, measurements showing the relay not the motor is wrong, recorded approval. Otherwise fix load or motor (Unit 14).
 
 ## Questions 91–122: Practice, analog faults, TIA Portal and safety limits
 
@@ -458,9 +458,9 @@ Topic distribution after the Unit 13 rebalance of 2026-12-23 (122 questions, pri
 
 **Answer:** Either you edited offline and never downloaded, or someone changed the program in the CPU. If your offline project is the intended one, download it (checking the target first) and watch the flags clear. If the online change is unknown, do not overwrite blindly — find out who changed what and why before downloading over it.
 
-### 110. In SFC, what is the difference between an alternative branch and a parallel branch?
+### 110. A PT100 reads 119.25 ohm at the transmitter and the same probe on a long 2-wire cable adds 2 ohm. What temperature, what error, and what is the proper cure?
 
-**Answer:** An alternative branch chooses one of several paths: exactly one branch runs, selected by its transition condition. A parallel branch runs all its branches at the same time and rejoins when every branch reaches the join. Choosing where only one path may run, and parallel where stations genuinely work simultaneously, is the core SFC design decision.
+**Answer:** IEC 60751: 50 °C is about 119.40 Ω, so the product is near 49–50 °C before lead effects. Extra 2 Ω in 2-wire makes the transmitter see about 121.25 Ω and report roughly 5 °C high (about 2.6 °C per ohm). Cure is 3-wire connection, a local head transmitter to 4–20 mA with fault-current wire-break signalling, or documented measured compensation — not an undocumented scaling offset (Unit 14).
 
 ### 111. A self-resetting TON with PT = T#1s drives a lamp directly (IN := NOT Q). How often does the lamp flash, how long is each flash, and is it a 50% square wave?
 
@@ -490,9 +490,9 @@ Topic distribution after the Unit 13 rebalance of 2026-12-23 (122 questions, pri
 
 **Answer:** Refuse both: classic PUT/GET exposes absolute memory areas with no meaningful authentication and is blocked by default on S7-1200/S7-1500 for a reason, and a flat network lets every office PC reach PLC, HMI and unauthenticated devices. Offer OPC UA with security and a designed interface DB, machine/cell/office segmentation with a firewall, and controlled remote access (VPN/jump host). If a legacy partner truly needs PUT/GET, contain it in the machine segment with a dedicated interface DB, documented reason and removal plan.
 
-### 118. What is the difference between a hardwired interlock and a programmed interlock in terms of failure behavior?
+### 118. What is STO in a drive, which stop category is it, and why is it neither electrical isolation nor a job for a standard PLC stop?
 
-**Answer:** A hardwired interlock removes power through physical contacts and fails toward stop on a broken wire. A programmed interlock depends on input, scan, logic and output all working, so one fault can defeat it silently. Safety functions need the classified, monitored path; programmed interlocks are operational protection.
+**Answer:** STO (safe torque off, IEC 61800-5-2) inhibits inverter gate pulses through safety-rated paths so the motor coasts: stop category 0 behaviour; SS1 ramps under control then STO: category 1. Emergency stop is Cat 0 or 1, never Cat 2. STO does not isolate DC link/motor terminals — maintenance needs lockout/tagout and proving dead. A standard PLC output/HMI button/standard telegram is functional control, never the safety path (Unit 14).
 
 ### 119. Why put a flow totaliser in a cyclic interrupt OB (for example OB35 at 100 ms) instead of OB1, and what discipline keeps interrupt code safe?
 

@@ -1,13 +1,13 @@
 ---
 title: Self-contained units — no textbook needed
 description: >-
-  Thirteen complete PLC lessons that teach from zero with factory examples and
+  Fourteen complete PLC lessons that teach from zero with factory examples and
   worked exercises. No Bolton textbook and no GitHub account required.
 ---
 
 # Self-contained units — no textbook needed
 
-These thirteen lessons are the rebuilt core of PLC-FastTrack. Each one teaches its
+These fourteen lessons are the rebuilt core of PLC-FastTrack. Each one teaches its
 topic from zero — diagrams, ladder and Structured Text, worked examples with
 numbers, common beginner errors, exercises with full solutions, and a
 self-check — so you can learn without owning any textbook. The older sprint
@@ -30,6 +30,7 @@ Suggested order:
 11. [Program structure and data in TIA Portal](program-structure-and-data.md) — OB catalog, FC/FB/DB/UDT, a reusable motor FB for two pumps, arrays, retentivity and libraries. Hands-on parts reuse the Unit 10 project in PLCSIM.
 12. [HMI, alarms, recipes and data logging](hmi-alarms-recipes.md) — WinCC panels, tags and screens, alarm management, trends, recipes with PLC checks, data logging, operating modes and bypass discipline.
 13. [PROFINET and industrial communications](profinet-and-industrial-comms.md) — IO controller/device, device naming and IP, topology/LLDP, ET 200 distributed I/O, GSDML, diagnostics and failure behaviour, IO-Link, Modbus, OPC UA, PUT/GET honesty and segmentation.
+14. [Motors, drives and sensors](motors-drives-and-sensors.md) — nameplates, contactors, DOL/star-delta/soft starter/VFD, drive communications and protection, and sensor selection including PT100, with honest safety limits.
 
 Practising with the daily challenge? The [daily questions answer key](daily-questions-answer-key.md) gives the answer and a short explanation for all 122 questions, in bank order.
 
@@ -55,6 +56,7 @@ where the exercises inside the unit are currently the only practice.
 | 11 · Program structure & data | ~5–6 h | Units 2, 4, 6, 10 | PLCSIM with the unit's structured tank-and-pump test script. **No separate tool or lab yet** | Daily bank (structure/data), flashcards units section |
 | 12 · HMI, alarms & recipes | ~5–6 h | Units 10–11 | PLCSIM + HMI simulation with the unit's test script. **No separate tool or lab yet** | Daily bank (HMI/alarms), flashcards Unit 12 section |
 | 13 · PROFINET & industrial comms | ~5–6 h | Units 3, 10–12 | TIA Portal hardware configuration and commissioning checks in the unit. **No separate tool or lab yet** — real stations need hardware | Daily bank (PROFINET/comms), flashcards Unit 13 section |
+| 14 · Motors, drives & sensors | ~5–6 h | Units 3, 8–9, 13 | Worked starter, drive-interface and sensor checks in the unit. **No separate tool or lab yet** — real motors/drives need qualified hardware work | Daily bank (motors/drives/sensors), flashcards Unit 14 section |
 
 Reference shelf for all units: [glossary](../../reference/glossary.md),
 [Arabic–Danish–English glossary](../../reference/glossary-ar-da.md),

@@ -6,9 +6,9 @@ description: >-
 ---
 # Glossary
 
-> Vocabulary for the [thirteen self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
+> Vocabulary for the [fourteen self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
 
-A working glossary for PLC-FastTrack: the vocabulary of the thirteen self-contained units and the optional Bolton sprints.
+A working glossary for PLC-FastTrack: the vocabulary of the fourteen self-contained units and the optional Bolton sprints.
 
 ## A
 
@@ -194,7 +194,7 @@ A working glossary for PLC-FastTrack: the vocabulary of the thirteen self-contai
 
 **Word** — 16-bit value. Double word = 32 bit.
 
-## Unit vocabulary (Units 4–13)
+## Unit vocabulary (Units 4–14)
 
 **Anti-windup** — PID feature that stops the integral term accumulating while the output is saturated, preventing a large overshoot when the process finally responds.
 
@@ -267,3 +267,11 @@ A working glossary for PLC-FastTrack: the vocabulary of the thirteen self-contai
 | PUT/GET | Legacy S7 absolute-memory access, blocked by default, no meaningful authentication; keep closed or contained |
 | Network segmentation | Machine/cell/office networks separated by firewall/router, controlled remote access, least privilege |
 | GRAPH sequencer | Siemens SFC in TIA Portal as FB + instance DB (S7-1500, not S7-1200); interlock suspends actions, supervision halts for acknowledgement |
+| Contactor / overload relay | Contactor switches motor power (AC-3 duty); overload relay models motor heating, set near nameplate current, trip contact hardwired in coil circuit (Unit 14) |
+| DOL / star-delta | Direct-on-line: full torque, ~6–8× FLA start. Star-delta: ~1/3 current and ~1/3 torque, light-starting loads only (Unit 14) |
+| Soft starter | Thyristor voltage ramp + current limit for start/stop; no running speed control or energy saving (Unit 14) |
+| VFD (variable frequency drive) | Rectifier–DC link–inverter giving chosen voltage/frequency; speed is a process variable (Unit 14) |
+| Affinity laws | Centrifugal pump/fan: flow ∝ speed, head ∝ speed², power ∝ speed³; static head limits usable speed range (Unit 14) |
+| PROFIdrive telegram | Standard cyclic drive interface (control/status word + speed setpoint/actual); designed comms-loss behaviour required (Unit 14) |
+| PT100 | Platinum RTD, 100 Ω at 0 °C, ~0.385 Ω/°C, IEC 60751; 3-wire default, transmitter for distance/fault signalling (Unit 14) |
+| Sensor failure behaviour | Broken wire / bad value must read as alarmed/safe state with designed process reaction, never frozen truth (Unit 14) |
