@@ -1,20 +1,20 @@
 ---
 title: Progress dashboard
 description: >-
-  Track your way through the twelve self-contained PLC units in one place — mark each unit
+  Track your way through the thirteen self-contained PLC units in one place — mark each unit
   not started, in progress or done, with links to the unit, its Arabic version and its
   supporting practice. The optional Bolton sprints are listed secondarily below.
 hide:
   - toc
 ---
 
-# 📊 Progress Dashboard — the twelve units
+# 📊 Progress Dashboard — the thirteen units
 
 One line per unit, in the suggested order. Set a status and it is remembered
 in this browser — no GitHub account, no Issues, nothing leaves your machine.
 The status here and the roadmap on the [start page](index.md) are the same
 data, so ticking one updates the other. Times are reading plus solving the
-six exercises before reading their solutions; Units 10–11 include TIA
+six exercises before reading their solutions; Units 10–13 include TIA
 Portal/PLCSIM work.
 
 <div class="plc-dash" markdown="0">
@@ -107,6 +107,12 @@ Portal/PLCSIM work.
         <td><a href="../units/hmi-alarms-recipes/"><strong>12 · HMI, alarms &amp; recipes</strong></a></td>
         <td>~5–6 h</td>
         <td>PLCSIM + HMI simulation · <a href="../ar/hmi-alarms-recipes/">بالعربية</a></td>
+      </tr>
+      <tr data-sprint-id="u13">
+        <td class="plc-dash__status"></td>
+        <td><a href="../units/profinet-and-industrial-comms/"><strong>13 · PROFINET &amp; industrial comms</strong></a></td>
+        <td>~5–6 h</td>
+        <td>TIA Portal hardware config; no separate lab yet · <a href="../ar/profinet-and-industrial-comms/">بالعربية</a></td>
       </tr>
     </tbody>
   </table>

@@ -1,13 +1,13 @@
 ---
 title: Self-contained units — no textbook needed
 description: >-
-  Twelve complete PLC lessons that teach from zero with factory examples and
+  Thirteen complete PLC lessons that teach from zero with factory examples and
   worked exercises. No Bolton textbook and no GitHub account required.
 ---
 
 # Self-contained units — no textbook needed
 
-These twelve lessons are the rebuilt core of PLC-FastTrack. Each one teaches its
+These thirteen lessons are the rebuilt core of PLC-FastTrack. Each one teaches its
 topic from zero — diagrams, ladder and Structured Text, worked examples with
 numbers, common beginner errors, exercises with full solutions, and a
 self-check — so you can learn without owning any textbook. The older sprint
@@ -29,6 +29,7 @@ Suggested order:
 10. [TIA Portal hands-on with PLCSIM](tia-portal-hands-on.md) — the practical unit: build, compile, simulate and diagnose a small S7-1200 project. Unlike the first nine, following it hands-on needs Siemens TIA Portal (21-day trial) on a Windows PC; reading it needs nothing.
 11. [Program structure and data in TIA Portal](program-structure-and-data.md) — OB catalog, FC/FB/DB/UDT, a reusable motor FB for two pumps, arrays, retentivity and libraries. Hands-on parts reuse the Unit 10 project in PLCSIM.
 12. [HMI, alarms, recipes and data logging](hmi-alarms-recipes.md) — WinCC panels, tags and screens, alarm management, trends, recipes with PLC checks, data logging, operating modes and bypass discipline.
+13. [PROFINET and industrial communications](profinet-and-industrial-comms.md) — IO controller/device, device naming and IP, topology/LLDP, ET 200 distributed I/O, GSDML, diagnostics and failure behaviour, IO-Link, Modbus, OPC UA, PUT/GET honesty and segmentation.
 
 Practising with the daily challenge? The [daily questions answer key](daily-questions-answer-key.md) gives the answer and a short explanation for all 122 questions, in bank order.
 
@@ -47,11 +48,13 @@ where the exercises inside the unit are currently the only practice.
 | 4 · Timers | ~4–5 h | Units 1–2 | [Timer/counter playground](../../interactive-tools/timer-counter-playground/index.html) (TON/TOF/TP); [Workbook 05](../../workbooks/README.md); labs use pre-computed timer flags, not real TON calls | Daily bank (timers), flashcards Sprint 5 |
 | 5 · Counters | ~4–5 h | Units 1, 4 | Playground covers **CTU only** (no CTD/CTUD/retentive counter yet); Sprint 5. **No counter lab yet** | Daily bank (counters), flashcards Sprint 5 + units section |
 | 6 · Structured Text | ~5 h | Units 2, 4–5 | [Labs 01–06](../../challenge-labs/lab-01-traffic-light/README.md) (auto-graded ST); [car-factory simulator](../../interactive-tools/car-factory-simulator/index.html); Sprint 4 | Daily bank (ST/languages), flashcards Sprint 4 |
-| 7 · SFC sequences | ~4–5 h | Unit 6 | Car-factory simulator (SFC + ST); Labs 04–05; [capstone](../../sprints/07-capstone/README.md) | Daily bank (SFC), flashcards Sprint 4 |
+| 7 · SFC sequences (+ GRAPH) | ~5 h | Unit 6 | Car-factory simulator (SFC + ST); Labs 04–05; [capstone](../../sprints/07-capstone/README.md); GRAPH needs S7-1500 in PLCSIM | Daily bank (SFC/GRAPH), flashcards Sprint 4 + units section |
 | 8 · Analog & PID | ~4 h | Units 3, 6 | Lab 03 uses analog thresholds only. **No scaling/PID tool or lab yet** — worked numbers in the unit are the practice | Daily bank (analog/PID), flashcards units section |
 | 9 · Safety | ~4 h | Units 2, 7 | [Lab 06](../../challenge-labs/lab-06-emergency-stop/README.md) (standard-PLC coordination around a Cat 1 stop); Lab 05; [Workbook 06](../../workbooks/README.md) (FMEA); Sprint 6 | Daily bank (safety), flashcards Sprint 6 + units section |
 | 10 · TIA Portal | ~6–8 h | Units 2, 4, 6 (9 for force limits) | PLCSIM itself, with the unit's test script. **No separate tool or lab yet** | Daily bank (TIA/PLCSIM), flashcards units section |
 | 11 · Program structure & data | ~5–6 h | Units 2, 4, 6, 10 | PLCSIM with the unit's structured tank-and-pump test script. **No separate tool or lab yet** | Daily bank (structure/data), flashcards units section |
+| 12 · HMI, alarms & recipes | ~5–6 h | Units 10–11 | PLCSIM + HMI simulation with the unit's test script. **No separate tool or lab yet** | Daily bank (HMI/alarms), flashcards Unit 12 section |
+| 13 · PROFINET & industrial comms | ~5–6 h | Units 3, 10–12 | TIA Portal hardware configuration and commissioning checks in the unit. **No separate tool or lab yet** — real stations need hardware | Daily bank (PROFINET/comms), flashcards Unit 13 section |
 
 Reference shelf for all units: [glossary](../../reference/glossary.md),
 [Arabic–Danish–English glossary](../../reference/glossary-ar-da.md),

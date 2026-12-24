@@ -2,14 +2,14 @@
 title: Daily questions — answer key
 description: >-
   Answer key for the 122 daily PLC challenge questions, aligned to the
-  twelve self-contained units, with a short explanation for every answer.
+  thirteen self-contained units, with a short explanation for every answer.
 ---
 
 # Daily questions — answer key
 
-These answers match `reference/daily-questions.txt` question for question, in the same order and numbering: question 1 here is line 1 of the bank. Every question is aligned to the twelve self-contained units: topics the units do not teach (BCD/octal drills, shift registers, FMEA/RPN scoring, R_TRIG as a named block, simulating in CODESYS instead of PLCSIM) were replaced with questions on taught material, and the bank was rebalanced so Unit 10 (TIA Portal/PLCSIM) and Unit 5 (counters) are actually tested. Try the question first, then read the answer.
+These answers match `reference/daily-questions.txt` question for question, in the same order and numbering: question 1 here is line 1 of the bank. Every question is aligned to the thirteen self-contained units: topics the units do not teach (BCD/octal drills, shift registers, FMEA/RPN scoring, R_TRIG as a named block, simulating in CODESYS instead of PLCSIM) were replaced with questions on taught material, and the bank was rebalanced so Unit 10 (TIA Portal/PLCSIM) and Unit 5 (counters) are actually tested. Try the question first, then read the answer.
 
-Topic distribution after the Unit 12 rebalance of 2026-12-23 (122 questions, primary topic): safety 17, analog/PID 11, Structured Text/languages 12, ladder/FBD 11, basics/scan 10, I/O wiring 9, TIA Portal/PLCSIM 12, program structure/data (Unit 11) 10, HMI/alarms/recipes (Unit 12) 10, timers 9, counters 8, SFC 5 — approximate primary-topic counts summing to 124 because two questions span two units. Ten questions were replaced for Unit 12, keeping the earlier rebalances intact.
+Topic distribution after the Unit 13 rebalance of 2026-12-23 (122 questions, primary topic): safety 16, analog/PID 11, Structured Text/languages 11, ladder/FBD 9, basics/scan 9, I/O wiring 7, TIA Portal/PLCSIM 12, program structure/data (Unit 11) 10, HMI/alarms/recipes (Unit 12) 10, PROFINET/industrial comms (Unit 13) 8, timers 8, counters 7, SFC/GRAPH 6 — approximate primary-topic counts summing to 124 because two questions span two units. Ten questions were replaced for Unit 13 and GRAPH, keeping the earlier rebalances intact.
 
 !!! warning "Safety answers are study material"
     The safety and burner answers explain principles taught in [Safety with honest limits](safety-honest-limits.md) and the capstone. They do not qualify anyone to design, modify or validate a safety function or burner management system; that needs risk assessment, the applicable standards and qualified people.
@@ -100,9 +100,9 @@ Topic distribution after the Unit 12 rebalance of 2026-12-23 (122 questions, pri
 
 **Answer:** One rung gives start, stop and memory: START seals in through the motor's own contact, STOP breaks the seal. It is fail-safe with NC stop wiring and readable at a glance, which is why it appears everywhere.
 
-### 22. What does SFC stand for and how does it differ visually from ladder?
+### 22. In TIA Portal GRAPH, what is the sequencer built from, which CPU families can run it, and how does it relate to the SFC concept?
 
-**Answer:** SFC is Sequential Function Chart: boxes for steps, lines and bars for transitions, actions attached to steps. Ladder shows contact logic rung by rung; SFC shows where the sequence is and what moves it on.
+**Answer:** A GRAPH sequencer is a function block whose instance DB holds the sequence state (active steps, step times, mode and fault flags), called every scan by a calling block as a single instance. It runs on S7-1500 (and older S7-300/400), not on S7-1200 — the Units 10–12 tank project needs an S7-1500 in PLCSIM to practise GRAPH. Steps, transitions, branches and qualifier thinking are the SFC concept of Unit 7; GRAPH adds Siemens modes, interlock/supervision machinery and HMI diagnostics around them.
 
 ### 23. In TIA Portal, why give signals PLC tag names like `Tank_High_Level` instead of using absolute addresses like `%I0.3` everywhere in the program?
 
@@ -112,9 +112,9 @@ Topic distribution after the Unit 12 rebalance of 2026-12-23 (122 questions, pri
 
 **Answer:** PLCSIM is Siemens' simulated S7 CPU on your PC. Compile clean, start simulation, choose the PLCSIM PG/PC interface, review the load preview (target = simulator, not a real PLC), load, then start the module to RUN. It proves logic behaviour for tested inputs — not wiring, sensor behaviour or safety.
 
-### 25. What is the typical scan time of a small modern PLC, and what extends it?
+### 25. A PROFINET IO device has a MAC address, a device name (NameOfStation) and an IP address. Which one does the IO controller find it by, and who normally assigns the IP address?
 
-**Answer:** There is no fixed number: small programs often cycle in a few to a few tens of milliseconds, and the unit examples use 10 ms. Program size, communications, interrupts, diagnostics and online monitoring all extend it — measure the actual cycle time.
+**Answer:** By its device name, stored retentively in the device and assigned during commissioning (selected by MAC address, confirmed with flash-LED identify) or by the controller from configured topology. The MAC address identifies the hardware for naming; the IP address is normally assigned by the IO controller from the project at startup. A perfect IP plan with a wrong or missing name still gives a dark station.
 
 ### 26. Why do safety functions usually require dual-channel inputs?
 
@@ -198,9 +198,9 @@ Topic distribution after the Unit 12 rebalance of 2026-12-23 (122 questions, pri
 
 **Answer:** QU is the up output, TRUE when CV >= PV (full); QD is the down output, TRUE when CV <= 0 (empty). One CTUD tracks one quantity moving both ways, such as parts entering and leaving a buffer.
 
-### 46. A blink generator built from a self-resetting TON is not a watchdog. What is a real watchdog?
+### 46. An ET 200 station fails mid-process on an S7-1500 with no OB86 loaded. What does the CPU do, what do OB82 and OB86 each report, and what must the program therefore do?
 
-**Answer:** A real watchdog is firmware supervision of cycle time, configured in the CPU, that faults the PLC if a scan overruns. A self-resetting TON flasher is just application logic toggling a bit; if the program hangs, the flasher hangs with it and supervises nothing. Note the flasher also toggles every PT, so a full on-off period is about 2×PT.
+**Answer:** Generally the CPU logs the event and stays in RUN — the machine keeps running without that station's I/O. OB86 reports rack/station failure and return; OB82 reports module/channel diagnostic events where diagnostics are enabled. So the program must detect invalid data itself, drive the process to its designed state (substitute outputs, sequence to Fault, alarm naming the station) and restart deliberately. Loading an empty OB silences the messenger; it is not a reaction. (On S7-300/400 a missing OB could mean STOP.)
 
 ### 47. What does a retentive timer do across a power cycle, and when is that dangerous?
 
@@ -272,9 +272,9 @@ Topic distribution after the Unit 12 rebalance of 2026-12-23 (122 questions, pri
 
 **Answer:** Remove the force and verify removal — check the force table is empty and the CPU's force indication is clear, and confirm the output follows the logic again. A forgotten force leaves the plant looking normal while one signal is frozen by hand; that has caused real accidents.
 
-### 64. What is the difference between Siemens KOP, FUP, SCL, and GRAPH?
+### 64. In GRAPH, what is the difference between an interlock and a supervision on a step, and which one can halt advancement?
 
-**Answer:** KOP is ladder (Kontaktplan), FUP is function block diagram, SCL is Siemens' Structured Text, and GRAPH is Siemens' SFC. Same IEC ideas, Siemens names: LD, FBD, ST, SFC.
+**Answer:** An interlock is a condition guarding actions marked with the interlock link -(C)-: while it is false those actions are suspended, but the step stays active and its transition can still fire. A supervision is a condition that must not become true while the step is active (step time exceeded, high-high level); if it does, GRAPH raises a supervision error, halts advancement and requires acknowledgement. Neither is a safety function — both are standard program logic.
 
 ### 65. In TIA Portal, why do you put reusable logic in a function block with an instance DB instead of copying rungs?
 
@@ -288,9 +288,9 @@ Topic distribution after the Unit 12 rebalance of 2026-12-23 (122 questions, pri
 
 **Answer:** That is a programming error. Without OB121 (or local error handling in the block) an S7-1500 goes to STOP. With an empty OB121 loaded it stays in RUN after the faulty instruction, which is why loading one is a decision, not a habit. An S7-1200 has no OB121/OB122: the error is logged in the diagnostic buffer and the CPU stays in RUN. OB82/OB86 events are likewise ignored if not configured on both families.
 
-### 68. A machine stops intermittently with no fault on the HMI. What are your first three checks?
+### 68. The fill valve and level switches sit on a remote ET 200 station that dies mid-fill. What must happen to inputs, outputs, sequence and restart — and why is that still not a safety function?
 
-**Answer:** Check the diagnostic buffer and cycle-time/watchdog messages, look for active forces, and check the safety chain — EDM feedback, guard switches and dual-channel disagreement. Intermittent stops with a clean HMI are often safety or hardware, not sequence logic.
+**Answer:** Inputs from the dead station are invalid/substitute values and must not be read as 'level low, keep filling'; the program distrusts them via device-state/diagnostic evaluation. The fill-valve output falls to its substitute value (normally 0, closed; 'keep last value' needs written justification). The sequence leaves Fill for Fault, permissives drop, the alarm names the station, and restart is deliberate after return and acknowledgement. A standard CPU, station and network are not safety-rated, so overfill protection as a safety function needs safety-rated design; emergency stop stays category 0 or 1, never 2.
 
 ### 69. What does it mean when a safety relay's feedback loop (EDM) refuses to reset?
 
@@ -382,9 +382,9 @@ Topic distribution after the Unit 12 rebalance of 2026-12-23 (122 questions, pri
 
 ## Questions 91–122: Practice, analog faults, TIA Portal and safety limits
 
-### 91. A conveyor photoeye flickers at the edge of a box. How do you debounce it in logic without masking real jams?
+### 91. What does LLDP give a PROFINET system, and which preconditions make device replacement without a programming device work at 03:00?
 
-**Answer:** Require the signal to be stable for a short time before accepting a change — a small TON on the photoeye, or count only a clean rising edge with a minimum gap — sized well below real box spacing. Too long a delay masks genuine jams and close parts, so debounce the flicker, not the process; also fix alignment and sensing distance first.
+**Answer:** LLDP gives neighbour knowledge per port: which device is plugged into which port, shown in the topology view. Replacement without a programming device needs, arranged before the failure: configured port interconnections matching real cabling, the replacement option enabled, a spare of the correct type/firmware, plugged into exactly the configured position with the same modules. The controller then identifies it from its neighbours, assigns name, IP and parameters, and brings it into data exchange — after which inputs are proven and restart is still deliberate.
 
 ### 92. On a CTUD counter, CU and CD both receive rising edges in the same scan. What should you assume about CV, and how do you design so it does not matter?
 
@@ -398,9 +398,9 @@ Topic distribution after the Unit 12 rebalance of 2026-12-23 (122 questions, pri
 
 **Answer:** Device identity and link first: the station's PROFINET device name and IP address must match the project, and the cable/link must be healthy. A name or IP mismatch means you are not talking to the device you think you are; no program change fixes that. Then read the diagnostic buffer.
 
-### 95. A CTU counter is configured with PV = 0 and no pulses have arrived. Is Q TRUE or FALSE, and why does this trap beginners?
+### 95. What is IO-Link, what does an IODD file do, and why is IO-Link not a fieldbus replacement?
 
-**Answer:** Q is TRUE already: a CTU's Q means CV >= PV, and 0 >= 0. Beginners expect PV = 0 to mean 'count nothing, output off', but it means 'target already reached'. Always check the preset value before blaming wiring or edges.
+**Answer:** IO-Link (IEC 61131-9) is a point-to-point link between one smart sensor/actuator and one port of an IO-Link master, over an ordinary unshielded 3-wire cable up to 20 m, carrying the digital value plus parameters and diagnostics. The IODD is the manufacturer's XML device description imported into the configuration tool (archive the exact version). The master connects upward over PROFINET, so IO-Link is the last metre to the sensor, below the fieldbus — not a replacement for it.
 
 ### 96. A batch total in a global DB is written by two different blocks and an INT total wraps negative after a busy month. What two design rules were broken?
 
@@ -434,9 +434,9 @@ Topic distribution after the Unit 12 rebalance of 2026-12-23 (122 questions, pri
 
 **Answer:** Bumpless, deliberate transfer: outputs do not jump, a running motor does not restart by itself after a mode or power change, and only the selected source can command. Mode is PLC logic state shown on the HMI — not just which screen button is visible.
 
-### 104. A 24 VDC output drives a contactor coil directly and the card fails after a month. What component was missing?
+### 104. A Modbus TCP energy meter stops answering and its last values still look plausible on the HMI. What design rules prevent this trap, and what is Modbus's honest security limit?
 
-**Answer:** A flyback suppression device across the coil — a freewheeling diode for DC. Without it, switch-off voltage spikes erode or puncture the output transistor until the card fails.
+**Answer:** Write the register map down (register, type, scaling, byte/word order, 40001-style versus wire address), test reads before writes, and handle timeouts in the program: mark data stale/bad quality and alarm instead of displaying frozen values as truth. Classic Modbus TCP (port 502) and RTU have no authentication or encryption — anyone who can reach the device can read and write registers — so they belong inside a segmented machine network, never exposed beyond it, and never for safety.
 
 ### 105. A bypass (override) is needed for a faulty level switch. What four disciplines make it acceptable, and what must never be bypassed?
 
@@ -450,9 +450,9 @@ Topic distribution after the Unit 12 rebalance of 2026-12-23 (122 questions, pri
 
 **Answer:** Capability and generation: Basic = small machines, limited tags/screens/alarms, no scripting; Comfort = larger, VBScript, wider archiving; Unified = the successor platform (HTML5/SVG, JavaScript, parameter sets for recipes). Classic projects do not download unchanged to Unified — migration is a project, so check the exact panel before promising reuse.
 
-### 108. How do you build a toggle (push-on/push-off) from a momentary button without double-triggering?
+### 108. How do you expose PLC data to a plant historian over OPC UA honestly — interface, security and failure behaviour?
 
-**Answer:** Use a rising-edge (R_TRIG) from the button to toggle the output once per press: on the edge, Output := NOT Output. Without edge detection the toggle flips every scan while the button is held.
+**Answer:** Enable the CPU's OPC UA server (availability/licence by exact CPU/firmware; disabled by default) with a security policy — signing/encryption, application certificates, per-client users with least privilege — never security mode None with anonymous login. Expose a designed interface DB (values the outside may see, commands it may request, validated in the PLC), not whole program memory. The historian subscribes to named nodes; if it disappears, values go stale and no process decision may depend on it.
 
 ### 109. TIA Portal flags blocks as different in online/offline comparison. Give two causes and the safe next step for each.
 
@@ -486,9 +486,9 @@ Topic distribution after the Unit 12 rebalance of 2026-12-23 (122 questions, pri
 
 **Answer:** ELSE must catch every undefined state value and drive the machine to a known safe state (outputs off, fault step, alarm) instead of doing nothing. State variables get corrupted, edited online or left over from an old program; a CASE without a safe ELSE can freeze a sequence with outputs in their last state.
 
-### 117. A PLC program works on the bench but fails on site with longer cables. Name two electrical causes and one software cause.
+### 117. A contractor wants PUT/GET enabled so a PC tool can read any DB it needs, on one flat network with office PCs. What do you refuse, and what do you offer instead?
 
-**Answer:** Electrical: voltage drop on long 24 V runs dropping inputs below threshold, and noise induced from power cables routed with signal cables. Software: timing that assumed bench scan/filter times, or unscaled raw values that only misbehave at real ranges. Measure at the terminals before blaming logic.
+**Answer:** Refuse both: classic PUT/GET exposes absolute memory areas with no meaningful authentication and is blocked by default on S7-1200/S7-1500 for a reason, and a flat network lets every office PC reach PLC, HMI and unauthenticated devices. Offer OPC UA with security and a designed interface DB, machine/cell/office segmentation with a firewall, and controlled remote access (VPN/jump host). If a legacy partner truly needs PUT/GET, contain it in the machine segment with a dedicated interface DB, documented reason and removal plan.
 
 ### 118. What is the difference between a hardwired interlock and a programmed interlock in terms of failure behavior?
 

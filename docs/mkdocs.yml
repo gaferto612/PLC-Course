@@ -1,5 +1,5 @@
 site_name: PLC-FastTrack
-site_description: Twelve self-contained PLC units in English and Arabic (scan cycle to TIA Portal program structure and data), with simulators, labs, a 122-question bank and flashcards. No textbook needed; Bolton sprints are an optional companion.
+site_description: Thirteen self-contained PLC units in English and Arabic (scan cycle to HMI, PROFINET and industrial communications), with simulators, labs, a 122-question bank and flashcards. No textbook needed; Bolton sprints are an optional companion.
 site_url: https://gaferto612.github.io/PLC-Course/
 repo_url: https://github.com/gaferto612/PLC-Course
 repo_name: gaferto612/PLC-Course
@@ -142,8 +142,9 @@ nav:
       - "Unit 10 · TIA Portal hands-on (PLCSIM)": docs/units/tia-portal-hands-on.md
       - "Unit 11 · Program structure & data (OB/FC/FB/DB)": docs/units/program-structure-and-data.md
       - "Unit 12 · HMI, alarms, recipes & logging": docs/units/hmi-alarms-recipes.md
+      - "Unit 13 · PROFINET & industrial communications": docs/units/profinet-and-industrial-comms.md
       - Daily questions — answer key (122): docs/units/daily-questions-answer-key.md
-  - بالعربية — الدروس الاثنا عشر:
+  - بالعربية — الدروس الثلاثة عشر:
       - الصفحة العربية: docs/ar/index.md
       - "الدرس 1 · أساسيات PLC ودورة المسح": docs/ar/plc-basics-scan-cycle.md
       - "الدرس 2 · Ladder من الصفر": docs/ar/ladder-logic-from-zero.md
@@ -157,6 +158,7 @@ nav:
       - "الدرس 10 · TIA Portal عملياً مع PLCSIM": docs/ar/tia-portal-hands-on.md
       - "الدرس 11 · بنية البرنامج والبيانات في TIA Portal": docs/ar/program-structure-and-data.md
       - "الدرس 12 · HMI والإنذارات والوصفات وتسجيل البيانات": docs/ar/hmi-alarms-recipes.md
+      - "الدرس 13 · PROFINET والاتصالات الصناعية": docs/ar/profinet-and-industrial-comms.md
       - قاموس عربي–دنماركي–إنجليزي: reference/glossary-ar-da.md
       - Sprint 0 — التهيئة (اختياري): docs/ar/sprint-00.md
       - ورقة مرجعية Sprint 0: docs/ar/sprint-00-cheatsheet.md

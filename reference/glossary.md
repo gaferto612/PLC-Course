@@ -6,9 +6,9 @@ description: >-
 ---
 # Glossary
 
-> Vocabulary for the [twelve self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
+> Vocabulary for the [thirteen self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
 
-A working glossary for PLC-FastTrack: the vocabulary of the twelve self-contained units and the optional Bolton sprints.
+A working glossary for PLC-FastTrack: the vocabulary of the thirteen self-contained units and the optional Bolton sprints.
 
 ## A
 
@@ -194,7 +194,7 @@ A working glossary for PLC-FastTrack: the vocabulary of the twelve self-containe
 
 **Word** — 16-bit value. Double word = 32 bit.
 
-## Unit vocabulary (Units 4–11)
+## Unit vocabulary (Units 4–13)
 
 **Anti-windup** — PID feature that stops the integral term accumulating while the output is saturated, preventing a large overshoot when the process finally responds.
 
@@ -214,7 +214,7 @@ A working glossary for PLC-FastTrack: the vocabulary of the twelve self-containe
 
 **PLCSIM** — Siemens' simulated S7 CPU on a PC, used in TIA Portal to download and test a program without hardware. Proves logic behaviour for tested inputs; proves nothing about wiring or safety.
 
-**PROFINET** — Siemens industrial Ethernet connecting PLCs to distributed I/O and field devices; devices are identified by device name and IP address.
+**PROFINET** — Industrial Ethernet (PI, IEC 61158/61784) connecting an IO controller (PLC) to IO devices (distributed I/O, drives, field devices); the controller finds a device by its device name (NameOfStation), IP normally assigned from the project (Unit 13).
 
 **STO / SS1** — Drive safety functions: STO (safe torque off) removes torque immediately (Cat 0 behaviour); SS1 (safe stop 1) decelerates under control then removes torque (Cat 1). Emergency stop is Cat 0 or Cat 1, never Cat 2.
 
@@ -254,3 +254,16 @@ A working glossary for PLC-FastTrack: the vocabulary of the twelve self-containe
 | Alarm flood | More alarms than an operator can handle (>10 in 10 min, ISA-18.2 practice) |
 | Recipe / parameter set | A named set of setpoints downloaded as one record, staged and checked in the PLC |
 | Bypass (override) | Authorised, visible, alarmed, time-limited defeat of a non-safety signal; never for safety functions |
+
+| Device name (NameOfStation) | Unique PROFINET name stored in the device; controller finds the device by it, IP follows from project (Unit 13) |
+| IO controller / IO device | PROFINET roles: controller (PLC) owns configuration and cyclic I/O; device is the field station; supervisor commissions/diagnoses |
+| Topology / LLDP | Neighbour knowledge per port; configured port interconnections enable diagnostics and replacement without a programming device |
+| ET 200 / interface module | Distributed I/O station family; interface module (e.g. IM 155-6 PN) speaks PROFINET, I/O modules plug beside it |
+| GSDML / IODD | Vendor XML descriptions: GSDML for a PROFINET device, IODD for an IO-Link device; archive exact versions |
+| Substitute value | Configured output/input behaviour on device failure (normally outputs 0); invalid inputs must not be trusted as truth |
+| IO-Link | IEC 61131-9 point-to-point smart-sensor link, 3-wire, up to 20 m, master upward on PROFINET |
+| Modbus TCP / RTU | Client/server register polling (TCP 502 / RS485); no built-in authentication — segmented network only |
+| OPC UA | Named, subscribable data with certificates/users for systems above the PLC; designed interface DB, licence by CPU |
+| PUT/GET | Legacy S7 absolute-memory access, blocked by default, no meaningful authentication; keep closed or contained |
+| Network segmentation | Machine/cell/office networks separated by firewall/router, controlled remote access, least privilege |
+| GRAPH sequencer | Siemens SFC in TIA Portal as FB + instance DB (S7-1500, not S7-1200); interlock suspends actions, supervision halts for acknowledgement |

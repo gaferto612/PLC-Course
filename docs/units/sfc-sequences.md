@@ -4,7 +4,8 @@ description: >-
   A self-contained English unit on Sequential Function Chart from
   IEC 61131-3: steps, transitions, actions and their qualifiers, alternative
   and parallel divergence, a complete tank example, comparison with ST CASE,
-  and diagnosing a stuck sequence — no textbook, no GitHub account.
+  GRAPH in TIA Portal (steps, interlocks, supervision), and diagnosing a
+  stuck sequence — no textbook, no GitHub account.
 ---
 
 # SFC and Sequences
@@ -36,6 +37,9 @@ learning it.
    what gets hard there when branches run in parallel.
 6. Diagnose a stuck sequence: a transition that never becomes true, or an
    action left switched on after its step was left.
+7. Read a GRAPH sequencer in TIA Portal — steps, transitions, action
+   rows, interlock versus supervision, modes — and explain why it needs
+   an S7-1500, not the S7-1200 of Units 10–12.
 
 **Prerequisites in one line:** you know a `BOOL` is `TRUE` or `FALSE`, that a
 PLC runs in a repeating scan cycle, and that a `TON` timer delays switch-on —
@@ -393,6 +397,132 @@ With every vendor: transfer concepts, verify details — divergence priority,
 reset/resume after power loss, combined-qualifier edges — in its
 documentation.
 
+## GRAPH in TIA Portal: SFC as a Siemens sequencer
+
+The section above named GRAPH briefly. Because a Danish Siemens plant
+is where you are most likely to meet a sequencer, it earns a section
+of its own. **GRAPH is Siemens' SFC editor and runtime in TIA
+Portal**: you draw steps and transitions as in this unit, and the
+result is a function block (FB) whose instance DB holds the sequence
+state — active steps, step times, mode and fault flags. A calling
+block (usually OB1 or an FB called from it) calls the GRAPH FB every
+scan; the sequencer is called as a single instance with its own
+instance DB, not as a multi-instance inside another FB.
+
+One hard limit first, because it surprises everyone coming from
+Units 10–12: **GRAPH runs on S7-1500 (and older S7-300/400), not on
+S7-1200.** The tank project you built on an S7-1200 in PLCSIM cannot
+simply gain a GRAPH block; practising GRAPH means an S7-1500 CPU in
+the project (PLCSIM can simulate one) and a TIA Portal edition that
+includes GRAPH — check your STEP 7 edition before planning around
+it. The concepts, however, are exactly this unit's concepts, which is
+why GRAPH lives here and not in a unit of its own.
+
+### Steps, transitions and actions in the editor
+
+A GRAPH sequence is built in the sequence view from structure
+elements: step-and-transition, alternative branch, simultaneous
+(parallel) branch, branch closing, jump and sequence end. Steps and
+transitions carry numbers (`S1`, `T1`, …) and can be named — name
+them (`S3_Fill`, `T3_Level_High`), because the number alone tells the
+night operator nothing. One step is the initial step, active after
+initialisation (`INIT_SQ`); `OFF_SQ` switches the sequence off. The
+same drawing rules as SFC apply: step, transition, step; single line
+for alternative choice, double line for parallel branches that wait
+for each other at convergence.
+
+Inside a step (single-step view) three things live:
+
+- **Actions** — a table, one row per action, with columns for the
+  interlock link, the event, the identifier and the operand. The
+  identifiers echo the qualifiers you know: `N` (on while the step
+  is active), `S` (set, stays on), `R` (reset), `D` (delayed),
+  `L` (time-limited), plus GRAPH extras such as `CALL` for calling a
+  block. Events refine *when*: on step entry, on step exit, on an
+  interlock or supervision edge, and so on. Read an action row
+  literally, column by column — most GRAPH mysteries are one letter
+  in the identifier column.
+- **Interlock** — a condition, written in Ladder/FBD, that guards the
+  actions marked with the interlock link `-(C)-`. If the interlock
+  condition is false, those actions are not executed, but the step
+  stays active and its transition can still fire. Example: in step
+  Fill, the fill valve action carries `-(C)-` with interlock
+  `NOT Level_HighHigh AND Outlet_Valve_Closed` — the step is still
+  "filling", the valve is held shut while the condition is violated.
+- **Supervision** — a condition that must *not* become true while the
+  step is active. If it does, GRAPH raises a supervision error: the
+  sequence stops advancing, the fault is flagged for the HMI, and an
+  acknowledgement is required before it continues. Classic
+  supervisions: step time exceeded, level high-high during Fill,
+  pump feedback missing after a start action.
+
+Interlock versus supervision is the distinction to keep: an
+**interlock suspends actions** inside a living step; a
+**supervision declares the step faulty** and halts progress until a
+human acknowledges. Neither is a safety function. A GRAPH interlock
+is standard program logic in a standard CPU — the word "interlock"
+here must never be confused with a safety interlock, and the
+emergency stop remains hardwired, safety-rated hardware at category
+0 or 1, never category 2, exactly as in the safety unit.
+
+GRAPH also provides **permanent pre- and post-instructions**:
+Ladder/FBD networks that run every call, before and after the active
+steps' actions, whether or not any step is active. They are the home
+for things that must always be true — output combining, alarm bits,
+mode handling — and a classic hiding place when an output behaves as
+if a second writer exists, because it does.
+
+### Modes and the operator interface
+
+A GRAPH FB exposes a ready-made control interface: automatic mode,
+manual mode, single-step (tap) mode for commissioning, initialising
+and switching off the sequence, acknowledging supervision errors, and
+enabling/disabling interlocks and supervisions for test purposes.
+That interface is a gift and a trap. Manual and single-step modes
+exist for commissioning with the plant in a safe state; disabling
+interlocks or supervisions in test settings makes those conditions
+*ignored*, not merely hidden. A sequence left in manual mode, or
+with supervisions disabled after a test, is a production incident
+waiting for a date. The HMI faceplate for a sequencer should show
+mode, active step name, step time and fault state as prominently as
+the start button — Unit 12's alarm discipline applies to sequences
+too.
+
+### The tank in GRAPH, and diagnosing a stuck sequencer
+
+The unit's tank maps directly: `S1_Idle` (initial) —transition
+`Start AND Level_Low`→ `S2_Fill` (fill valve `N` with interlock
+`NOT Level_HighHigh`; supervision: step time over ten minutes or
+high-high) —transition `Level_High`→ parallel branches
+`S3_Heat` / `S4_Stir` with their own completion transitions, waiting
+steps, parallel convergence —transition both complete→ `S5_Drain`
+(drain valve `N`, batch counter once on entry) —transition
+`Level_Low`→ jump back to `S1_Idle`. Every output is `N`, so leaving
+a step switches it off; the only stored things are alarms, each with
+an explicit reset route.
+
+When a GRAPH sequence "will not advance", diagnose in this order:
+(1) Which step is actually active, and for how long (step flag and
+step time online)? (2) Is a supervision error pending and
+unacknowledged — the sequence is halted by design, not stuck?
+(3) Is the sequencer in automatic mode, or left in manual/single-step
+after testing? (4) Read the outgoing transition literally and check
+each operand's live value, as in the SFC diagnosis section.
+(5) If the step is active but an action does nothing, check its
+interlock condition and the `-(C)-` link, then permanent instructions
+and other writers. Notice that an interlock alone never explains a
+step that will not advance — it suspends actions, not transitions —
+while a supervision error explains it completely. That one sentence
+separates two faults that look identical from the control room.
+
+Versus the SFC concept unit: steps, transitions, branches and
+qualifier thinking transfer one-to-one; GRAPH adds the Siemens
+runtime around them (modes, interlock/supervision machinery, the FB
+interface, HMI diagnostics) and does not transfer literally to
+CODESYS or another vendor. Learn the concept here, the editor in
+TIA Portal, and verify every platform detail in its documentation —
+including which CPU family can run it at all.
+
 ## The same sequence in ST `CASE`: a fair comparison
 
 The ST unit built fill–mix–drain on one `State` variable, cleanly, because
@@ -599,11 +729,14 @@ through draining, off at Idle.
     mixing, `R` in Idle — checking fault/stop routes also switch it off, or
     any route bypassing the `R` step leaves it lit.
 
-### Exercise 4 — Diagnosing a stall
+### Exercise 4 — Diagnosing a stall (and a GRAPH halt)
 
 The tank sequence has stood for an hour; the operator says "it won't drain."
 On screen, Heat_OK and Stir are lit. Where is the fault, most likely, and what
-are your checks in order?
+are your checks in order? Then the GRAPH version: step `S2_Fill` is active,
+its outgoing transition is already true, yet the sequence does not advance
+and the fill valve is shut. Name two different GRAPH causes that fit, and
+the check that separates them.
 
 ??? success "Solution"
     It has not reached Drain at all; it waits at parallel convergence for the
@@ -614,6 +747,16 @@ are your checks in order?
     time `.T` against the usual ten minutes? Any forced value freezing a
     signal? Report to the operator: draining is fine; the wait is in mixing,
     cause such-and-such. Two lit steps here are healthy by design.
+
+    GRAPH version: a pending, unacknowledged supervision error halts
+    advancement even with a true transition — check the fault flags
+    and acknowledge only after finding the cause. The shut valve with
+    an active step points at the interlock: the action carries `-(C)-`
+    and its condition (for example `Level_HighHigh`) is false, so the
+    action is suspended while the step lives. Manual/single-step mode
+    left over from testing is the third suspect. Separating check:
+    supervision error pending? mode automatic? interlock condition
+    true? — in that order. An interlock alone never stops advancement.
 
 ### Exercise 5 — From ST to SFC
 
@@ -630,12 +773,13 @@ become flag chaos. Explain what changes in SFC and what does not.
     decisions like holding temperature while waiting. SFC organises shape,
     parallelism, and visual diagnosis; it does not design the process for you.
 
-### Exercise 6 — Timeout for Fill
+### Exercise 6 — Timeout for Fill (SFC and GRAPH supervision)
 
 Add a fill timeout to the tank example: Fill active over ten minutes without
 `Level_High` raises an alarm and moves to a Fault step that drives nothing
 and awaits operator reset. Describe the drawing and elements; no full code
-needed.
+needed. Then say how the same protection is expressed as a GRAPH
+supervision, and what changes for the operator.
 
 ??? success "Solution"
     Give Fill a second outgoing transition, making its exit an alternative
@@ -649,6 +793,16 @@ needed.
     two exit conditions are practically exclusive: reaching level before the
     timeout leaves the step and resets its time. Rule: every step awaiting an
     outside event gets a timeout exit, or its wait may be forever.
+
+    In GRAPH the timeout becomes a supervision on `S2_Fill` (step time
+    over the limit, or high-high level): GRAPH raises a supervision
+    error, halts advancement, flags the fault for the HMI and waits
+    for acknowledgement instead of jumping to a Fault step you drew.
+    The valve still closes because its action is `N` plus interlock.
+    Operator difference: acknowledgement after diagnosis replaces the
+    reset transition — and disabling supervisions in test settings
+    would silently remove the protection, so test settings are
+    restored and recorded after commissioning.
 
 ## Quick self-check
 
@@ -688,6 +842,7 @@ needed.
 | Parallel divergence | Double line, shared transition | All branches active together — SFC's core |
 | Alternative convergence | Single line | Any arriving path continues |
 | Parallel convergence | Double line | Awaits all branches, then shared condition |
+| GRAPH (TIA Portal) | SFC as FB + instance DB, S7-1500 | Modes, interlock suspends actions, supervision halts + acknowledgement |
 
 ## Glossary
 
@@ -713,6 +868,8 @@ needed.
 | stuck sequence | fastlåst sekvens | تسلسل عالق |
 | timeout | tidsudløb / timeout | مهلة |
 | scan cycle | scancyklus (duration: cyklustid) | دورة مسح |
+| sequencer (GRAPH) | sekvensblok (GRAPH) | مُسلسِل |
+| initialisation / acknowledge | initialisering / kvittere | تهيئة / إقرار |
 
 ## Optional further reading
 
