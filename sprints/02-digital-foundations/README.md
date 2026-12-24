@@ -7,7 +7,7 @@ description: >-
 ---
 # Sprint 2 — Digital Foundations & Number Systems
 
-> **Self-contained units:** no unit teaches number systems in depth yet — this sprint remains the place for binary/hex and legacy octal/BCD literacy. Start from the [ten units](../../docs/units/index.md) for the main path; this sprint is the optional Bolton companion.
+> **Self-contained units:** no unit teaches number systems in depth yet — this sprint remains the place for binary/hex and legacy octal/BCD literacy. Start from the [fifteen units](../../docs/units/index.md) for the main path; this sprint is the optional Bolton companion.
 
 > **Bolton chapters:** 3–4
 > **Time budget:** 5–7 hours

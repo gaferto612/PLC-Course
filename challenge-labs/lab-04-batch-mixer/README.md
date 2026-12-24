@@ -6,7 +6,7 @@ description: >-
 ---
 # Lab 04 — Batch Mixer (SFC)
 
-> **Supports:** [Unit 7 · SFC sequences](../../docs/units/sfc-sequences.md) and [Unit 6 · Structured Text](../../docs/units/structured-text-from-zero.md) — recipe steps. The ten units are the main path; this lab is practice for them.
+> **Supports:** [Unit 7 · SFC sequences](../../docs/units/sfc-sequences.md) and [Unit 6 · Structured Text](../../docs/units/structured-text-from-zero.md) — recipe steps. The fifteen units are the main path; this lab is practice for them.
 
 > **Sprint:** 5 — Timers, Counters, Registers (with SFC concepts from Sprint 4)
 > **Time:** ~2 hours

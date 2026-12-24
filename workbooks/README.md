@@ -10,7 +10,7 @@ description: >-
 Six Jupyter notebooks exist in this folder as **templates**: each has
 starter cells, worked fragments and exercises for you to complete — they do
 not contain full solutions, and writing the missing parts yourself is the
-learning. They support the [ten self-contained units](../docs/units/index.md)
+learning. They support the [fifteen self-contained units](../docs/units/index.md)
 (main path) and the optional Bolton sprints:
 
 - `01-io-mapping.ipynb` — classify 10 real-world devices as discrete/analog and PNP/NPN (supports [Unit 3 · I/O wiring](../docs/units/io-wiring-in-practice.md))
