@@ -19,7 +19,7 @@ plant: the remote I/O station by the tank, the sensor that reports more
 than on/off, the meter that speaks Modbus, and the system above the PLC
 that wants data over OPC UA.
 
-Arabic version: [../ar/profinet-and-industrial-comms.md](../ar/profinet-and-industrial-comms.md).
+Arabic version: [PROFINET والاتصالات الصناعية](../ar/profinet-and-industrial-comms.md).
 Companions: [I/O wiring in practice](io-wiring-in-practice.md),
 [Program structure and data](program-structure-and-data.md),
 [HMI, alarms, recipes and data logging](hmi-alarms-recipes.md),
@@ -760,4 +760,4 @@ The following is optional:
 Next: draw the network of a line you know — names, addresses,
 topology, failure reactions — on one page, and mark every place the
 drawing is a guess. That page is the beginning of maintainable
-communication. Arabic: [../ar/profinet-and-industrial-comms.md](../ar/profinet-and-industrial-comms.md).
+communication. Arabic: [PROFINET والاتصالات الصناعية](../ar/profinet-and-industrial-comms.md).

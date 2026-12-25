@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://gaferto612.github.io/PLC-Course/sitemap.xml

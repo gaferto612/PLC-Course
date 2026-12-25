@@ -23,7 +23,7 @@ you can read without opening anything you should not, and
 documentation the next technician — in Denmark, often in Danish —
 can work from at 03:00.
 
-Arabic version: [../ar/professional-practice.md](../ar/professional-practice.md).
+Arabic version: [الممارسة المهنية](../ar/professional-practice.md).
 Companions: [TIA Portal hands-on](tia-portal-hands-on.md),
 [Program structure and data](program-structure-and-data.md),
 [PROFINET and industrial communications](profinet-and-industrial-comms.md),

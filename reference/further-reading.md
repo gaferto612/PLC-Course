@@ -27,7 +27,7 @@ anything that could not be verified was removed rather than repeated.
 
 | Standard | Topic |
 |----------|-------|
-| IEC 61131-3 | PLC programming languages (LD, FBD, ST, SFC; IL deprecated in 2013 and removed in the 2025 edition) |
+| IEC 61131-3 | PLC programming languages (LD, FBD, ST, plus SFC structural elements; IL deprecated in 2013 and removed in the 2025 edition) |
 | IEC 60204-1 | Safety of machinery — electrical equipment of machines |
 | IEC 62061 | Functional safety of machinery control systems (SIL) |
 | ISO 13849-1/2 | Safety-related parts of control systems (PL, validation) |

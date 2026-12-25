@@ -18,7 +18,7 @@ stand on: understand how a PLC thinks — when it sees inputs, when it runs
 logic, and when outputs actually change — and half the "strange faults" that
 baffle beginners will never surprise you.
 
-Arabic version: [../ar/plc-basics-scan-cycle.md](../ar/plc-basics-scan-cycle.md).
+Arabic version: [أساسيات PLC ودورة المسح](../ar/plc-basics-scan-cycle.md).
 Companions: [Timers TON, TOF and TP](timers-ton-tof-tp.md) and
 [Counters CTU, CTD and CTUD](counters-ctu-ctd-ctud.md).
 
@@ -634,4 +634,4 @@ Optional only:
   the scan cycle — extra theory for anyone who already owns the book; this
   unit does not depend on it at any point.
 
-Next: [Timers TON, TOF and TP](timers-ton-tof-tp.md), [Counters CTU, CTD and CTUD](counters-ctu-ctd-ctud.md). Arabic: [../ar/plc-basics-scan-cycle.md](../ar/plc-basics-scan-cycle.md).
+Next: [Timers TON, TOF and TP](timers-ton-tof-tp.md), [Counters CTU, CTD and CTUD](counters-ctu-ctd-ctud.md). Arabic: [أساسيات PLC ودورة المسح](../ar/plc-basics-scan-cycle.md).

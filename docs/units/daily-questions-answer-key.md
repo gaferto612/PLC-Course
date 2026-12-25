@@ -9,10 +9,10 @@ description: >-
 
 These answers match `reference/daily-questions.txt` question for question, in the same order and numbering: question 1 here is line 1 of the bank. Every question is aligned to the fifteen self-contained units: topics the units do not teach (BCD/octal drills, shift registers, FMEA/RPN scoring, R_TRIG as a named block, simulating in CODESYS instead of PLCSIM) were replaced with questions on taught material, and the bank was rebalanced so Unit 10 (TIA Portal/PLCSIM) and Unit 5 (counters) are actually tested. Try the question first, then read the answer.
 
-Topic distribution after the Unit 15 rebalance of 2026-12-24 (122 questions, primary topic): safety 16, analog/PID including PID_Compact 13, Structured Text/languages 10, ladder/FBD 6, basics/scan 8, I/O wiring 6, TIA Portal/PLCSIM 12, program structure/data (Unit 11) 10, HMI/alarms/recipes (Unit 12) 10, PROFINET/industrial comms (Unit 13) 8, motors/drives/sensors (Unit 14) 10, professional practice (Unit 15) 8, timers 6, counters 6, SFC/GRAPH 5 — approximate primary-topic counts; some questions span two units. Ten questions were replaced for Unit 15 and PID_Compact, keeping the earlier rebalances intact.
+Topic coverage after the Unit 15 rebalance of 2026-12-24 (122 questions; a question spanning two units counts under both topics, so the coverage counts below sum to 134, not 122): safety 16, analog/PID including PID_Compact 13, Structured Text/languages 10, ladder/FBD 6, basics/scan 8, I/O wiring 6, TIA Portal/PLCSIM 12, program structure/data (Unit 11) 10, HMI/alarms/recipes (Unit 12) 10, PROFINET/industrial comms (Unit 13) 8, motors/drives/sensors (Unit 14) 10, professional practice (Unit 15) 8, timers 6, counters 6, SFC/GRAPH 5 — approximate coverage counts, not a primary-topic partition of the 122. Ten questions were replaced for Unit 15 and PID_Compact, keeping the earlier rebalances intact.
 
 !!! warning "Safety answers are study material"
-    The safety and burner answers explain principles taught in [Safety with honest limits](safety-honest-limits.md) and the capstone. They do not qualify anyone to design, modify or validate a safety function or burner management system; that needs risk assessment, the applicable standards and qualified people.
+    The safety answers explain principles taught in [Safety with honest limits](safety-honest-limits.md). They do not qualify anyone to design, modify or validate a safety function; that needs risk assessment, the applicable standards and qualified people.
 
 ## Questions 1–30: Scan cycle, I/O and first principles
 
@@ -50,7 +50,9 @@ Topic distribution after the Unit 15 rebalance of 2026-12-24 (122 questions, pri
 
 ### 9. IEC 61131-3 once listed five languages. Which four remain current (LD, FBD, ST, SFC), what happened to IL, and which language is best suited for batch sequences?
 
-**Answer:** The four current languages are LD, FBD, ST and SFC; IL was deprecated in the 2013 third edition and removed in IEC 61131-3:2025. SFC is best for batch sequences because steps, transitions and parallel branches are drawn explicitly instead of hidden in flags.
+**Answer:** The four current languages are LD, FBD, ST and SFC[^sfc-languages]; IL was deprecated in the 2013 third edition and removed in IEC 61131-3:2025. SFC is best for batch sequences because steps, transitions and parallel branches are drawn explicitly instead of hidden in flags.
+
+[^sfc-languages]: Strictly, IEC 61131-3:2025 defines three programming languages — LD, FBD and ST — plus SFC structural elements for organising sequences; “four languages” is the common shorthand.
 
 ### 10. What is "scan time" and why does a fast input pulse risk being missed?
 

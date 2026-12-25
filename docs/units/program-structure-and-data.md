@@ -19,7 +19,7 @@ built from many blocks that call each other, with data in named
 places. This unit teaches that structure, so a real project tree
 stops looking like a wall of abbreviations.
 
-Arabic version: [../ar/program-structure-and-data.md](../ar/program-structure-and-data.md).
+Arabic version: [بنية البرنامج والبيانات في TIA Portal](../ar/program-structure-and-data.md).
 Companions: [TIA Portal hands-on](tia-portal-hands-on.md),
 [Ladder logic from zero](ladder-logic-from-zero.md),
 [Structured Text from zero](structured-text-from-zero.md) and
@@ -768,4 +768,4 @@ The following is optional:
 Next: rebuild the mini-project from a blank project without looking,
 then add a third pump by array and loop. Simulation is not hardware,
 and structure is not safety — but you can now read how a real program
-is put together. Arabic: [../ar/program-structure-and-data.md](../ar/program-structure-and-data.md).
+is put together. Arabic: [بنية البرنامج والبيانات في TIA Portal](../ar/program-structure-and-data.md).

@@ -240,7 +240,7 @@ flowchart LR
     U13 --> U14[Unit 14<br/>Motors & drives]
     U14 --> U15[Unit 15<br/>Professional practice]
 
-    classDef unit fill:#ede9fe,stroke:#7c3aed,stroke-width:1.5px,color:#1f2937;
+    classDef unit fill:#fef3c7,stroke:#1e3a8a,stroke-width:1.5px,color:#0f172a;
     class U1,U2,U3,U4,U5,U6,U7,U8,U9,U10,U11,U12,U13,U14,U15 unit;
 ```
 

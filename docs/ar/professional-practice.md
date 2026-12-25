@@ -23,7 +23,7 @@ description: >-
 الفني التالي — في الدنمارك، وغالباً بالدنماركية — العمل منه في
 الثالثة فجراً.
 
-النسخة الإنجليزية: [../units/professional-practice.md](../units/professional-practice.md).
+النسخة الإنجليزية: [Professional practice](../units/professional-practice.md).
 دروس مرافقة: [TIA Portal عملياً](tia-portal-hands-on.md)،
 [بنية البرنامج والبيانات](program-structure-and-data.md)،
 [PROFINET والاتصالات الصناعية](profinet-and-industrial-comms.md)،

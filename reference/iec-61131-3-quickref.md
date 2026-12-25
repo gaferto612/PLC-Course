@@ -13,7 +13,7 @@ A handy one-page cheat sheet for the standard.
 
 ## The Four Current Languages
 
-IEC 61131-3:2025 (fourth edition) defines **four** programming languages:
+IEC 61131-3:2025 (fourth edition) defines **four** programming languages[^sfc-languages]:
 
 | Language | Acronym | Style | Typical use |
 |----------|---------|-------|-------------|
@@ -23,6 +23,8 @@ IEC 61131-3:2025 (fourth edition) defines **four** programming languages:
 | Sequential Function Chart | SFC | Graphical (steps) | Sequences, batch, recipes |
 
 **Historical fifth language:** Instruction List (IL), textual/low-level, was deprecated in the 2013 third edition and **removed in the 2025 fourth edition**. Read IL/AWL/STL only for legacy maintenance; write new code in ST (or LD/FBD/SFC as appropriate).
+
+[^sfc-languages]: Strictly, IEC 61131-3:2025 defines three programming languages — LD, FBD and ST — plus SFC structural elements for organising sequences; “four languages” is the common shorthand.
 
 ## Data Types
 

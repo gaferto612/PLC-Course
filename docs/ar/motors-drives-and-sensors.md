@@ -20,7 +20,7 @@ CPU والشاشة أمام المشغّل والشبكة إلى المنشأة.
 والتدفق والموضع والحرارة. أغلب «أعطال PLC» في غرفة التحكم هي عند
 الفحص محرك لا يبدأ، أو محوّل تردد فصل، أو حساس يكذب بأدب.
 
-النسخة الإنجليزية: [../units/motors-drives-and-sensors.md](../units/motors-drives-and-sensors.md).
+النسخة الإنجليزية: [Motors, drives and sensors](../units/motors-drives-and-sensors.md).
 دروس مرافقة: [توصيل I/O عملياً](io-wiring-in-practice.md)،
 [القياس التناظري وأساسيات PID](analog-scaling-pid-basics.md)،
 [بنية البرنامج والبيانات](program-structure-and-data.md)،
@@ -756,6 +756,6 @@ PROFINET (منحدر فئة 2 إلى سكون، قدرة باقية)، وأطر�
 وتأكيد محوّل أو كونتاكتور وكل حساس يبلّغ عنها — واكتب الصفحة
 الواحدة التي يحتاجها مشغّل غرفة تحكم في الثالثة فجراً. علّم كل قيمة
 لم تستطع التحقق منها. النسخة الإنجليزية:
-[../units/motors-drives-and-sensors.md](../units/motors-drives-and-sensors.md).
+[Motors, drives and sensors](../units/motors-drives-and-sensors.md).
 
 </div>

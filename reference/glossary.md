@@ -86,7 +86,7 @@ A working glossary for PLC-FastTrack: the vocabulary of the fifteen self-contain
 
 **IEC 61131-3** — International standard for PLC programming languages.
 
-**IL** — Instruction List; assembly-like historical IEC 61131-3 language. Deprecated in the 2013 third edition and removed in IEC 61131-3:2025 (fourth edition), leaving four current languages (LD, FBD, ST, SFC).
+**IL** — Instruction List; assembly-like historical IEC 61131-3 language. Deprecated in the 2013 third edition and removed in IEC 61131-3:2025 (fourth edition), leaving four current languages (LD, FBD, ST, SFC) (strictly, IEC 61131-3:2025 defines three programming languages — LD, FBD and ST — plus SFC structural elements for organising sequences; “four languages” is the common shorthand).
 
 **Image table (input/output)** — RAM copy of physical I/O states updated each scan.
 
@@ -194,7 +194,7 @@ A working glossary for PLC-FastTrack: the vocabulary of the fifteen self-contain
 
 **Word** — 16-bit value. Double word = 32 bit.
 
-## Unit vocabulary (Units 4–15)
+## Unit vocabulary (Units 1–15)
 
 **Anti-windup** — PID feature that stops the integral term accumulating while the output is saturated, preventing a large overshoot when the process finally responds.
 

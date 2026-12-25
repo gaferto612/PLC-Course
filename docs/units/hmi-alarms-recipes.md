@@ -20,7 +20,7 @@ the part a human touches — the *betjeningspanel* (operator panel) —
 and the alarms, recipes and logs behind it, so a screen stops looking
 like decoration and starts reading as a contract with the PLC.
 
-Arabic version: [../ar/hmi-alarms-recipes.md](../ar/hmi-alarms-recipes.md).
+Arabic version: [HMI والإنذارات والوصفات وتسجيل البيانات](../ar/hmi-alarms-recipes.md).
 Companions: [Program structure and data](program-structure-and-data.md),
 [TIA Portal hands-on](tia-portal-hands-on.md),
 [Analog scaling and PID basics](analog-scaling-pid-basics.md) and
@@ -720,4 +720,4 @@ Next: rebuild the mini-project screens from a blank HMI without
 looking, then add a third pump by faceplate instance and array data.
 Simulation is not hardware, and a screen is not safety — but you can
 now build and judge the operator's side of the plant.
-Arabic: [../ar/hmi-alarms-recipes.md](../ar/hmi-alarms-recipes.md).
+Arabic: [HMI والإنذارات والوصفات وتسجيل البيانات](../ar/hmi-alarms-recipes.md).

@@ -452,7 +452,7 @@ logic as boxes joined by wires: inputs enter a box on the left, the
 box does its job, results leave on the right and travel along wires
 to the next box. If you can read a rung aloud, you can read FBD — the
 sentence is identical, only the drawing changed. FBD is one of the
-current IEC 61131-3 languages (LD, FBD, ST, SFC), and in Danish
+current IEC 61131-3 languages (LD, FBD, ST, SFC) (strictly, IEC 61131-3:2025 defines three programming languages — LD, FBD and ST — plus SFC structural elements for organising sequences; “four languages” is the common shorthand), and in Danish
 documentation you will meet it as *funktionsblokdiagram*.
 
 The basic boxes are the logic gates you already know. An **AND box**
@@ -787,7 +787,7 @@ Answer without looking back, then compare with the answers below.
 | emergency stop | nødstop | إيقاف طارئ |
 | motor | motor | محرك |
 | contactor | kontaktor | كونتاكتور |
-| relay | relæ | ريليه |
+| relay | relæ | مرحّل |
 | truth table | sandhedstabel | جدول حقيقة |
 | rising edge | stigende flanke | حافة صاعدة |
 | falling edge | faldende flanke | حافة هابطة |

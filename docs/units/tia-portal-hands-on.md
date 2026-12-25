@@ -20,7 +20,7 @@ you are, or pretend to make you, a PLC expert. You will build one small
 project, run it in simulation, watch it, break it, read the errors and
 fix it. No real machine is touched.
 
-Arabic version: [../ar/tia-portal-hands-on.md](../ar/tia-portal-hands-on.md). Companions: [PLC basics and the scan cycle](plc-basics-scan-cycle.md), [Ladder logic from zero](ladder-logic-from-zero.md) and [Timers TON, TOF and TP](timers-ton-tof-tp.md).
+Arabic version: [TIA Portal عملياً مع PLCSIM](../ar/tia-portal-hands-on.md). Companions: [PLC basics and the scan cycle](plc-basics-scan-cycle.md), [Ladder logic from zero](ladder-logic-from-zero.md) and [Timers TON, TOF and TP](timers-ton-tof-tp.md).
 
 ## What you will be able to do after this unit
 
@@ -698,4 +698,4 @@ The following is optional:
 Next: repeat the mini-project from a blank project without looking, then
 continue to [Program structure and data in TIA Portal](program-structure-and-data.md),
 which restructures this tank-and-pump program into FB, global DB and UDT
-form. Arabic: [../ar/tia-portal-hands-on.md](../ar/tia-portal-hands-on.md).
+form. Arabic: [TIA Portal عملياً مع PLCSIM](../ar/tia-portal-hands-on.md).

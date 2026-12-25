@@ -86,7 +86,7 @@ Give yourself 1 point per question. Half-credit is fine for partial answers.
 9. 0 (always false — the law of contradiction)
 10. Conducts (passes power flow) when its associated bit is 0
 11. AND
-12. Historically: Ladder Diagram (LD), Function Block Diagram (FBD), Instruction List (IL), Structured Text (ST), Sequential Function Chart (SFC). IL was deprecated in 2013 (third edition) and removed in IEC 61131-3:2025 (fourth edition), leaving four current languages: LD, FBD, ST and SFC.
+12. Historically: Ladder Diagram (LD), Function Block Diagram (FBD), Instruction List (IL), Structured Text (ST), Sequential Function Chart (SFC). IL was deprecated in 2013 (third edition) and removed in IEC 61131-3:2025 (fourth edition), leaving four current languages: LD, FBD, ST and SFC (strictly, IEC 61131-3:2025 defines three programming languages — LD, FBD and ST — plus SFC structural elements for organising sequences; “four languages” is the common shorthand).
 13. SFC (Sequential Function Chart)
 14. Writing to the same output coil from two different rungs — the last rung wins, making behavior depend on rung order
 15. TON = on-delay timer (delays activation); TOF = off-delay timer (delays deactivation)

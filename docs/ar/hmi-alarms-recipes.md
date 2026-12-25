@@ -17,7 +17,7 @@ description: >-
 
 هذا درس مكتمل بذاته، وهو الدرس الثاني عشر في السلسلة العربية، ومكتوب لمن يعيد التعلّم: لا تحتاج كتاباً، ولا يدّعي أن يجعلك خبير PLC أو مصمم شاشات محترفاً. في الدرس السابق بنيت برنامجاً مهيكلاً: كتل OB وFC وFB، وقاعدة بيانات عامة DB فيها سجلات `Motor_UDT` و`Tank_UDT`، واختبرته في PLCSIM (محاكي Siemens لوحدة PLC). لكن المشغّل ينظر إلى شاشة لا جدول مراقبة: مستوى وحالة مضخة وإنذار وزر بدء وقيمة مستهدفة. تلك هي HMI، وهذا الدرس يعلّم بناءها وكلامها مع PLC وحدودها.
 
-النسخة الإنجليزية: [../units/hmi-alarms-recipes.md](../units/hmi-alarms-recipes.md). دروس مرافقة: [بنية البرنامج والبيانات](program-structure-and-data.md)، و[TIA Portal عملياً](tia-portal-hands-on.md)، و[Ladder من الصفر](ladder-logic-from-zero.md)، و[Structured Text من الصفر](structured-text-from-zero.md).
+النسخة الإنجليزية: [HMI, alarms, recipes & logging](../units/hmi-alarms-recipes.md). دروس مرافقة: [بنية البرنامج والبيانات](program-structure-and-data.md)، و[TIA Portal عملياً](tia-portal-hands-on.md)، و[Ladder من الصفر](ladder-logic-from-zero.md)، و[Structured Text من الصفر](structured-text-from-zero.md).
 
 حقائق Siemens في هذا الدرس (إصدارات WinCC، أجيال اللوحات، إمكانات الإنذارات والوصفات والتسجيل) تحققت من وثائق Siemens وإعلاناتها حتى كانون الأول 2026، في السياق نفسه: **TIA Portal V21** مع **WinCC V21** و**STEP 7** لعائلتي S7-1200 وS7-1500. أسماء القوائم قد تختلف قليلاً بين الإصدارات وبين أجيال اللوحات، ولا نذكر أسعاراً لأنها تتغير.
 
@@ -390,6 +390,6 @@ Plant_Data (global DB)
 - ملخصات ISA-18.2 العامة عن فيضان الإنذارات، بمستوى وعي.
 - دروس مرافقة: [بنية البرنامج والبيانات](program-structure-and-data.md) و[TIA Portal عملياً](tia-portal-hands-on.md) و[Ladder من الصفر](ladder-logic-from-zero.md) و[Structured Text من الصفر](structured-text-from-zero.md).
 
-التالي: أعد بناء المشروع المصغّر من مشروع فارغ دون النظر، ثم أضف مضخة ثالثة بـ faceplate ثالثة دون نسخ شاشة. المحاكاة ليست عتاداً والشاشة ليست سلامة — لكنك الآن تقرأ كيف تتكلم غرفة التحكم مع العملية، وأين يجب ألا تتكلم. بالإنجليزية: [../units/hmi-alarms-recipes.md](../units/hmi-alarms-recipes.md).
+التالي: أعد بناء المشروع المصغّر من مشروع فارغ دون النظر، ثم أضف مضخة ثالثة بـ faceplate ثالثة دون نسخ شاشة. المحاكاة ليست عتاداً والشاشة ليست سلامة — لكنك الآن تقرأ كيف تتكلم غرفة التحكم مع العملية، وأين يجب ألا تتكلم. بالإنجليزية: [HMI, alarms, recipes & logging](../units/hmi-alarms-recipes.md).
 
 </div>
