@@ -21,7 +21,7 @@ temperature. Most "PLC faults" in a control room are, on inspection,
 a motor that will not start, a drive that has tripped, or a sensor
 that is lying politely.
 
-Arabic version: [../ar/motors-drives-and-sensors.md](../ar/motors-drives-and-sensors.md).
+Arabic version: [المحركات ومحوّلات التردد والحساسات](../ar/motors-drives-and-sensors.md).
 Companions: [I/O wiring in practice](io-wiring-in-practice.md),
 [Analog scaling and PID basics](analog-scaling-pid-basics.md),
 [Program structure and data](program-structure-and-data.md),
@@ -864,4 +864,4 @@ Next: walk one pump in a plant you know — nameplate, starter,
 protection settings, drive or contactor feedback, and every sensor
 that reports on it — and write the one page a control-room operator
 needs at 03:00. Mark every value you could not verify. Arabic:
-[../ar/motors-drives-and-sensors.md](../ar/motors-drives-and-sensors.md).
+[المحركات ومحوّلات التردد والحساسات](../ar/motors-drives-and-sensors.md).

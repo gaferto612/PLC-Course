@@ -323,7 +323,7 @@ Answer without looking back, then compare.
 | probability | sandsynlighed | احتمال |
 | inherently safe design | inherently safe design (English term) | تصميم آمن بذاته |
 | guard / fencing | afskærmning | حاجز / تسييج |
-| interlock | forrigling | تشابك |
+| interlock | forrigling | تعشيق |
 | guard locking | låsning af afskærmning | قفل حماية |
 | light curtain | lysgardin | ستارة ضوئية |
 | emergency stop | nødstop | إيقاف طوارئ |

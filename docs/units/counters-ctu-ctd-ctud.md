@@ -18,7 +18,7 @@ will be able to use the three basic counters in any PLC that follows
 IEC 61131-3, such as Siemens TIA Portal or CODESYS — and to understand why
 one bottle is sometimes counted twice, and how to prevent it.
 
-Arabic version: [../ar/counters-ctu-ctd-ctud.md](../ar/counters-ctu-ctd-ctud.md).
+Arabic version: [العدّادات CTU وCTD وCTUD](../ar/counters-ctu-ctd-ctud.md).
 Companions: [Timers TON, TOF and TP](timers-ton-tof-tp.md) and
 [PLC basics and the scan cycle](plc-basics-scan-cycle.md).
 
@@ -683,4 +683,4 @@ Optional only:
   theory for anyone who already owns the book; this unit does not depend on
   it at any point.
 
-Next: [Timers TON, TOF and TP](timers-ton-tof-tp.md), [PLC basics and the scan cycle](plc-basics-scan-cycle.md). Arabic: [../ar/counters-ctu-ctd-ctud.md](../ar/counters-ctu-ctd-ctud.md).
+Next: [Timers TON, TOF and TP](timers-ton-tof-tp.md), [PLC basics and the scan cycle](plc-basics-scan-cycle.md). Arabic: [العدّادات CTU وCTD وCTUD](../ar/counters-ctu-ctd-ctud.md).

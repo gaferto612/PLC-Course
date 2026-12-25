@@ -421,7 +421,7 @@ Answer without looking back, then compare.
 | current | strøm | تيار |
 | common | fælles / common | مشترك |
 | isolation | isolation | عزل |
-| relay | relæ | ريليه |
+| relay | relæ | مرحّل |
 | contactor | kontaktor | كونتاكتور |
 | coil | spole | ملف |
 | diode | diode | ديود |

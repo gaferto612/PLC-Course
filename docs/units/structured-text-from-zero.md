@@ -12,7 +12,7 @@ description: >-
 This unit is complete on its own: no textbook, no account, and no earlier unit
 required. The explanation, examples, exercises, worked solutions, and a route
 into free simulation are all on this page. The same unit in Arabic is at
-[../ar/structured-text-from-zero.md](../ar/structured-text-from-zero.md).
+[Structured Text من الصفر](../ar/structured-text-from-zero.md).
 
 Structured Text, shortened to ST, is the text language of IEC 61131-3. In
 Siemens TIA Portal it is called SCL — Siemens' version of essentially the same
@@ -53,7 +53,7 @@ in ST it is three lines read like a sentence. Arithmetic is where text wins.
 drains. With `CASE` every step sits in one place with its exit condition
 beside it, so when the process stops at 3 a.m. you see at once which condition
 never became true. The same sequence drawn graphically is the sibling unit
-[sfc-sequences.md](sfc-sequences.md); here we build it in text.
+[SFC sequences](sfc-sequences.md); here we build it in text.
 
 **Recipes and many limits.** Product A: 60 °C, ten minutes mixing. Product B:
 45 °C, five minutes. Selecting a recipe with `CASE` beats a network of
@@ -61,7 +61,7 @@ contacts setting one value at a time.
 
 Ladder still wins for simple interlocks — one rung an electrician can follow
 online. The languages are tools in one box; see
-[timers-ton-tof-tp.md](timers-ton-tof-tp.md) for timers from both sides. In
+[Timers TON, TOF, TP](timers-ton-tof-tp.md) for timers from both sides. In
 Danish, ST is **struktureret tekst**, though the abbreviation dominates.
 
 ## The mental model: your program runs to the end, then repeats
@@ -405,7 +405,7 @@ function lacks is memory *retained between calls*, and an instance.
 
 Timers and counters are FBs, so the pattern is fixed: declare an instance,
 call it every scan with no condition around the call, read its outputs. Depth
-on `TON`/`TOF`/`TP` is in [timers-ton-tof-tp.md](timers-ton-tof-tp.md); here,
+on `TON`/`TOF`/`TP` is in [Timers TON, TOF, TP](timers-ton-tof-tp.md); here,
 the syntax:
 
 ```pascal
@@ -523,7 +523,7 @@ drain and level low" — true on the finishing scan, then broken because
 **Outputs default off.** Each scan switches everything off; the current step
 switches on only what it needs. No valve can stay open because a previous
 step opened it. Safe default first, then explicit request — you will meet its
-twin in [sfc-sequences.md](sfc-sequences.md), where an `N` action switches off
+twin in [SFC sequences](sfc-sequences.md), where an `N` action switches off
 when its step is left.
 
 **Stop priority.** Testing Stop before the `CASE` works from every step
@@ -798,9 +798,9 @@ All optional; nothing above depends on it.
   reference on that platform, interfaces spelled as your version expects.
 - Siemens TIA Portal documentation on SCL — likewise for Siemens; watch
   spellings like the counter reset input.
-- Sibling units: [timers-ton-tof-tp.md](timers-ton-tof-tp.md) for timer depth,
-  [sfc-sequences.md](sfc-sequences.md) for this sequence drawn graphically.
-  Arabic version: [../ar/structured-text-from-zero.md](../ar/structured-text-from-zero.md).
+- Sibling units: [Timers TON, TOF, TP](timers-ton-tof-tp.md) for timer depth,
+  [SFC sequences](sfc-sequences.md) for this sequence drawn graphically.
+  Arabic version: [Structured Text من الصفر](../ar/structured-text-from-zero.md).
 - Bolton, *Programmable Logic Controllers*, IEC-languages chapter — if you
   already own it; this unit does not depend on it.
 

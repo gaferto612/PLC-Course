@@ -10,8 +10,10 @@ The deck ships prebuilt: **[`plc-fasttrack.apkg`](plc-fasttrack.apkg)** — 112 
 56 covering all six sprints, tagged `plc-fasttrack` plus `sprint-1` … `sprint-6`,
 and 56 units cards supporting the fifteen self-contained units.
 
-> The prebuilt `.apkg` matches the
-> [Obsidian source](../obsidian/all-sprints.md) (112 cards:
+> The prebuilt `.apkg` holds the same 112 cards as the
+> [Obsidian source](../obsidian/all-sprints.md), but lags it on the
+> PID_Compact card's Unit 8 classification and the IEC language note
+> until rebuilt (112 cards:
 > the 56 sprint cards plus 56 units cards on TIA Portal/PLCSIM,
 > program structure/data, HMI/alarms/recipes, PROFINET/industrial
 > communications, motors/drives/sensors, professional practice, PID and CTUD, supporting the

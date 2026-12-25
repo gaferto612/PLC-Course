@@ -16,7 +16,7 @@ you read it from start to finish and solve the exercises yourself before
 opening the answers, you will be able to use the three basic timers in any
 PLC that follows IEC 61131-3, such as Siemens TIA Portal or CODESYS.
 
-Arabic version: [../ar/timers-ton-tof-tp.md](../ar/timers-ton-tof-tp.md). Companions: [Counters CTU, CTD and CTUD](counters-ctu-ctd-ctud.md) and [PLC basics and the scan cycle](plc-basics-scan-cycle.md).
+Arabic version: [المؤقّتات TON وTOF وTP](../ar/timers-ton-tof-tp.md). Companions: [Counters CTU, CTD and CTUD](counters-ctu-ctd-ctud.md) and [PLC basics and the scan cycle](plc-basics-scan-cycle.md).
 
 ## What you will be able to do after this unit
 
@@ -668,4 +668,4 @@ of it is required to understand anything above:
   theoretical reading for anyone who already owns the book; this unit does
   not depend on it at any point.
 
-Next: [Counters CTU, CTD and CTUD](counters-ctu-ctd-ctud.md) and [PLC basics and the scan cycle](plc-basics-scan-cycle.md). Arabic: [../ar/timers-ton-tof-tp.md](../ar/timers-ton-tof-tp.md).
+Next: [Counters CTU, CTD and CTUD](counters-ctu-ctd-ctud.md) and [PLC basics and the scan cycle](plc-basics-scan-cycle.md). Arabic: [المؤقّتات TON وTOF وTP](../ar/timers-ton-tof-tp.md).

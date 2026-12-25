@@ -3,11 +3,13 @@ title: Flashcard bundle — all sprints
 description: >-
   The complete PLC-FastTrack spaced-repetition deck covering all six sprints plus the
   self-contained units (TIA Portal/PLCSIM, program structure/data, HMI, PROFINET/comms, PID, counters), in Obsidian
-  Spaced Repetition format. This file is the current source; the prebuilt Anki .apkg lags it.
+  Spaced Repetition format. This file is the current source (112 cards); the prebuilt Anki .apkg
+  also holds 112 cards but lags this source on the PID_Compact card's Unit 8 classification
+  and the IEC language note until it is rebuilt.
 ---
 # PLC-FastTrack Flashcard Bundle (Obsidian Spaced-Repetition format)
 
-A consolidated set of flashcards covering all six sprints plus units sections (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET/industrial comms, motors/drives/sensors, professional practice, PID, CTUD) for the [fifteen self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current; the prebuilt Anki `.apkg` lags it (56 sprint cards, no units section yet) — see the [Anki README](../anki/README.md).
+A consolidated set of flashcards covering all six sprints plus units sections (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET/industrial comms, motors/drives/sensors, professional practice, PID, CTUD) for the [fifteen self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current at 112 cards (56 sprint + 56 units), and the prebuilt Anki `.apkg` also holds 112 cards — but it lags this source on the PID_Compact card's Unit 8 classification and the IEC language note below until rebuilt; see the [Anki README](../anki/README.md).
 
 Tags: `#plc-fasttrack`. Per-sprint tag e.g. `#sprint-1`.
 
@@ -160,7 +162,7 @@ When should you reach for FBD instead of ladder, and vice versa?
 
 What does IEC 61131-3 standardize?
 ?
-The four current PLC programming languages (LD, FBD, ST, SFC) — IL was deprecated in 2013 and removed in IEC 61131-3:2025 — plus data types, program organization units (POUs: programs, function blocks, functions), and configuration elements.
+The four current PLC programming languages (LD, FBD, ST, SFC) (strictly, IEC 61131-3:2025 defines three programming languages — LD, FBD and ST — plus SFC structural elements for organising sequences; “four languages” is the common shorthand) — IL was deprecated in 2013 and removed in IEC 61131-3:2025 — plus data types, program organization units (POUs: programs, function blocks, functions), and configuration elements.
 
 Which IEC 61131-3 language is best for sequence control like batch processes?
 ?
@@ -172,7 +174,7 @@ ST — Structured Text.
 
 Which IEC 61131-3 language was deprecated and then removed?
 ?
-IL — Instruction List. Edition 3 of IEC 61131-3 (2013) deprecated it in favour of ST, and Edition 4 (IEC 61131-3:2025) removed it, leaving four current languages: LD, FBD, ST, SFC.
+IL — Instruction List. Edition 3 of IEC 61131-3 (2013) deprecated it in favour of ST, and Edition 4 (IEC 61131-3:2025) removed it, leaving four current languages: LD, FBD, ST, SFC (strictly, IEC 61131-3:2025 defines three programming languages — LD, FBD and ST — plus SFC structural elements for organising sequences; “four languages” is the common shorthand).
 
 What is the Siemens equivalent of Structured Text?
 ?
@@ -343,6 +345,10 @@ Anti-windup stops the integral term from accumulating while the output is satura
 On a PID trend, why show PV, SP and OP together?
 ?
 PV alone cannot tell you whether the loop is in control: SP shows where PV should be, and OP shows what the controller is doing about the error. A flat PV with a moving OP points at the sensor/measurement, not at tuning.
+
+PID_Compact modes 0–4 (Unit 8)?
+?
+0 inactive, 1 pretuning (step response), 2 fine tuning (limited oscillation), 3 automatic, 4 manual. Called from a cyclic interrupt OB, never OB1; pretuning needs PV well away from setpoint; standard control, not the safety path.
 
 What are QU and QD on a CTUD counter, and when is each TRUE?
 ?
@@ -519,10 +525,6 @@ EU directive 2022/2555 implemented as the NIS 2-loven (Act No. 434 of 6 May 2025
 FAT versus SAT?
 ?
 FAT: at the builder, simulated signals, proving the built panel/program against the specification. SAT: on site after installation, real devices and process, proving the installed system in its environment. Both use written protocols with expected results.
-
-PID_Compact modes 0–4?
-?
-0 inactive, 1 pretuning (step response), 2 fine tuning (limited oscillation), 3 automatic, 4 manual. Called from a cyclic interrupt OB, never OB1; pretuning needs PV well away from setpoint; standard control, not the safety path.
 
 STO, FALSE output, HMI stop — isolation?
 ?

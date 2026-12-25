@@ -95,7 +95,7 @@ useful if you already own the book, **not required** for the fifteen units, and
 not the main path. Where the sprints and the units differ, the units are the
 corrected, current version (for example: IL was deprecated in 2013 and
 removed in IEC 61131-3:2025, leaving LD, FBD, ST and SFC as the current
-languages).
+languages (strictly, IEC 61131-3:2025 defines three programming languages — LD, FBD and ST — plus SFC structural elements for organising sequences; “four languages” is the common shorthand)).
 
 | Step | Sprint | Bolton chapters |
 |:----:|:-------|:----------------|

@@ -21,7 +21,7 @@ flowchart LR
     style CPU fill:#3b82f6,color:#fff
     style PS fill:#f59e0b,color:#fff
     style IO fill:#22c55e,color:#fff
-    style PG fill:#a855f7,color:#fff
+    style PG fill:#1e3a8a,color:#fff
 ```
 
 | Block | Role |

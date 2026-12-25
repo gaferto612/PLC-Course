@@ -12,7 +12,7 @@ description: >-
 
 This unit is complete on its own: no textbook, no account, no earlier unit
 required. Explanation, examples, exercises, and worked solutions are all here.
-The same unit in Arabic is at [../ar/sfc-sequences.md](../ar/sfc-sequences.md).
+The same unit in Arabic is at [تسلسلات SFC](../ar/sfc-sequences.md).
 
 SFC stands for Sequential Function Chart, the graphical IEC 61131-3 language
 for processes that run in steps: fill, then mix, then drain. In Siemens TIA
@@ -43,8 +43,8 @@ learning it.
 
 **Prerequisites in one line:** you know a `BOOL` is `TRUE` or `FALSE`, that a
 PLC runs in a repeating scan cycle, and that a `TON` timer delays switch-on —
-for depth, see the sibling units [timers-ton-tof-tp.md](timers-ton-tof-tp.md)
-and [structured-text-from-zero.md](structured-text-from-zero.md).
+for depth, see the sibling units [Timers TON, TOF, TP](timers-ton-tof-tp.md)
+and [Structured Text from zero](structured-text-from-zero.md).
 
 ## Why SFC matters in a control room
 
@@ -584,7 +584,7 @@ flag and tests, until fault routes make a flag network hard to prove correct.
 Conversely ST wins on calculation, recipes, numeric decisions; SFC on shape,
 parallelism, visual diagnosis. Real projects mix them: SFC skeleton, ST inside
 actions/transitions. Not a contest — each in its place. See
-[structured-text-from-zero.md](structured-text-from-zero.md).
+[Structured Text from zero](structured-text-from-zero.md).
 
 ## Diagnosing a stuck sequence
 
@@ -880,10 +880,10 @@ All optional; nothing above depends on it.
   the ST unit.
 - Siemens TIA Portal documentation on GRAPH — likewise for Siemens, especially
   interlocks, supervision, and operating modes, its extras beyond base SFC.
-- Sibling units: [structured-text-from-zero.md](structured-text-from-zero.md)
-  for this sequence in `CASE`, [timers-ton-tof-tp.md](timers-ton-tof-tp.md)
+- Sibling units: [Structured Text from zero](structured-text-from-zero.md)
+  for this sequence in `CASE`, [Timers TON, TOF, TP](timers-ton-tof-tp.md)
   for the timers serving transition conditions. Arabic version:
-  [../ar/sfc-sequences.md](../ar/sfc-sequences.md).
+  [تسلسلات SFC](../ar/sfc-sequences.md).
 - Bolton, *Programmable Logic Controllers*, IEC-languages chapter — if you
   already own it; this unit does not depend on it.
 
