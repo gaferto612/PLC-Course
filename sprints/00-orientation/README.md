@@ -67,14 +67,13 @@ Use the `🏃 Sprint Progress Tracker` template — one Issue per sprint. This i
 
 Install [Anki](https://apps.ankiweb.net/), then import the prebuilt deck:
 [`flashcards/anki/plc-fasttrack.apkg`](../../flashcards/anki/plc-fasttrack.apkg)
-— 56 cards across all six sprints, tagged so you can drill one sprint at a time
-with `tag:sprint-5`.
+— 112 cards (56 across all six sprints, tagged so you can drill one sprint
+at a time with `tag:sprint-5`, plus 56 units cards).
 
 Prefer Obsidian? Open
 [`flashcards/obsidian/all-sprints.md`](../../flashcards/obsidian/all-sprints.md)
-with the Spaced Repetition plugin instead — the current 112-card source
-(56 sprint cards plus 56 units cards); the prebuilt .apkg above still lags
-at the 56 sprint cards.
+with the Spaced Repetition plugin instead — the same 112 cards
+(56 sprint cards plus 56 units cards) as the prebuilt .apkg above.
 
 See [`flashcards/anki/README.md`](../../flashcards/anki/README.md) for how to
 rebuild the deck after editing cards.

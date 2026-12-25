@@ -76,8 +76,8 @@ Daily practice: the [122-question bank](reference/daily-questions.txt) with a
   templates for I/O mapping, number systems, ladder translation, ST vs
   legacy IL, timer state machines and a safety FMEA.
 - **Flashcards** — [Obsidian source](flashcards/obsidian/all-sprints.md)
-  (the current deck) and an [Anki package](flashcards/anki/README.md)
-  (note: the prebuilt `.apkg` lags the source; see that README).
+  (the current deck, 112 cards) and a matching prebuilt
+  [Anki package](flashcards/anki/README.md) (112 cards).
 - **Reference** — [glossary](reference/glossary.md),
   [Arabic–Danish–English glossary](reference/glossary-ar-da.md) (Danish
   equivalents pending native review),

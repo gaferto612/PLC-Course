@@ -66,12 +66,12 @@ pip install jupyter
 
 ثبّت [Anki](https://apps.ankiweb.net/) ثم استورد الحزمة الجاهزة:
 [`flashcards/anki/plc-fasttrack.apkg`](../../flashcards/anki/plc-fasttrack.apkg)
-— 56 بطاقة عبر المراحل الست، موسومة بحيث تتدرب على مرحلة واحدة في كل مرة عبر `tag:sprint-5`.
+— 112 بطاقة (56 عبر المراحل الست، موسومة بحيث تتدرب على مرحلة واحدة في كل مرة عبر `tag:sprint-5`، و56 بطاقة للدروس).
 
 تفضّل Obsidian؟ افتح
 [`flashcards/obsidian/all-sprints.md`](../../flashcards/obsidian/all-sprints.md)
-مع إضافة Spaced Repetition بدلاً من ذلك — المصدر الحالي 112 بطاقة
-(56 للمراحل و56 للدروس)؛ الحزمة الجاهزة .apkg أعلاه ما تزال عند 56 بطاقة مراحل.
+مع إضافة Spaced Repetition بدلاً من ذلك — نفس الـ112 بطاقة
+(56 للمراحل و56 للدروس) الموجودة في الحزمة الجاهزة .apkg أعلاه.
 
 انظر [`flashcards/anki/README.md`](../../flashcards/anki/README.md) لطريقة إعادة بناء الحزمة بعد تعديل البطاقات.
 
