@@ -2,14 +2,14 @@
 title: Flashcard bundle — all sprints
 description: >-
   The complete PLC-FastTrack spaced-repetition deck covering all six sprints plus the
-  self-contained units (TIA Portal/PLCSIM, program structure/data, HMI, PROFINET/comms, PID, counters), in Obsidian
-  Spaced Repetition format. This file is the current source (112 cards); the prebuilt Anki .apkg
-  also holds 112 cards but lags this source on the PID_Compact card's Unit 8 classification
-  and the IEC language note until it is rebuilt.
+  self-contained units (TIA Portal/PLCSIM, program structure/data, HMI, PROFINET/comms, PID, counters, systematic troubleshooting), in Obsidian
+  Spaced Repetition format. This file is the current source (120 cards); the prebuilt Anki .apkg
+  still holds 112 cards — the binary lags this source (PID_Compact card's Unit 8 classification,
+  the IEC language note and the Unit 16 cards) until it is rebuilt.
 ---
 # PLC-FastTrack Flashcard Bundle (Obsidian Spaced-Repetition format)
 
-A consolidated set of flashcards covering all six sprints plus units sections (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET/industrial comms, motors/drives/sensors, professional practice, PID, CTUD) for the [fifteen self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current at 112 cards (56 sprint + 56 units), and the prebuilt Anki `.apkg` also holds 112 cards — but it lags this source on the PID_Compact card's Unit 8 classification and the IEC language note below until rebuilt; see the [Anki README](../anki/README.md).
+A consolidated set of flashcards covering all six sprints plus units sections (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET/industrial comms, motors/drives/sensors, professional practice, PID, CTUD, systematic troubleshooting) for the [sixteen self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current at 120 cards (56 sprint + 64 units), while the prebuilt Anki `.apkg` still holds 112 cards — the binary lags this source on the PID_Compact card's Unit 8 classification, the IEC language note below and the Unit 16 cards until rebuilt; see the [Anki README](../anki/README.md).
 
 Tags: `#plc-fasttrack`. Per-sprint tag e.g. `#sprint-1`.
 
@@ -529,3 +529,39 @@ FAT: at the builder, simulated signals, proving the built panel/program against 
 STO, FALSE output, HMI stop — isolation?
 ?
 None of them. Isolation is physical: open the disconnector, lock, tag, prove dead with a tested instrument, earth where required, by qualified people. E-stop category 0 or 1, never category 2 — and still not lockout.
+
+---
+
+## Unit 16 — Systematic troubleshooting
+
+Systematic troubleshooting method, step by step?
+?
+Make safe; define the symptom precisely (should / actually / since when / what changed); read evidence first (first-out alarm, diagnostic buffer, trends, mode, permissives); half-split the signal chain with measurements; change one thing at a time; prove the fix over a full cycle; record it. Program edits last, not first.
+
+Half-split and I/O-first — what do they mean in practice?
+?
+I/O-first: walk field device → terminal/LED → input image → logic → output image → actuator and find the first point where truth diverges. Half-split: test the midpoint of the remaining suspect chain so each measurement halves the suspects instead of swapping parts at random.
+
+Fourteen alarms in seconds after a trip — which one do you chase?
+?
+The first-out alarm: first in time, closest to the initiating fault. The rest are usually consequences. Sort by timestamp, check trends just before the first event, and do not acknowledge everything before reading the order — that destroys the evidence.
+
+Force limits: what must never be forced, and what discipline applies?
+?
+Never safety signals (E-stop, guard, safety relay, STO) and never to keep production running or defeat an interlock. Otherwise: authorised, one signal, effect understood, machine safe, attended, time-limited, logged. Afterwards remove it and verify — force table empty, indication clear, output follows logic, removal recorded.
+
+Multimeter in a 400 V starter: CAT rating and prove checks?
+?
+Meter and leads rated for the category (CAT III industrial distribution/starters, CAT IV service entrance) — CAT is transient energy, not just volts. Inspect leads, correct jacks (never current jack across voltage), prove–test–prove on a known source when proving dead. Resistance/continuity only on isolated dead circuits; allow VFD DC-bus discharge.
+
+Motor will not start, no fault shown — how do you walk the permissive chain?
+?
+List every permissive/interlock in the rung or FB interface (Stop_OK, guard, overload, drive ready, level, mode, fault latch, downstream ready), monitor online, find the first FALSE — that is the boundary. Compare its field device, terminal and input image (NC healthy wiring: TRUE means healthy). Never jumper the chain to find it.
+
+Intermittent fault that clears before you arrive — what evidence do you capture?
+?
+Timestamps, first-out alarm, diagnostic-buffer events, LED states/photos, trends (PV, current, supply), and conditions (product, speed, heat, washdown, shift, what else started). Inspect terminals, cable flex/damage, EMC routing, sensor margin/alignment. Change one variable, monitor a defined period; blind part-swapping destroys the pattern.
+
+What belongs in a fault report / shift handover?
+?
+Precise symptom and machine state, time and exact first-out alarm, diagnostic events, measurements as values with units and test points, what was checked and ruled out, anything changed/forced/bypassed and its removal, parts used, temporary state and risks, proven over a full cycle or still intermittent — plus next step and owner. Facts separate from guesses.

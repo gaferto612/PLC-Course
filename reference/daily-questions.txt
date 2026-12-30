@@ -5,7 +5,7 @@ Why is a 4-20 mA signal preferred over a 0-10 V signal for long cable runs?
 In ladder logic, what does a series connection of two NO contacts represent?
 What is the difference between a TON and a TOF timer?
 Why is double-coiling considered a programming bug?
-What does IEC 61131-3 standardize?
+A filler stops mid-cycle with no obvious alarm. What is the systematic troubleshooting method, and how do half-split and I/O-first stop you guessing?
 IEC 61131-3 once listed five languages. Which four remain current (LD, FBD, ST, SFC), what happened to IL, and which language is best suited for batch sequences?
 What is "scan time" and why does a fast input pulse risk being missed?
 What is the difference between a library type and a master copy in TIA Portal, and why is copy-pasting a motor block into twelve projects not a library?
@@ -26,8 +26,8 @@ A PROFINET IO device has a MAC address, a device name (NameOfStation) and an IP 
 Why do safety functions usually require dual-channel inputs?
 What is a "force" in PLC terminology and why is it dangerous to leave active?
 What does ISO 13849 measure and what is a Performance Level?
-Why is the SCL/ST language better than ladder for math-heavy operations?
-What is the typical fault behavior expected of a 4-20 mA transmitter when its wire breaks?
+A line trips and the HMI shows fourteen alarms within seconds. Why hunt the first-out alarm, and how do you separate cause from consequences?
+A level channel shows bad quality and you measure 0 mA in the loop. How do you diagnose the broken 4-20 mA loop segment by segment?
 Before a planned change, online/offline comparison shows three blocks different with no log entry. What do you do, in what order, and what do you refuse?
 A sensor pulse lasts 2 ms but the scan time is 10 ms. What happens, and how do you fix it?
 Which variables deserve the Retain setting in an optimized DB — a batch total, a pump Run_Command, a recipe setpoint, a motor start counter — and why?
@@ -35,7 +35,7 @@ Why is a 3-wire PT100 the industrial default, and what error does 1 ohm of lead 
 A PNP (sourcing) sensor is wired to a sinking input module. Is that correct or a wiring error, and why? What pairing would actually leave the input permanently off?
 What does a broken wire look like on a 4-20 mA loop, and why can the PLC detect it?
 Why does a reusable motor belong in an FB rather than an FC, and what must each of two pump calls have of its own?
-Why must analog scaling arithmetic be done in REAL before converting to INT?
+Before measuring in a 400 V motor starter with a multimeter, what CAT rating and prove checks apply, and what must you never do?
 In ST, a FOR loop walks `Temp_Sensor[1..10]`. Why must the loop stay inside 1..10, and what can happen if it asks for element 11?
 Soft starter versus VFD on a throttled centrifugal pump: which controls running speed and can save energy, and what honest check comes first?
 What five questions must a change to a running PLC system answer before it happens, and when is the change finished?
@@ -52,7 +52,7 @@ A latch coil shows rung power flow but the stored bit is 0. Which one should the
 A batch counter must keep its count through a power failure. What decides whether CV survives, and what must you verify before trusting it?
 A pushbutton is held down for five seconds in front of an IEC CTU counter. How many counts does it add, why is no separate one-shot needed, and what actually causes double counting?
 A centrifugal pump absorbing 6 kW at full speed is slowed to 70% speed. Ideal absorbed power, head capability, and the static-head trap?
-In ST, what does `Motor := Start AND NOT Stop;` do differently from the equivalent ladder rung with a seal-in?
+The diagnostic buffer shows OB86 station fail/return six times in an hour and one OB82 wire-break event just before the first failure. How do you read that sequence, and what do you check first?
 A global DB declares Level_Sensors as Array[1..8] of BOOL and a FOR loop runs 1 TO 10. What happens at elements 9 and 10, and how do you guard a computed index?
 What is the difference between a FUNCTION and a FUNCTION_BLOCK in IEC 61131-3?
 What is a UDT (PLC data type), how does it differ from an inline STRUCT, and how is a Motor_UDT used as an FB InOut parameter?
@@ -60,7 +60,7 @@ In SFC, what is the difference between the N, S, and P action qualifiers?
 An SFC step must run a pump for exactly 10 seconds even if the step exits early. Which qualifier pattern do you need?
 What makes SFC better than a ladder state machine for a batch recipe with parallel branches?
 In TIA Portal simulation, when do you use watch-table modify, and when would forcing be the wrong tool?
-A forced output is holding a valve open while the logic commands it closed. What do you do before walking away, every time?
+What are the limits of forcing during troubleshooting: when is it acceptable, what must never be forced, and what discipline surrounds it?
 In GRAPH, what is the difference between an interlock and a supervision on a step, and which one can halt advancement?
 In TIA Portal, why do you put reusable logic in a function block with an instance DB instead of copying rungs?
 In ST, why must a TON timer instance be called on every scan, and what goes wrong if you call it only inside an IF that is sometimes false?
@@ -69,12 +69,12 @@ The fill valve and level switches sit on a remote ET 200 station that dies mid-f
 What does it mean when a safety relay's feedback loop (EDM) refuses to reset?
 Why must an E-stop be hardwired (or safety-rated) instead of being a normal PLC input?
 PROFINET communication to a running VFD is lost. What designed behaviour and HMI display are required, and what interface discipline prevents private dialects?
-A guard door opens while the machine is running. Is that a permissive failure, an interlock trip, or both?
+A motor will not start: Start is pressed, no fault is shown. How do you walk the permissive chain to find the blocker?
 A colleague says: "emergency stop, category 1, Category 3 architecture, PL d." Why are the two category numbers not the same thing?
-A tank protection loop is described as "SIL 2 according to IEC 61508" and a machine door as "PL d, so the switch alone is PL d." What is wrong with both statements?
+A fault clears itself before you arrive, twice a shift. How do you hunt an intermittent fault without destroying the evidence?
 Why does a Category 1 stop need power held during deceleration, and what happens if it drops early?
 An E-stop is pressed while the machine is merely Ready, not running. What must the standard PLC do with its power-permit coordination signal, why — and why can that signal never be part of the safety path itself?
-What is the difference between STO and SS1 in a drive, and which stop category is each?
+What belongs in a fault report or shift handover so the next person can act without re-diagnosing from zero?
 What is NIS2 in Denmark at awareness level: which law, in force when, who is in scope, and what is an operator/technician's part?
 A sensor changes just after the input image is read. Why can the worst-case response time approach twice the cycle time, plus input and output delays?
 FAT versus SAT: where does each happen, with what signals, proving what — and what makes a test step a real test step?
@@ -84,7 +84,7 @@ A sensor datasheet says Sn = 8 mm, output voltage drop 1.5 V, leakage 0.8 mA. Wh
 What do NORM_X and SCALE_X each do in Siemens analog scaling, and why does NORM_X alone not protect you from an overflow value?
 A high-level alarm chatters on and off at the limit. What two design features stop the chattering without hiding a real high level?
 An operator acknowledges a high-level alarm and the level is still high. What should the alarm state show, and why is acknowledgement not a reset?
-In PID terms, what does the P term leave behind, what does the I term remove, and what new hazard does I bring?
+When do you stop troubleshooting, keep the machine stopped and escalate instead of pushing on?
 What is an alarm flood, roughly how many alarms in 10 minutes counts as one, and what design choices prevent it?
 An SFC sequence is stuck and will not advance. What do you check first: the active step flags, the transition condition, or the actions — and in what order?
 A 15 A pump trips its overload twice a shift and a colleague proposes raising the setting to 20 A. What do you do instead, and what evidence could justify a change?

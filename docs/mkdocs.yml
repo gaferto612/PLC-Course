@@ -1,5 +1,5 @@
 site_name: PLC-FastTrack
-site_description: Fifteen self-contained PLC units in English and Arabic (scan cycle to HMI, PROFINET, motors, drives, sensors and professional practice), with simulators, labs, a 122-question bank and flashcards. No textbook needed; Bolton sprints are an optional companion.
+site_description: Sixteen self-contained PLC units in English and Arabic (scan cycle to HMI, PROFINET, motors, drives, sensors, professional practice and systematic troubleshooting), with simulators, labs, a 122-question bank and flashcards. No textbook needed; Bolton sprints are an optional companion.
 site_url: https://gaferto612.github.io/PLC-Course/
 repo_url: https://github.com/gaferto612/PLC-Course
 repo_name: gaferto612/PLC-Course
@@ -147,8 +147,9 @@ nav:
       - "Unit 13 · PROFINET & industrial communications": docs/units/profinet-and-industrial-comms.md
       - "Unit 14 · Motors, drives and sensors": docs/units/motors-drives-and-sensors.md
       - "Unit 15 · Professional practice": docs/units/professional-practice.md
+      - "Unit 16 · Systematic troubleshooting": docs/units/systematic-troubleshooting.md
       - Daily questions — answer key (122): docs/units/daily-questions-answer-key.md
-  - بالعربية — الدروس الخمسة عشر:
+  - بالعربية — الدروس الستة عشر:
       - الصفحة العربية: docs/ar/index.md
       - "الدرس 1 · أساسيات PLC ودورة المسح": docs/ar/plc-basics-scan-cycle.md
       - "الدرس 2 · Ladder من الصفر": docs/ar/ladder-logic-from-zero.md
@@ -165,6 +166,7 @@ nav:
       - "الدرس 13 · PROFINET والاتصالات الصناعية": docs/ar/profinet-and-industrial-comms.md
       - "الدرس 14 · المحركات ومحوّلات التردد والحساسات": docs/ar/motors-drives-and-sensors.md
       - "الدرس 15 · الممارسة المهنية": docs/ar/professional-practice.md
+      - "الدرس 16 · تشخيص الأعطال المنهجي": docs/ar/systematic-troubleshooting.md
       - قاموس عربي–دنماركي–إنجليزي: reference/glossary-ar-da.md
       - المختبرات العملية — دليل عربي: docs/ar/challenge-labs.md
       - مختبر TIA/PLCSIM العملي: docs/ar/tia-plcsim-practice-lab.md

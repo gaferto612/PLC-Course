@@ -2,19 +2,19 @@
 title: Daily questions — answer key
 description: >-
   Answer key for the 122 daily PLC challenge questions, aligned to the
-  fifteen self-contained units, with a short explanation for every answer.
+  sixteen self-contained units, with a short explanation for every answer.
 ---
 
 # Daily questions — answer key
 
-These answers match `reference/daily-questions.txt` question for question, in the same order and numbering: question 1 here is line 1 of the bank. Every question is aligned to the fifteen self-contained units: topics the units do not teach (BCD/octal drills, shift registers, FMEA/RPN scoring, R_TRIG as a named block, simulating in CODESYS instead of PLCSIM) were replaced with questions on taught material, and the bank was rebalanced so Unit 10 (TIA Portal/PLCSIM) and Unit 5 (counters) are actually tested. Try the question first, then read the answer.
+These answers match `reference/daily-questions.txt` question for question, in the same order and numbering: question 1 here is line 1 of the bank. Every question is aligned to the sixteen self-contained units: topics the units do not teach (BCD/octal drills, shift registers, FMEA/RPN scoring, R_TRIG as a named block, simulating in CODESYS instead of PLCSIM) were replaced with questions on taught material, the bank was rebalanced so Unit 10 (TIA Portal/PLCSIM) and Unit 5 (counters) are actually tested, and rebalanced again for Unit 16 (systematic troubleshooting). Try the question first, then read the answer.
 
-Topic coverage after the Unit 15 rebalance of 2026-12-24 (122 questions; a question spanning two units counts under both topics, so the coverage counts below sum to 134, not 122): safety 16, analog/PID including PID_Compact 13, Structured Text/languages 10, ladder/FBD 6, basics/scan 8, I/O wiring 6, TIA Portal/PLCSIM 12, program structure/data (Unit 11) 10, HMI/alarms/recipes (Unit 12) 10, PROFINET/industrial comms (Unit 13) 8, motors/drives/sensors (Unit 14) 10, professional practice (Unit 15) 8, timers 6, counters 6, SFC/GRAPH 5 — approximate coverage counts, not a primary-topic partition of the 122. Ten questions were replaced for Unit 15 and PID_Compact, keeping the earlier rebalances intact.
+Topic coverage after the Unit 16 rebalance of 2026-12-30 (122 questions; a question spanning two units counts under both topics, so the coverage counts below sum to 134, not 122): safety 12, analog/PID including PID_Compact 10, Structured Text/languages 7, ladder/FBD 6, basics/scan 8, I/O wiring 6, TIA Portal/PLCSIM 12, program structure/data (Unit 11) 10, HMI/alarms/recipes (Unit 12) 10, PROFINET/industrial comms (Unit 13) 8, motors/drives/sensors (Unit 14) 10, professional practice (Unit 15) 8, timers 6, counters 6, SFC/GRAPH 5, systematic troubleshooting (Unit 16) 10 — approximate coverage counts, not a primary-topic partition of the 122. Method: starting from the Unit 15 rebalance counts, each of the ten replaced questions was subtracted once from its primary topic (safety −4, analog/PID −3, Structured Text/languages −3 — the most over-covered topics, preferring duplicates) and each new question counted once under systematic troubleshooting as its primary topic, even where it also touches another unit, so secondary topics are not inflated. Every unit remains covered at least five times. Ten questions were replaced for Unit 16, keeping the earlier rebalances intact.
 
 !!! warning "Safety answers are study material"
     The safety answers explain principles taught in [Safety with honest limits](safety-honest-limits.md). They do not qualify anyone to design, modify or validate a safety function; that needs risk assessment, the applicable standards and qualified people.
 
-## Questions 1–30: Scan cycle, I/O and first principles
+## Questions 1–30: Scan cycle, I/O, first principles and troubleshooting
 
 ### 1. What are the four phases of a PLC scan cycle, in order?
 
@@ -44,9 +44,9 @@ Topic coverage after the Unit 15 rebalance of 2026-12-24 (122 questions; a quest
 
 **Answer:** Two rungs writing the same coil fight: the last rung executed wins each scan, so the first rung's logic is silently overwritten. The result looks intermittent and depends on rung order, not on the intended logic.
 
-### 8. What does IEC 61131-3 standardize?
+### 8. A filler stops mid-cycle with no obvious alarm. What is the systematic troubleshooting method, and how do half-split and I/O-first stop you guessing?
 
-**Answer:** It standardises PLC programming languages, data types, program organisation units (functions, function blocks, programs) and the software model. That is why LD, FBD, ST and SFC feel similar across vendors even though editors and libraries differ.
+**Answer:** Make the machine safe and define the symptom precisely: what should happen, what actually happens, since when, and what changed. Then read the evidence before touching anything — first-out alarm, diagnostic buffer, trends, mode and permissive state. Work I/O-first along the signal chain (field device, terminal and module LED, input image, logic condition, output image, actuator) and find the first point where the truth diverges; half-split means testing the midpoint of the remaining suspect chain so each measurement halves the suspects instead of swapping parts at random. Change one thing at a time, record it, and prove the fix with a full cycle. Editing the program is the last step, not the first (Unit 16).
 
 ### 9. IEC 61131-3 once listed five languages. Which four remain current (LD, FBD, ST, SFC), what happened to IL, and which language is best suited for batch sequences?
 
@@ -130,15 +130,15 @@ Topic coverage after the Unit 15 rebalance of 2026-12-24 (122 questions; a quest
 
 **Answer:** ISO 13849 covers safety-related parts of machinery control systems; a Performance Level (PL a to e) rates how reliably a complete safety function performs, from architecture, diagnostics and component data. PL describes the whole function — sensor, logic, actuator — not a single device.
 
-### 29. Why is the SCL/ST language better than ladder for math-heavy operations?
+### 29. A line trips and the HMI shows fourteen alarms within seconds. Why hunt the first-out alarm, and how do you separate cause from consequences?
 
-**Answer:** Arithmetic, loops, recipes and data handling read as a few lines of ST instead of dozens of ladder rungs with math blocks. Ladder stays better for simple interlocks that electricians must read quickly.
+**Answer:** The first alarm in time — the first-out alarm, latched or timestamped by design — sits closest to the initiating fault; the other thirteen are usually consequences (the pump stops, so pressure falls, so the next stage starves). Sort by timestamp, not by the order of the alarm list, and check trends just before the first event and what the process was doing. Fixing the loudest or latest alarm fixes a symptom. If there is no first-out capture, reconstruct the order from diagnostic-buffer and trend timestamps — and treat adding first-out capture and suppressing consequential alarms as the design lesson. Acknowledging everything first destroys the evidence (Unit 16).
 
-### 30. What is the typical fault behavior expected of a 4-20 mA transmitter when its wire breaks?
+### 30. A level channel shows bad quality and you measure 0 mA in the loop. How do you diagnose the broken 4-20 mA loop segment by segment?
 
-**Answer:** Typically it drives the loop to a defined fault value, commonly below 4 mA (downscale) or above 20 mA (upscale) depending on configuration, and the module reports underflow/overflow counts. The program must treat that as bad quality, not scale it into a plausible number.
+**Answer:** 0 mA is below the 4 mA live zero, so it means an open loop or no loop power — never an empty tank — and the program must flag bad quality and drive the designed state, with independent high-high protection still alive. Half-split the loop: check loop supply and terminals at the module, then voltage across the transmitter (supply present but 0 mA points to the transmitter or its open terminals; no voltage points to supply or cable). Prove the channel and scaling by injecting 4, 12 and 20 mA with a simulator at the module, then at the field end to prove the cable. Continuity or resistance tests belong on an isolated, dead circuit only, and a current measurement means breaking the loop with the meter on the correct fused mA jack (Unit 16).
 
-## Questions 31–60: Wiring, timers, counters and ladder
+## Questions 31–60: Wiring, timers, counters, ladder and troubleshooting
 
 ### 31. Before a planned change, online/offline comparison shows three blocks different with no log entry. What do you do, in what order, and what do you refuse?
 
@@ -168,9 +168,9 @@ Topic coverage after the Unit 15 rebalance of 2026-12-24 (122 questions; a quest
 
 **Answer:** A motor must remember seal-in, fault latch, timer and counter state between scans, so it is an FB; an FC is a memoryless calculation. Each pump call needs its own instance DB and its own data record (for example Plant_Data.Pump1 and Plant_Data.Pump2) with its own Start, Stop_OK, feedback and permissive parameters. Sharing an instance DB makes the pumps overwrite each other every scan.
 
-### 38. Why must analog scaling arithmetic be done in REAL before converting to INT?
+### 38. Before measuring in a 400 V motor starter with a multimeter, what CAT rating and prove checks apply, and what must you never do?
 
-**Answer:** Integer division truncates: a fraction below 1 becomes 0 and the reading collapses. Convert to REAL first, scale in floating point, then convert the final engineering value if an integer is needed.
+**Answer:** Meter and leads together must be rated for the installation category and voltage — CAT III for industrial distribution and motor starters, CAT IV at the service entrance; the CAT rating is about transient overvoltage energy, not just the printed volts, so a cheap CAT I meter has no place in a starter panel. Inspect leads and insulation, use the correct jacks (never the current jack across a voltage — that is a short circuit through the meter), and prove the tester on a known source or proving unit before and after when proving dead: prove, test, prove again. Resistance and continuity only on an isolated dead circuit, allow VFD DC-bus discharge time, and work to site isolation, PPE and authorisation rules — measurement is not isolation (Unit 16).
 
 ### 39. In ST, a FOR loop walks `Temp_Sensor[1..10]`. Why must the loop stay inside 1..10, and what can happen if it asks for element 11?
 
@@ -236,9 +236,9 @@ Topic coverage after the Unit 15 rebalance of 2026-12-24 (122 questions; a quest
 
 **Answer:** Affinity laws: power ∝ speed³, so 0.7³=0.343 and ideal absorbed power is about 2.1 kW; head capability falls to 0.7²=49%. If static head dominates, shut-off head at 70% speed may be below the lift, the check valve never opens and flow is zero while the motor turns. Check pump curve, static/friction split, minimum flow/speed and motor cooling (Unit 14).
 
-### 55. In ST, what does `Motor := Start AND NOT Stop;` do differently from the equivalent ladder rung with a seal-in?
+### 55. The diagnostic buffer shows OB86 station fail/return six times in an hour and one OB82 wire-break event just before the first failure. How do you read that sequence, and what do you check first?
 
-**Answer:** It assigns the result every scan with no memory: release Start and Motor goes FALSE at once. The seal-in rung remembers through its own contact, so a momentary Start keeps the motor running until Stop.
+**Answer:** Read the buffer as a timeline and start from the earliest event, not the latest flood: OB82 is a diagnostic interrupt from a module or channel (wire break, short circuit, undervoltage) where diagnostics are enabled, while OB86 reports rack/station failure and return. One channel event followed by repeated station flapping points away from program logic and towards the physical layer — station supply voltage under load, loose terminals or connectors, PROFINET cable and switch-port diagnostics, vibration, heat or EMC from a drive starting. Correlate timestamps with motor starts and process events. An empty OB82/OB86 only keeps the CPU in RUN; the program must still treat the data as invalid on every failure, alarm naming the station, and restart deliberately (Unit 16).
 
 ### 56. A global DB declares Level_Sensors as Array[1..8] of BOOL and a FOR loop runs 1 TO 10. What happens at elements 9 and 10, and how do you guard a computed index?
 
@@ -260,7 +260,7 @@ Topic coverage after the Unit 15 rebalance of 2026-12-24 (122 questions; a quest
 
 **Answer:** Use a stored action with a time limit, or start a separate TON from the step and let the timer — not the step — end the pump run (for example S with a timed qualifier such as SL, or an explicit timer FB). A plain N action dies when the step exits early.
 
-## Questions 61–90: Languages, SFC, safety and PID basics
+## Questions 61–90: Languages, SFC, safety, PID basics and troubleshooting
 
 ### 61. What makes SFC better than a ladder state machine for a batch recipe with parallel branches?
 
@@ -270,9 +270,9 @@ Topic coverage after the Unit 15 rebalance of 2026-12-24 (122 questions; a quest
 
 **Answer:** Modify in a watch table sets an input/memory value the program and field can still overrule — the normal test bench in PLCSIM. Forcing overrides program and real signals until removed; on a real plant it needs site procedures and permits, must never touch safety signals, and every force must be removed and verified. For learning and testing logic, modify is the right tool.
 
-### 63. A forced output is holding a valve open while the logic commands it closed. What do you do before walking away, every time?
+### 63. What are the limits of forcing during troubleshooting: when is it acceptable, what must never be forced, and what discipline surrounds it?
 
-**Answer:** Remove the force and verify removal — check the force table is empty and the CPU's force indication is clear, and confirm the output follows the logic again. A forgotten force leaves the plant looking normal while one signal is frozen by hand; that has caused real accidents.
+**Answer:** A force is a last-resort diagnostic under site authorisation or permit: one signal, its effect understood, the machine in a safe state, someone attending, a time limit, and a log entry with handover if the shift changes. Never force safety signals — E-stop, guard switches, safety relay or STO paths — and never use a force to keep production running or to defeat an interlock; prefer watch-table modify, simulation, or a designed, visible, expiring bypass. Afterwards remove the force and verify removal every time: force table empty, CPU force indication clear, output following the logic again, and the removal recorded. A forgotten force leaves the plant looking normal while one signal is frozen by hand (Unit 16).
 
 ### 64. In GRAPH, what is the difference between an interlock and a supervision on a step, and which one can halt advancement?
 
@@ -306,17 +306,17 @@ Topic coverage after the Unit 15 rebalance of 2026-12-24 (122 questions; a quest
 
 **Answer:** Drive stops in its configured watchdog reaction (ramp/coast per process), PLC alarms naming the drive, sequence goes to its fault state, restart is deliberate through permissives. HMI must show stale/bad quality, never last speed as live truth. Use a standard PROFIdrive telegram wrapped in one FB instance per drive with a clean Run/Speed_SP/Running/Fault/Fault_Code interface (Unit 14).
 
-### 72. A guard door opens while the machine is running. Is that a permissive failure, an interlock trip, or both?
+### 72. A motor will not start: Start is pressed, no fault is shown. How do you walk the permissive chain to find the blocker?
 
-**Answer:** Both readings are defensible: the closed-guard permissive is lost and the running interlock trips. What matters is the response — a classified safety function must stop the machine, not just a standard input dropping a run bit.
+**Answer:** List every permissive and interlock condition in the rung or FB interface — Stop_OK, guard closed, overload healthy, drive ready, level acceptable, correct mode, no latched fault, downstream ready — and monitor them online to find the first one that is FALSE. That first false permissive is your half-split boundary: compare its field device, terminal and input image, remembering NC healthy wiring means TRUE means 'healthy', so a broken wire reads as a missing permissive. Do not jumper the chain to find the culprit; that defeats the protection you are testing. If every permissive is TRUE, move on to the command path, mode selection, output image and contactor feedback (Unit 16).
 
 ### 73. A colleague says: "emergency stop, category 1, Category 3 architecture, PL d." Why are the two category numbers not the same thing?
 
 **Answer:** Stop category (IEC 60204-1) describes stopping and power behaviour: category 1 brakes then removes power. ISO 13849 Category describes control architecture: Category 3 tolerates a single fault without losing the function. Same word, different standards — merging the numbers means understanding neither.
 
-### 74. A tank protection loop is described as "SIL 2 according to IEC 61508" and a machine door as "PL d, so the switch alone is PL d." What is wrong with both statements?
+### 74. A fault clears itself before you arrive, twice a shift. How do you hunt an intermittent fault without destroying the evidence?
 
-**Answer:** IEC 61508 is the general base standard; the process-industry sector standard is IEC 61511, so a tank loop is normally assessed under 61511. And PL rates the complete safety function with its architecture and diagnostics — a PL d switch on one standard input makes no PL d door.
+**Answer:** Do not reset or acknowledge the evidence away. Capture timestamps, the first-out alarm, diagnostic-buffer events, LED states (a photo helps) and trends of the relevant signals — process value, motor current, supply voltage — plus the conditions: product, speed, temperature, washdown, which shift, what else started at that moment. Then inspect for the classic intermittent causes: loose or corroded terminals, cable damage and flexing, EMC routing next to drive cables, a sensor working at the edge of its sensing distance or alignment, heat-sensitive electronics. Add first-out latching or faster logging if the design allows, change one variable at a time, and monitor for a defined period before calling it fixed; swapping parts blindly destroys the pattern (Unit 16).
 
 ### 75. Why does a Category 1 stop need power held during deceleration, and what happens if it drops early?
 
@@ -326,9 +326,9 @@ Topic coverage after the Unit 15 rebalance of 2026-12-24 (122 questions; a quest
 
 **Answer:** The standard PLC must drop its power-permit coordination signal and show the machine not ready, so sequence, HMI and restart logic agree with reality and no restart is attempted into a demanded E-stop. But Power_Permit is coordination, not protection: the classified safety path removes power or torque whether or not the standard program cooperates, and the permit can never be part of that path.
 
-### 77. What is the difference between STO and SS1 in a drive, and which stop category is each?
+### 77. What belongs in a fault report or shift handover so the next person can act without re-diagnosing from zero?
 
-**Answer:** STO (Safe Torque Off) removes torque at once and the motor coasts: stop category 0, and it holds nothing, so a vertical axis can descend without a brake. SS1 brakes on a monitored ramp, then applies STO at standstill or on time limit: stop category 1.
+**Answer:** Facts, separated from guesses: the precise symptom and machine state/mode, time and exact first-out alarm text or code, diagnostic-buffer events, measurements as values with units and test points (loop current, supply voltage, motor current per phase), what was checked and ruled out, anything changed, forced or bypassed — and confirmation it was removed — parts replaced, temporary state and remaining risks, and whether the fix was proven over a full cycle or is still intermittent. End with the next step and its owner. 'Fixed, running' with no evidence forces the next shift to start again (Unit 16).
 
 ### 78. What is NIS2 in Denmark at awareness level: which law, in force when, who is in scope, and what is an operator/technician's part?
 
@@ -366,9 +366,9 @@ Topic coverage after the Unit 15 rebalance of 2026-12-24 (122 questions; a quest
 
 **Answer:** Acknowledged-and-still-active: the operator has seen it, the condition remains, and the alarm stays visible until the level actually clears. Acknowledgement records awareness; only the process returning to normal (plus any reset logic) clears the alarm. Treating ack as reset hides live faults.
 
-### 87. In PID terms, what does the P term leave behind, what does the I term remove, and what new hazard does I bring?
+### 87. When do you stop troubleshooting, keep the machine stopped and escalate instead of pushing on?
 
-**Answer:** P reacts to present error but leaves a steady offset. I accumulates error over time and removes the offset, but brings integral windup when the output saturates. D anticipates rate of change and amplifies noise, so many noisy loops run PI only.
+**Answer:** Stop when the work leaves your authorisation or competence: a safety function defeated or in an unknown state, isolation or stored energy beyond your permit, repeated protective trips such as overload or earth fault, heat, smell or visible damage, faults inside a drive power stage, an unexplained online/offline program difference, or a 'fix' that needs a program or safety change or a bypass. Leave the machine in a safe state, lock and tag where required, inform the supervisor, and escalate with your evidence — symptom, first-out alarm, measurements, what you ruled out. Production pressure is neither a permit nor a qualification, and restart after escalation is deliberate, with permissives proven (Unit 16).
 
 ### 88. What is an alarm flood, roughly how many alarms in 10 minutes counts as one, and what design choices prevent it?
 

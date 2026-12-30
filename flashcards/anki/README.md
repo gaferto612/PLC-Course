@@ -1,23 +1,28 @@
 ---
 title: Anki deck
 description: >-
-  Download the prebuilt PLC-FastTrack Anki deck — 112 cards matching the
-  Obsidian source: 56 sprint cards plus 56 units cards — or rebuild it with the included script.
+  Download the prebuilt PLC-FastTrack Anki deck — 112 cards (56 sprint
+  cards plus 56 units cards; the Obsidian source is at 120 cards and the
+  binary lags it until rebuilt) — or rebuild it with the included script.
 ---
 # 🃏 Anki Deck
 
 The deck ships prebuilt: **[`plc-fasttrack.apkg`](plc-fasttrack.apkg)** — 112 cards:
 56 covering all six sprints, tagged `plc-fasttrack` plus `sprint-1` … `sprint-6`,
-and 56 units cards supporting the fifteen self-contained units.
+and 56 units cards supporting the sixteen self-contained units. The
+Obsidian source is at **120 cards** (56 sprint + 64 units, including
+8 Unit 16 troubleshooting cards); this prebuilt binary lags the source
+by those 8 cards until rebuilt.
 
-> The prebuilt `.apkg` holds the same 112 cards as the
-> [Obsidian source](../obsidian/all-sprints.md), but lags it on the
+> The prebuilt `.apkg` holds 112 cards; the
+> [Obsidian source](../obsidian/all-sprints.md) is at 120 cards, so the
+> binary lags it by the 8 Unit 16 troubleshooting cards, and also on the
 > PID_Compact card's Unit 8 classification and the IEC language note
 > until rebuilt (112 cards:
 > the 56 sprint cards plus 56 units cards on TIA Portal/PLCSIM,
 > program structure/data, HMI/alarms/recipes, PROFINET/industrial
 > communications, motors/drives/sensors, professional practice, PID and CTUD, supporting the
-> [fifteen self-contained units](../../docs/units/index.md)).
+> [sixteen self-contained units](../../docs/units/index.md)).
 
 ## 📥 Import it
 
