@@ -6,9 +6,9 @@ description: >-
 ---
 # Glossary
 
-> Vocabulary for the [seventeen self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
+> Vocabulary for the [eighteen self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
 
-A working glossary for PLC-FastTrack: the vocabulary of the seventeen self-contained units and the optional Bolton sprints.
+A working glossary for PLC-FastTrack: the vocabulary of the eighteen self-contained units and the optional Bolton sprints.
 
 ## A
 
@@ -298,3 +298,11 @@ A working glossary for PLC-FastTrack: the vocabulary of the seventeen self-conta
 | Trip lock | Serious drive fault state needing a mains power cycle after the cause is fixed, not just reset (Unit 17) |
 | LCP copy (0-50) | Store all parameters in the keypad / restore from it — the replace-drive backup path, verified after restore (Unit 17) |
 | MCA 120 / MCA 101 | Danfoss option cards: PROFINET / PROFIBUS DP; par. 8-10 chooses FC vs PROFIdrive control profile (Unit 17) |
+| Binary / hexadecimal | Base 2 (bits) and base 16 (0–9, A–F); one hex digit is exactly one nibble, so words and addresses print in hex (Unit 18) |
+| Two's complement | Signed-integer representation: top bit carries negative weight, one zero only; negate by inverting all bits and adding 1 (Unit 18) |
+| Integer overflow (wrap) | Past the type limit the value wraps silently — INT 32767 + 1 = −32768; totals belong in DINT or behind a range check (Unit 18) |
+| Bit mask | A word with 1s only at the bits of interest: AND tests, OR sets, AND NOT clears, XOR toggles, other bits untouched (Unit 18) |
+| Shift register | A word shifted one bit per movement event (never per scan) so each bit tracks one pocket/part down a conveyor (Unit 18) |
+| FIFO (queue) | First in, first out: part data pushed at the tail, popped at the head in order; full and empty handled explicitly (Unit 18) |
+| Endianness / SWAP | Byte/word order inside a multi-byte value; a meter/PLC mismatch garbles the value, `SWAP` rearranges it — prove against a known value (Unit 18) |
+| BCD (legacy) | Binary-coded decimal: each nibble one decimal digit, so 16#25 means 25, not 37; thumbwheels and old devices only (Unit 18) |

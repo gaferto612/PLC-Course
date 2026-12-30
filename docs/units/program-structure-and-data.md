@@ -425,7 +425,7 @@ what arithmetic means, and what overflows. The recognition set:
 | DATE_AND_TIME / DTL | 8 / 12 bytes | calendar date and clock time | timestamps, logs (DTL is the current Siemens type) |
 | STRING | up to 254 chars | text, declared `String[40]` | alarm texts, recipe names, barcodes |
 
-Choosing wrong has teeth: an INT total past 32767 wraps negative;
+Choosing wrong has teeth: an INT total past 32767 wraps negative (the number systems underneath these types — binary/hex, two's complement, overflow, masks — are [Unit 18 · Number systems and data](number-systems-and-data.md));
 REAL cannot hold every integer exactly, so exact totals belong in
 DINT; integer division truncates before a REAL destination can rescue
 it — convert first, then divide; and `T#5s` is 5000 ms inside, not

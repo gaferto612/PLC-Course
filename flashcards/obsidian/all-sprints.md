@@ -2,14 +2,14 @@
 title: Flashcard bundle — all sprints
 description: >-
   The complete PLC-FastTrack spaced-repetition deck covering all six sprints plus the
-  self-contained units (TIA Portal/PLCSIM, program structure/data, HMI, PROFINET/comms, PID, counters, systematic troubleshooting, Danfoss VLT), in Obsidian
-  Spaced Repetition format. This file is the current source (128 cards); the prebuilt Anki .apkg
-  still holds 112 cards — the binary lags this source (PID_Compact card's Unit 8 classification,
-  the IEC language note and the Unit 16–17 cards) until it is rebuilt.
+  self-contained units (TIA Portal/PLCSIM, program structure/data, HMI, PROFINET/comms, PID, counters, systematic troubleshooting, Danfoss VLT, number systems and data), in Obsidian
+  Spaced Repetition format. This file is the current source (136 cards); the prebuilt Anki .apkg
+  still holds 112 cards — the binary lags this source by 24 cards (PID_Compact card's Unit 8 classification,
+  the IEC language note and the Unit 16–18 cards) until it is rebuilt.
 ---
 # PLC-FastTrack Flashcard Bundle (Obsidian Spaced-Repetition format)
 
-A consolidated set of flashcards covering all six sprints plus units sections (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET/industrial comms, motors/drives/sensors, professional practice, PID, CTUD, systematic troubleshooting, Danfoss VLT commissioning) for the [seventeen self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current at 128 cards (56 sprint + 72 units), while the prebuilt Anki `.apkg` still holds 112 cards — the binary lags this source on the PID_Compact card's Unit 8 classification, the IEC language note below and the Unit 16–17 cards until rebuilt; see the [Anki README](../anki/README.md).
+A consolidated set of flashcards covering all six sprints plus units sections (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET/industrial comms, motors/drives/sensors, professional practice, PID, CTUD, systematic troubleshooting, Danfoss VLT commissioning, number systems and data) for the [eighteen self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current at 136 cards (56 sprint + 80 units), while the prebuilt Anki `.apkg` still holds 112 cards — the binary lags this source by 24 cards, on the PID_Compact card's Unit 8 classification, the IEC language note below and the Unit 16–18 cards, until rebuilt; see the [Anki README](../anki/README.md).
 
 Tags: `#plc-fasttrack`. Per-sprint tag e.g. `#sprint-1`.
 
@@ -599,3 +599,37 @@ MCA 120 = PROFINET, MCA 101 = PROFIBUS DP. Par. 8-10 selects FC profile vs PROFI
 EMC and discharge: two rules?
 ?
 Shielded motor cable, shield clamped full-contact both ends (no pigtails), 200 mm from signal cables, correct earthing. After isolation wait the label discharge time (4/7/15 min bands by frame, longer large) then prove-test-prove — STO/Off proves nothing.
+
+## Unit 18 — Number systems and data
+
+16#2F in binary and decimal — and why hex for words?
+?
+0010 1111 = 47. One hex digit is exactly one nibble (4 bits), so a hex word reads as its bit pattern digit by digit.
+
+Two's complement: 8-bit 1111 1111 and 1000 0000?
+?
+−1 and −128. Top bit weight −128; range −128…+127, one zero only. Negate: invert all bits, add 1.
+
+INT total at 32767, one more part — what shows, what is the fix?
+?
+It wraps silently to −32768 (16-bit two's complement, no saturation). Totals belong in DINT, or range-check before adding; UINT wraps 65535 → 0 the same way.
+
+Why does `IF Level_m = 2.5` on a computed REAL never run?
+?
+REAL is binary floating point (~7 digits): computed values land on the nearest representable number, the display rounds but equality does not. Compare with a tolerance: `ABS(Level_m - 2.5) < 0.01`.
+
+Test, set, clear bit 2 of a status word without touching the rest?
+?
+Test: AND 16#0004, non-zero means set. Set: OR 16#0004. Clear: AND NOT 16#0004. Toggle: XOR 16#0004.
+
+Shift register tracking faulty pockets to a reject gate: when does it shift?
+?
+On pocket movement (encoder/pocket-sensor edge, one pitch), never per scan: SHL the word, load the new pocket's fault bit at bit 0; after N shifts it reaches the gate bit — test with a mask.
+
+Modbus 32-bit total wildly wrong but bits all present — fault and fix?
+?
+Byte/word order (endianness) mismatch between meter and PLC assembly. Swap bytes in each word and/or swap the words (`SWAP`), then prove against a known value.
+
+Thumbwheel byte reads 16#25, operator set 25 — why not 37, and what proves a fault?
+?
+BCD: each nibble is a decimal digit, so 16#25 = 25, not hex 37. A nibble above 9 (A–F) is impossible in BCD — wiring/contact/conversion fault. Legacy literacy only.

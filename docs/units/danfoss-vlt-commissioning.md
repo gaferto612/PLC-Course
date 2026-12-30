@@ -576,7 +576,8 @@ universal bit table exists — there is a profile to name identically
 in PLC program, drive and record. Watch the conversation in
 16-00/16-80 (control word) and 16-03/16-84 (status word); their
 meaning depends on option and 8-10, so "running bit" on one line
-may differ on the next.
+may differ on the next. Reading single bits out of such a word with an
+AND mask is [Unit 18 · Number systems and data](number-systems-and-data.md).
 
 **Comms loss is a design decision.** Master silent — cable pulled,
 PLC stopped — means control-word timeout (alarm 17). Stop, coast,
