@@ -1,0 +1,110 @@
+{
+  "lab": "lab-08-counter-ctud",
+  "cases": [
+    {
+      "name": "Three separate pulses with gaps count to three",
+      "scans": [
+        {"inputs": {"Count_Pulse": true, "Reject_Pulse": false, "Reset": false, "PV": 10, "CV": 0, "Count_Prev": false, "Reject_Prev": false}, "expect": {"CV": 1, "Batch_Done": false, "Remaining": 9}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 10}, "expect": {"CV": 1, "Batch_Done": false, "Remaining": 9}},
+        {"inputs": {"Count_Pulse": true, "Reject_Pulse": false, "Reset": false, "PV": 10}, "expect": {"CV": 2, "Batch_Done": false, "Remaining": 8}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 10}, "expect": {"CV": 2, "Batch_Done": false, "Remaining": 8}},
+        {"inputs": {"Count_Pulse": true, "Reject_Pulse": false, "Reset": false, "PV": 10}, "expect": {"CV": 3, "Batch_Done": false, "Remaining": 7}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 10}, "expect": {"CV": 3, "Batch_Done": false, "Remaining": 7}}
+      ]
+    },
+    {
+      "name": "Pulse held high for four scans counts once",
+      "scans": [
+        {"inputs": {"Count_Pulse": true, "Reject_Pulse": false, "Reset": false, "PV": 10, "CV": 0, "Count_Prev": false, "Reject_Prev": false}, "expect": {"CV": 1, "Batch_Done": false, "Remaining": 9}},
+        {"inputs": {"Count_Pulse": true, "Reject_Pulse": false, "Reset": false, "PV": 10}, "expect": {"CV": 1, "Batch_Done": false, "Remaining": 9}},
+        {"inputs": {"Count_Pulse": true, "Reject_Pulse": false, "Reset": false, "PV": 10}, "expect": {"CV": 1, "Batch_Done": false, "Remaining": 9}},
+        {"inputs": {"Count_Pulse": true, "Reject_Pulse": false, "Reset": false, "PV": 10}, "expect": {"CV": 1, "Batch_Done": false, "Remaining": 9}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 10}, "expect": {"CV": 1, "Batch_Done": false, "Remaining": 9}}
+      ]
+    },
+    {
+      "name": "Reject pulses decrement the count",
+      "scans": [
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 10, "CV": 5, "Count_Prev": false, "Reject_Prev": false}, "expect": {"CV": 5, "Batch_Done": false, "Remaining": 5}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": true, "Reset": false, "PV": 10}, "expect": {"CV": 4, "Batch_Done": false, "Remaining": 6}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 10}, "expect": {"CV": 4, "Batch_Done": false, "Remaining": 6}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": true, "Reset": false, "PV": 10}, "expect": {"CV": 3, "Batch_Done": false, "Remaining": 7}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 10}, "expect": {"CV": 3, "Batch_Done": false, "Remaining": 7}}
+      ]
+    },
+    {
+      "name": "Reject at zero stays at zero (floor)",
+      "scans": [
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": true, "Reset": false, "PV": 5, "CV": 0, "Count_Prev": false, "Reject_Prev": false}, "expect": {"CV": 0, "Batch_Done": false, "Remaining": 5}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 5}, "expect": {"CV": 0, "Batch_Done": false, "Remaining": 5}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": true, "Reset": false, "PV": 5}, "expect": {"CV": 0, "Batch_Done": false, "Remaining": 5}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 5}, "expect": {"CV": 0, "Batch_Done": false, "Remaining": 5}}
+      ]
+    },
+    {
+      "name": "Reset mid-batch clears the count, counting resumes",
+      "scans": [
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 10, "CV": 7, "Count_Prev": false, "Reject_Prev": false}, "expect": {"CV": 7, "Batch_Done": false, "Remaining": 3}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": true, "PV": 10}, "expect": {"CV": 0, "Batch_Done": false, "Remaining": 10}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 10}, "expect": {"CV": 0, "Batch_Done": false, "Remaining": 10}},
+        {"inputs": {"Count_Pulse": true, "Reject_Pulse": false, "Reset": false, "PV": 10}, "expect": {"CV": 1, "Batch_Done": false, "Remaining": 9}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 10}, "expect": {"CV": 1, "Batch_Done": false, "Remaining": 9}}
+      ]
+    },
+    {
+      "name": "Reset wins over a fresh edge; pulse held through reset does not recount",
+      "scans": [
+        {"inputs": {"Count_Pulse": true, "Reject_Pulse": false, "Reset": false, "PV": 10, "CV": 4, "Count_Prev": false, "Reject_Prev": false}, "expect": {"CV": 5, "Batch_Done": false, "Remaining": 5}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 10}, "expect": {"CV": 5, "Batch_Done": false, "Remaining": 5}},
+        {"inputs": {"Count_Pulse": true, "Reject_Pulse": false, "Reset": true, "PV": 10}, "expect": {"CV": 0, "Batch_Done": false, "Remaining": 10}},
+        {"inputs": {"Count_Pulse": true, "Reject_Pulse": false, "Reset": false, "PV": 10}, "expect": {"CV": 0, "Batch_Done": false, "Remaining": 10}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 10}, "expect": {"CV": 0, "Batch_Done": false, "Remaining": 10}},
+        {"inputs": {"Count_Pulse": true, "Reject_Pulse": false, "Reset": false, "PV": 10}, "expect": {"CV": 1, "Batch_Done": false, "Remaining": 9}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 10}, "expect": {"CV": 1, "Batch_Done": false, "Remaining": 9}}
+      ]
+    },
+    {
+      "name": "Reaching PV exactly sets Batch_Done and Remaining 0",
+      "scans": [
+        {"inputs": {"Count_Pulse": true, "Reject_Pulse": false, "Reset": false, "PV": 3, "CV": 0, "Count_Prev": false, "Reject_Prev": false}, "expect": {"CV": 1, "Batch_Done": false, "Remaining": 2}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 3}, "expect": {"CV": 1, "Batch_Done": false, "Remaining": 2}},
+        {"inputs": {"Count_Pulse": true, "Reject_Pulse": false, "Reset": false, "PV": 3}, "expect": {"CV": 2, "Batch_Done": false, "Remaining": 1}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 3}, "expect": {"CV": 2, "Batch_Done": false, "Remaining": 1}},
+        {"inputs": {"Count_Pulse": true, "Reject_Pulse": false, "Reset": false, "PV": 3}, "expect": {"CV": 3, "Batch_Done": true, "Remaining": 0}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 3}, "expect": {"CV": 3, "Batch_Done": true, "Remaining": 0}}
+      ]
+    },
+    {
+      "name": "CV may exceed PV: no cap, Batch_Done stays, Remaining clamps at 0",
+      "scans": [
+        {"inputs": {"Count_Pulse": true, "Reject_Pulse": false, "Reset": false, "PV": 3, "CV": 2, "Count_Prev": false, "Reject_Prev": false}, "expect": {"CV": 3, "Batch_Done": true, "Remaining": 0}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 3}, "expect": {"CV": 3, "Batch_Done": true, "Remaining": 0}},
+        {"inputs": {"Count_Pulse": true, "Reject_Pulse": false, "Reset": false, "PV": 3}, "expect": {"CV": 4, "Batch_Done": true, "Remaining": 0}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 3}, "expect": {"CV": 4, "Batch_Done": true, "Remaining": 0}},
+        {"inputs": {"Count_Pulse": true, "Reject_Pulse": false, "Reset": false, "PV": 3}, "expect": {"CV": 5, "Batch_Done": true, "Remaining": 0}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 3}, "expect": {"CV": 5, "Batch_Done": true, "Remaining": 0}}
+      ]
+    },
+    {
+      "name": "Simultaneous count and reject edges cancel",
+      "scans": [
+        {"inputs": {"Count_Pulse": true, "Reject_Pulse": true, "Reset": false, "PV": 10, "CV": 5, "Count_Prev": false, "Reject_Prev": false}, "expect": {"CV": 5, "Batch_Done": false, "Remaining": 5}},
+        {"inputs": {"Count_Pulse": true, "Reject_Pulse": true, "Reset": false, "PV": 10}, "expect": {"CV": 5, "Batch_Done": false, "Remaining": 5}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 10}, "expect": {"CV": 5, "Batch_Done": false, "Remaining": 5}},
+        {"inputs": {"Count_Pulse": true, "Reject_Pulse": true, "Reset": false, "PV": 10}, "expect": {"CV": 5, "Batch_Done": false, "Remaining": 5}},
+        {"inputs": {"Count_Pulse": true, "Reject_Pulse": false, "Reset": false, "PV": 10}, "expect": {"CV": 5, "Batch_Done": false, "Remaining": 5}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 10}, "expect": {"CV": 5, "Batch_Done": false, "Remaining": 5}},
+        {"inputs": {"Count_Pulse": true, "Reject_Pulse": false, "Reset": false, "PV": 10}, "expect": {"CV": 6, "Batch_Done": false, "Remaining": 4}}
+      ]
+    },
+    {
+      "name": "PV = 0 is done immediately, even after reset",
+      "scans": [
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 0, "CV": 0, "Count_Prev": false, "Reject_Prev": false}, "expect": {"CV": 0, "Batch_Done": true, "Remaining": 0}},
+        {"inputs": {"Count_Pulse": true, "Reject_Pulse": false, "Reset": false, "PV": 0}, "expect": {"CV": 1, "Batch_Done": true, "Remaining": 0}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": false, "PV": 0}, "expect": {"CV": 1, "Batch_Done": true, "Remaining": 0}},
+        {"inputs": {"Count_Pulse": false, "Reject_Pulse": false, "Reset": true, "PV": 0}, "expect": {"CV": 0, "Batch_Done": true, "Remaining": 0}}
+      ]
+    }
+  ]
+}

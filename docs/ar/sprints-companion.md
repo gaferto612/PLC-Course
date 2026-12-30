@@ -114,6 +114,10 @@ IEC 61131-3:2025، واللغات الحالية هي LD (Ladder) وFBD وST وS
   (المقارنة والنقل والحساب) و[الدرس 11 · بنية البرنامج والبيانات](program-structure-and-data.md).
 - **مختبرات وأدوات:** [Lab 03: ملء وتفريغ خزان](../../challenge-labs/lab-03-tank-fill-drain/README.md)،
   [Lab 04: خلاط دفعات](../../challenge-labs/lab-04-batch-mixer/README.md)،
+  [Lab 07: مؤقّتات يدوياً TON/TOF](../../challenge-labs/lab-07-timer-ton-tof/README.md)،
+  [Lab 08: عدّاد يدوياً CTUD](../../challenge-labs/lab-08-counter-ctud/README.md)،
+  [Lab 09: تحجيم تناظري 4–20 mA](../../challenge-labs/lab-09-analog-scaling/README.md)
+  (شرح عربي في [دليل المختبرات](challenge-labs.md))،
   [ساحة المؤقّت والعدّاد](../../interactive-tools/timer-counter-playground/index.html)،
   دفتر `workbooks/05-timer-state-machines.ipynb`.
 - **الصفحة الإنجليزية:** [Sprint 5 — Timers, Counters, Registers](../../sprints/05-timers-counters-registers/README.md)

@@ -29,7 +29,7 @@ hide:
     <span class="plc-stat__label">Units · English + Arabic</span>
   </div>
   <div class="plc-stat plc-stat--amber">
-    <span class="plc-stat__num" data-count="6">0</span>
+    <span class="plc-stat__num" data-count="9">0</span>
     <span class="plc-stat__label">Challenge labs · auto-graded</span>
   </div>
   <div class="plc-stat plc-stat--green">
@@ -216,7 +216,7 @@ hide:
   <a class="plc-card" href="../challenge-labs/lab-01-traffic-light/">
     <span class="plc-card__icon">🧪</span>
     <span class="plc-card__title">Challenge Labs</span>
-    <span class="plc-card__body">Six structured-text labs from traffic lights to a full burner sequence — auto-graded against test vectors by our ST interpreter.</span>
+    <span class="plc-card__body">Nine structured-text labs from traffic lights and a burner sequence to hand-built timers, a CTUD counter and analog scaling with fault detection — auto-graded against test vectors by our ST interpreter, plus a guided TIA/PLCSIM practice lab.</span>
     <span class="plc-card__cta">Open Lab 01</span>
   </a>
 </div>

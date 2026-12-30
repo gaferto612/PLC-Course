@@ -58,19 +58,19 @@ Portal/PLCSIM work.
         <td class="plc-dash__status"></td>
         <td><a href="../units/timers-ton-tof-tp/"><strong>4 · Timers TON, TOF, TP</strong></a></td>
         <td>~4–5 h</td>
-        <td>Timer/counter playground · <a href="../ar/timers-ton-tof-tp/">بالعربية</a></td>
+        <td><a href="../../challenge-labs/lab-07-timer-ton-tof/">Lab 07 timers</a>, playground · <a href="../ar/timers-ton-tof-tp/">بالعربية</a></td>
       </tr>
       <tr data-sprint-id="u5">
         <td class="plc-dash__status"></td>
         <td><a href="../units/counters-ctu-ctd-ctud/"><strong>5 · Counters CTU, CTD, CTUD</strong></a></td>
         <td>~4–5 h</td>
-        <td>Playground (CTU only) · <a href="../ar/counters-ctu-ctd-ctud/">بالعربية</a></td>
+        <td><a href="../../challenge-labs/lab-08-counter-ctud/">Lab 08 counter</a>, playground (CTU only) · <a href="../ar/counters-ctu-ctd-ctud/">بالعربية</a></td>
       </tr>
       <tr data-sprint-id="u6">
         <td class="plc-dash__status"></td>
         <td><a href="../units/structured-text-from-zero/"><strong>6 · Structured Text from zero</strong></a></td>
         <td>~5 h</td>
-        <td>Labs 01–06 · <a href="../ar/structured-text-from-zero/">بالعربية</a></td>
+        <td>Labs 01–09 · <a href="../ar/structured-text-from-zero/">بالعربية</a></td>
       </tr>
       <tr data-sprint-id="u7">
         <td class="plc-dash__status"></td>
@@ -82,7 +82,7 @@ Portal/PLCSIM work.
         <td class="plc-dash__status"></td>
         <td><a href="../units/analog-scaling-pid-basics/"><strong>8 · Analog scaling &amp; PID basics</strong></a></td>
         <td>~4 h</td>
-        <td>Lab 03 thresholds only · <a href="../ar/analog-scaling-pid-basics/">بالعربية</a></td>
+        <td><a href="../../challenge-labs/lab-09-analog-scaling/">Lab 09 scaling</a>, Lab 03 thresholds · <a href="../ar/analog-scaling-pid-basics/">بالعربية</a></td>
       </tr>
       <tr data-sprint-id="u9">
         <td class="plc-dash__status"></td>
@@ -94,7 +94,7 @@ Portal/PLCSIM work.
         <td class="plc-dash__status"></td>
         <td><a href="../units/tia-portal-hands-on/"><strong>10 · TIA Portal hands-on (PLCSIM)</strong></a></td>
         <td>~6–8 h</td>
-        <td>PLCSIM itself · <a href="../ar/tia-portal-hands-on/">بالعربية</a></td>
+        <td><a href="../../challenge-labs/tia-plcsim-practice/">TIA practice lab</a>, PLCSIM · <a href="../ar/tia-portal-hands-on/">بالعربية</a></td>
       </tr>
       <tr data-sprint-id="u11">
         <td class="plc-dash__status"></td>

@@ -166,6 +166,8 @@ nav:
       - "الدرس 14 · المحركات ومحوّلات التردد والحساسات": docs/ar/motors-drives-and-sensors.md
       - "الدرس 15 · الممارسة المهنية": docs/ar/professional-practice.md
       - قاموس عربي–دنماركي–إنجليزي: reference/glossary-ar-da.md
+      - المختبرات العملية — دليل عربي: docs/ar/challenge-labs.md
+      - مختبر TIA/PLCSIM العملي: docs/ar/tia-plcsim-practice-lab.md
       - المراحل المرافقة لكتاب Bolton: docs/ar/sprints-companion.md
       - Sprint 0 — التهيئة (اختياري): docs/ar/sprint-00.md
       - ورقة مرجعية Sprint 0: docs/ar/sprint-00-cheatsheet.md
@@ -196,6 +198,10 @@ nav:
       - Lab 04 — Batch Mixer: challenge-labs/lab-04-batch-mixer/README.md
       - Lab 05 — Burner Sequence: challenge-labs/lab-05-burner-sequence/README.md
       - Lab 06 — Emergency Stop: challenge-labs/lab-06-emergency-stop/README.md
+      - Lab 07 — Timers by Hand (TON/TOF): challenge-labs/lab-07-timer-ton-tof/README.md
+      - Lab 08 — Counter by Hand (CTUD): challenge-labs/lab-08-counter-ctud/README.md
+      - Lab 09 — Analog Scaling 4–20 mA: challenge-labs/lab-09-analog-scaling/README.md
+      - TIA/PLCSIM Practice Lab: challenge-labs/tia-plcsim-practice/README.md
   - Interactive tools:
       - Car Factory Simulator: interactive-tools/car-factory-simulator/index.html
       - Ladder Playground: interactive-tools/ladder-simulator/index.html
