@@ -811,3 +811,5 @@ The following is optional:
   [PROFINET and industrial communications](profinet-and-industrial-comms.md)
   and [HMI, alarms and recipes](hmi-alarms-recipes.md), before any
   work on a real installation.
+
+Companion: [Electrical and control panel fundamentals](electrical-and-control-panel.md) (Unit 19) reads the panel these circuits live in — protection, earthing and 24 V distribution, with honest limits.

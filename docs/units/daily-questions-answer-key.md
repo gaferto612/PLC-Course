@@ -2,14 +2,14 @@
 title: Daily questions — answer key
 description: >-
   Answer key for the 122 daily PLC challenge questions, aligned to the
-  eighteen self-contained units, with a short explanation for every answer.
+  nineteen self-contained units, with a short explanation for every answer.
 ---
 
 # Daily questions — answer key
 
-These answers match `reference/daily-questions.txt` question for question, in the same order and numbering: question 1 here is line 1 of the bank. Every question is aligned to the eighteen self-contained units: topics the units once did not teach (BCD/octal drills, shift registers, FMEA/RPN scoring, R_TRIG as a named block, simulating in CODESYS instead of PLCSIM) were replaced with questions on taught material, the bank was rebalanced so Unit 10 (TIA Portal/PLCSIM) and Unit 5 (counters) are actually tested, rebalanced again for Unit 16 (systematic troubleshooting) and Unit 17 (Danfoss VLT commissioning), and again for Unit 18 (number systems and data) — which now teaches the BCD and shift-register material the bank once had to avoid. Try the question first, then read the answer.
+These answers match `reference/daily-questions.txt` question for question, in the same order and numbering: question 1 here is line 1 of the bank. Every question is aligned to the nineteen self-contained units: topics the units once did not teach (BCD/octal drills, shift registers, FMEA/RPN scoring, R_TRIG as a named block, simulating in CODESYS instead of PLCSIM) were replaced with questions on taught material, the bank was rebalanced so Unit 10 (TIA Portal/PLCSIM) and Unit 5 (counters) are actually tested, rebalanced again for Unit 16 (systematic troubleshooting) and Unit 17 (Danfoss VLT commissioning), again for Unit 18 (number systems and data) — which now teaches the BCD and shift-register material the bank once had to avoid — and again for Unit 19 (electrical and control panel fundamentals, reading and verification only). Try the question first, then read the answer.
 
-Topic coverage after the Unit 18 rebalance of 2026-12-30 (122 questions; a question spanning two units counts under both topics, so the coverage counts below sum to 134, not 122): safety 7, analog/PID including PID_Compact 9, Structured Text/languages 7, ladder/FBD 6, basics/scan 7, I/O wiring 6, TIA Portal/PLCSIM 7, program structure/data (Unit 11) 8, HMI/alarms/recipes (Unit 12) 8, PROFINET/industrial comms (Unit 13) 7, motors/drives/sensors (Unit 14) 8, professional practice (Unit 15) 7, timers 6, counters 6, SFC/GRAPH 5, systematic troubleshooting (Unit 16) 10, Danfoss VLT commissioning (Unit 17) 10, number systems and data (Unit 18) 10 — approximate coverage counts, not a primary-topic partition of the 122. Method: starting from the Unit 17 rebalance counts, each of the ten replaced questions was subtracted once from its primary topic (analog/PID −1, basics/scan −1, TIA Portal/PLCSIM −1, program structure/data −1, HMI/alarms/recipes −2, PROFINET/industrial comms −1, motors/drives/sensors −2, professional practice −1 — the over-covered topics, preferring duplicates: the 4–20 mA and PT100 repeats, the watchdog, the PLCSIM steps, the INT-wrap and backup questions the new material supersedes) and each new question counted once under number systems and data as its primary topic, even where it also touches another unit, so secondary topics are not inflated. Every unit remains covered at least five times. Ten questions were replaced for Unit 18, keeping the earlier rebalances intact.
+Topic coverage after the Unit 19 rebalance of 2026-12-30 (122 questions; a question spanning two units counts under both topics, so the coverage counts below sum to 134, not 122): safety 7, analog/PID including PID_Compact 6, Structured Text/languages 7, ladder/FBD 6, basics/scan 7, I/O wiring 6, TIA Portal/PLCSIM 7, program structure/data (Unit 11) 7, HMI/alarms/recipes (Unit 12) 5, PROFINET/industrial comms (Unit 13) 7, motors/drives/sensors (Unit 14) 6, professional practice (Unit 15) 6, timers 6, counters 6, SFC/GRAPH 5, systematic troubleshooting (Unit 16) 10, Danfoss VLT commissioning (Unit 17) 10, number systems and data (Unit 18) 10, electrical and control panel (Unit 19) 10 — approximate coverage counts, not a primary-topic partition of the 122. Method: starting from the Unit 18 rebalance counts, each of the ten replaced questions was subtracted once from its primary topic (analog/PID −3, HMI/alarms/recipes −3, motors/drives/sensors −2, program structure/data −1, professional practice −1 — the over-covered topics, preferring duplicates: PT100 and broken-wire repeats, alarm/HMI repeats, soft-starter and starter-device questions the new material supersedes) and each new question counted once under electrical and control panel as its primary topic. Every unit remains covered at least five times. Ten questions were replaced for Unit 19, keeping the earlier rebalances intact.
 
 !!! warning "Safety answers are study material"
     The safety answers explain principles taught in [Safety with honest limits](safety-honest-limits.md). They do not qualify anyone to design, modify or validate a safety function; that needs risk assessment, the applicable standards and qualified people.
@@ -152,17 +152,17 @@ Topic coverage after the Unit 18 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** Retain the batch total, recipe setpoint and start counter: totals, recipes and maintenance history should survive power loss (reviewed before use). Never retain Run_Command or 'was running' state: after power returns, motion needs a deliberate start. In optimized DBs Retain is set per variable; retentive memory is limited, so spend it defensibly.
 
-### 34. Why is a 3-wire PT100 the industrial default, and what error does 1 ohm of lead resistance cause in a 2-wire reading?
+### 34. A C16 MCB feeds a small motor circuit. Between what currents does its magnetic release trip instantly, what does the thermal release guarantee at 1.13 and 1.45 times rating, and why does a D curve demand a lower earth-fault loop impedance?
 
-**Answer:** A PT100 is 100 Ω at 0 °C rising about 0.385 Ω/°C (IEC 60751). In 2-wire, lead resistance adds directly: 1 Ω looks like about 2.6 °C. The third wire lets the RTD module/transmitter measure and cancel lead resistance (equal leads assumed); 4-wire removes it practically completely. Over distance, a head transmitter to 4–20 mA also gives live-zero wire-break signalling (Unit 14).
+**Answer:** C curve magnetic release trips instantly between 5 and 10 times rating: 80–160 A for a C16, guaranteed above 160 A. The thermal release is curve-independent (IEC 60898-1): it must not trip within 1 h at 1.13×In and must trip within 1 h at 1.45×In. A D curve (10–20×In) needs a much larger fault current to trip instantly, so the earth-fault loop impedance Zs must be correspondingly lower (Zs × Ia ≤ U0 with Ia the upper magnetic limit) or disconnection in time is not guaranteed — curve choice is checked against the loop, not just the load (Unit 19).
 
 ### 35. A PNP (sourcing) sensor is wired to a sinking input module. Is that correct or a wiring error, and why? What pairing would actually leave the input permanently off?
 
 **Answer:** Correct — that is exactly the right pairing: a PNP sensor sources current into a sinking input whose common is on 0 V. The pairing that leaves the input permanently OFF is PNP into a sourcing input (common on +24 V): no voltage difference, no current, input FALSE forever while the sensor lamp still lights.
 
-### 36. What does a broken wire look like on a 4-20 mA loop, and why can the PLC detect it?
+### 36. In a European panel you find green/yellow, blue, brown, black and grey conductors. Which function does each colour identify, and why is colour identification never proof that a conductor is dead or correctly connected?
 
-**Answer:** The loop current falls to 0 mA, below the 4 mA live zero, and Siemens counts go to underflow (about -32768 where no substitute is inserted). Because a real zero reading is 4 mA, 0 mA can only mean a broken loop, so the PLC can alarm it.
+**Answer:** Green/yellow is protective earth (PE) exclusively, blue is neutral (or 0 V in many DC panels), and brown/black/grey are L1/L2/L3 (IEC 60445, into which 60446 was merged). Colour is identification, not proof: old installations, other countries, swapped cores and plain mistakes all exist, so function is verified against the drawing and by measurement after isolation and prove-dead — never by trusting insulation colour (Unit 19).
 
 ### 37. Why does a reusable motor belong in an FB rather than an FC, and what must each of two pump calls have of its own?
 
@@ -176,9 +176,9 @@ Topic coverage after the Unit 18 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** The bounds are part of the array declaration `ARRAY[1..10] OF REAL`; element 11 does not exist. Depending on platform, an out-of-bounds access faults the CPU or reads neighbouring memory and returns a plausible-looking wrong value. A loop over an array must have known, in-bounds limits — that is also what makes it safe inside a scan.
 
-### 40. Soft starter versus VFD on a throttled centrifugal pump: which controls running speed and can save energy, and what honest check comes first?
+### 40. What is the difference between a gG fuse and an aM fuse, and why does an aM fuse on a motor circuit still need an overload relay beside it?
 
-**Answer:** The VFD: rectifier–DC link–inverter at chosen voltage/frequency makes speed a process variable, and affinity laws (flow ∝ speed, head ∝ speed², power ∝ speed³) reward slowing instead of throttling. A soft starter only ramps voltage at start/stop. First check static versus friction head: with large static lift, head capability falling with speed² can stop flow entirely, so savings are calculated per duty (Unit 14).
+**Answer:** gG is a general-purpose full-range fuse: it protects against overload and short circuit across its whole range. aM is a motor partial-range fuse: it tolerates motor starting current and only reliably clears short circuits above a threshold, so overload protection must come from a separate overload relay (or motor protection switch) set to the motor nameplate current. Swapping one for the other without that pairing silently removes overload protection (Unit 19).
 
 ### 41. What five questions must a change to a running PLC system answer before it happens, and when is the change finished?
 
@@ -192,9 +192,9 @@ Topic coverage after the Unit 18 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** Q goes TRUE on the rising edge and stays TRUE for exactly PT, then goes FALSE even if IN is still TRUE. It will not retrigger until IN has gone FALSE and risen again.
 
-### 44. Archived .zap snapshots versus Git with the TIA Portal Version Control Interface: what does each give you that the other does not?
+### 44. In Denmark, who may build or modify a tavle (control panel) and fixed strong-current installation, what does the autoriseret elinstallatør rule mean for a PLC technician, and where is the hedged boundary for control-system work?
 
-**Answer:** A .zap archive restores everything — program, hardware configuration, network settings and HMI — as one complete snapshot, but it is opaque: it cannot show which rung changed. VCI synchronises blocks, tag tables and data types to workspace files that Git tracks as text with history, differences and authors, but those exports do not replace the archive for complete restore. Practice uses both: VCI plus Git for history, a .zap archive for every released version. Multiuser Engineering solves simultaneous editing, a different problem.
+**Answer:** Under the Danish authorisation law (Lov nr 401 af 28/04/2014), strong-current installations — fixed wiring, tavler, connection/disconnection of machines — may only be done by authorised electrical contractor companies (autoriseret elinstallatørvirksomhed, authorised via Sikkerhedsstyrelsen). A PLC technician reads, verifies, measures within site rules and reports; building/modifying the panel or signing off protection is qualified/authorised work. Companies commercially producing or servicing control systems may install/service the non-strong-current control part (stk. 3) — the exact boundary is hedged and site rules plus the authorised company decide (Unit 19).
 
 ### 45. What is the difference between QU and QD on a CTUD counter?
 
@@ -208,9 +208,9 @@ Topic coverage after the Unit 18 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** If configured retentive, it resumes from its stored elapsed value after power returns instead of starting at zero. That is dangerous when a restarted process must re-prove a delay — for example a purge or cooling time that silently arrives already satisfied.
 
-### 48. Contactor, overload relay and breaker/fuses on a motor starter: what job does each do, and what does none of them prove?
+### 48. A three-phase Danfoss drive needs residual-current protection. Why can a Type AC RCD be blind on that circuit, which RCD type detects smooth DC residual current, and whose manual decides?
 
-**Answer:** Contactor switches motor power (AC-3 duty) under PLC/coil control with auxiliary feedback. Overload relay models motor heating and trips on sustained overcurrent, set near nameplate current, trip contact hardwired in the coil circuit. Breaker magnetic trip/fuses clear short circuits fast. None proves the process is healthy — dry-running, closed valve or broken coupling need process signals and designed logic (Unit 14).
+**Answer:** A three-phase drive rectifier can produce smooth DC and high-frequency residual currents. A Type AC RCD detects sinusoidal AC only and smooth DC can saturate its sensing core, blinding it even to AC faults. Type B detects smooth DC plus the waveforms of Types AC/A/F (IEC 62423); Type F covers single-phase inverter composite currents. The drive manufacturer's manual states the required type — follow it, and expect filter/cable leakage to matter for nuisance tripping (Unit 19, Unit 17).
 
 ### 49. Write the seal-in rung for a motor: START (NO), STOP (NC field contact), MOTOR coil. Which instruction symbol does STOP get, and why?
 
@@ -220,9 +220,9 @@ Topic coverage after the Unit 18 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** A zone groups assets sharing common security requirements (control, supervisory, operations, DMZ, office; safety separate). A conduit is the controlled path between zones — firewall rules, a jump host, a data diode. A security level (SL 1–4) states how strong protection must be, chosen by risk assessment. Modbus, PROFINET and PUT/GET carry no meaningful authentication, so anything that can reach the CPU can usually command it; architecture must decide reachability, with least privilege and time-limited, logged remote access.
 
-### 51. A latch coil shows rung power flow but the stored bit is 0. Which one should the HMI display, and why?
+### 51. A schematic designates a contactor -K3 in location +A1 under function =PUMP1. What do the =, + and - prefixes mean in IEC 81346, and how do cross-references and the terminal plan let you find the same device on another page?
 
-**Answer:** Display the stored bit, because that is the state the rest of the program and the output actually use. Rung power flow in an online view can mislead when set/reset or later rungs write the same bit — the double-coil trap in disguise.
+**Answer:** IEC 81346 reference designations: = is the function aspect (=PUMP1, what it does), + is the location aspect (+A1, where it sits), - is the product/device aspect (-K3, the physical contactor). The same designation appears on power pages, control pages and the terminal plan; cross-references point to the page/column where contacts and coil continue, and the terminal plan lists every external connection with wire numbers — together they let you trace one device through the whole drawing set and compare it with the as-built panel (Unit 19).
 
 ### 52. A batch counter must keep its count through a power failure. What decides whether CV survives, and what must you verify before trusting it?
 
@@ -240,9 +240,9 @@ Topic coverage after the Unit 18 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** Endianness mismatch: the meter sends its 32-bit value in a different byte/word order than the PLC assembles it (Modbus registers are 16-bit words; which word is high, and the byte order inside each word, varies by vendor). The bits are all there, just rearranged — hence a plausible-looking but wildly wrong magnitude. Fix by swapping bytes within each word and/or swapping the two words (Siemens `SWAP` on the WORD/DWORD, or the library's byte-order option), then prove it against a known value, not by eyeballing (Unit 18).
 
-### 56. A global DB declares Level_Sensors as Array[1..8] of BOOL and a FOR loop runs 1 TO 10. What happens at elements 9 and 10, and how do you guard a computed index?
+### 56. A 24 V DC load draws 10 A at the end of a 20 m one-way cable. Estimate the voltage drop in 2.5 mm² and in 6 mm² copper (rho about 0.0175 ohm·mm²/m), and why does the same cable look fine on a 400 V motor but fail here?
 
-**Answer:** Elements 9 and 10 do not exist in Array[1..8], so accessing them is a programming error: logged with the CPU staying in RUN on an S7-1200, STOP on an S7-1500 without OB121 or local error handling. Loop bounds must match the declaration, and a computed index is checked before access, for example only when (i >= 1) AND (i <= 8).
+**Answer:** Loop resistance R = 2·L·rho/A. At 2.5 mm²: R = 2×20×0.0175/2.5 = 0.28 ohm, drop = 10 A × 0.28 = 2.8 V, about 11.7% of 24 V — loads and sensors at the far end starve. At 6 mm²: R ≈ 0.117 ohm, drop ≈ 1.17 V, about 4.9%. The same absolute drop on 400 V is under 1%, which is why 24 V distribution is sized by voltage drop and branch fusing/selectivity, not ampacity alone. Awareness only — final sizing is qualified design (Unit 19).
 
 ### 57. What is the difference between a FUNCTION and a FUNCTION_BLOCK in IEC 61131-3?
 
@@ -358,9 +358,9 @@ Topic coverage after the Unit 18 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** NORM_X turns raw counts into a fraction of the configured range; SCALE_X turns that fraction into engineering units. NORM_X does not clamp: 32767 normalises to about 1.185, so check for overflow/underflow first, scale second, and clamp only with a warning bit.
 
-### 85. A high-level alarm chatters on and off at the limit. What two design features stop the chattering without hiding a real high level?
+### 85. What is the difference between PELV and SELV for a 24 V DC control supply, why is the 0 V rail usually bonded to earth in a panel, and what fault does a second accidental 0 V earth connection create?
 
-**Answer:** Deadband (hysteresis): trip at the limit, clear only below limit minus deadband. Add a short on/off delay so a wave or splash does not raise the alarm, and use separate high and high-high limits with different urgency.
+**Answer:** SELV secondary is separated and not earthed; PELV secondary is separated but one point (usually 0 V) is bonded to earth, which is the normal panel practice: faults then have a defined return path and protective devices can operate, and signal references stay stable. A second accidental 0 V-to-earth bond creates parallel earth paths: fault and shield currents wander through signal commons, causing intermittent faults and defeating single-point earthing/EMC discipline — find it, document it, let qualified people fix it (Unit 19).
 
 ### 86. An operator acknowledges a high-level alarm and the level is still high. What should the alarm state show, and why is acknowledgement not a reset?
 
@@ -408,9 +408,9 @@ Topic coverage after the Unit 18 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** Thumbwheels speak BCD (binary-coded decimal): each nibble is one decimal digit, so 16#25 means digits '2' and '5' = 25, while reading the same byte as plain binary/hex gives 37. Any nibble above 9 (A–F, e.g. 16#2A) is impossible in BCD and proves a wiring, contact or conversion fault. BCD is legacy literacy for old devices, not a modern design choice (Unit 18).
 
-### 97. What is the difference between an HMI tag and a PLC tag, and what does the acquisition cycle control?
+### 97. What is prospective short-circuit current at a panel, what does SCCR/Icw rating prove, and why can a correctly sized MCB still be the wrong device if its breaking capacity is too low?
 
-**Answer:** The PLC tag is the value in the controller; the HMI tag is the panel's named link to it over the connection. The acquisition cycle is how often the panel polls/updates that value: faster feels live but loads comms and panel; safety and fast interlocks never depend on HMI update speed.
+**Answer:** Prospective short-circuit current is the current that would flow at that point if a bolted fault occurred, set by the supply transformer and cable impedance — it can be kiloamperes in an industrial panel. SCCR (assembly short-circuit rating, Icw/Ipk in IEC 61439 language) proves the panel/devices withstand and clear that energy safely. An MCB with the right 16 A rating but breaking capacity below the prospective current can fail violently instead of clearing, so breaking capacity and assembly rating are checked against the supply, by qualified designers (Unit 19).
 
 ### 98. A recipe download from the HMI writes setpoints straight into the running DB. What staging pattern makes it safe?
 
@@ -448,9 +448,9 @@ Topic coverage after the Unit 18 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** No. Pretuning needs PV well away from setpoint: roughly |SP − PV| > 0.3 × span (1.5 m here) and > 0.5 × |SP| (1.25 m); 0.1 m fails both, so it refuses or measures noise. Check first: authorisation and plan, independent high-high protection alive, alarms and trend recording PV/SP/OP. Pretuning steps a real output on a real process; autotuning is not permission, and the loop is standard control, not the safety path.
 
-### 107. Basic Panel, Comfort Panel, Unified Comfort Panel: what actually differs for the programmer, beyond screen size?
+### 107. A panel is marked IP54 and another IP65. What does each digit promise, and why does a sealed IP65 panel still overheat if heat load and ventilation are not calculated?
 
-**Answer:** Capability and generation: Basic = small machines, limited tags/screens/alarms, no scripting; Comfort = larger, VBScript, wider archiving; Unified = the successor platform (HTML5/SVG, JavaScript, parameter sets for recipes). Classic projects do not download unchanged to Unified — migration is a project, so check the exact panel before promising reuse.
+**Answer:** First digit is solids/dust, second is water (IEC 60529): IP54 = dust-protected (limited ingress, no harmful deposits) and splash-proof; IP65 = dust-tight and protected against water jets. Sealing keeps dirt and water out and heat in: drives, PSUs and PLCs dissipate watts that must leave through walls, filters/fans or cooling, with derating at temperature — an IP65 box without a heat calculation cooks its electronics while looking perfectly protected (Unit 19).
 
 ### 108. How do you expose PLC data to a plant historian over OPC UA honestly — interface, security and failure behaviour?
 

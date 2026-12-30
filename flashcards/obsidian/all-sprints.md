@@ -3,13 +3,13 @@ title: Flashcard bundle — all sprints
 description: >-
   The complete PLC-FastTrack spaced-repetition deck covering all six sprints plus the
   self-contained units (TIA Portal/PLCSIM, program structure/data, HMI, PROFINET/comms, PID, counters, systematic troubleshooting, Danfoss VLT, number systems and data), in Obsidian
-  Spaced Repetition format. This file is the current source (136 cards); the prebuilt Anki .apkg
-  still holds 112 cards — the binary lags this source by 24 cards (PID_Compact card's Unit 8 classification,
-  the IEC language note and the Unit 16–18 cards) until it is rebuilt.
+  Spaced Repetition format. This file is the current source (144 cards); the prebuilt Anki .apkg
+  still holds 112 cards — the binary lags this source by 32 cards (PID_Compact card's Unit 8 classification,
+  the IEC language note and the Unit 16–19 cards) until it is rebuilt.
 ---
 # PLC-FastTrack Flashcard Bundle (Obsidian Spaced-Repetition format)
 
-A consolidated set of flashcards covering all six sprints plus units sections (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET/industrial comms, motors/drives/sensors, professional practice, PID, CTUD, systematic troubleshooting, Danfoss VLT commissioning, number systems and data) for the [eighteen self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current at 136 cards (56 sprint + 80 units), while the prebuilt Anki `.apkg` still holds 112 cards — the binary lags this source by 24 cards, on the PID_Compact card's Unit 8 classification, the IEC language note below and the Unit 16–18 cards, until rebuilt; see the [Anki README](../anki/README.md).
+A consolidated set of flashcards covering all six sprints plus units sections (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET/industrial comms, motors/drives/sensors, professional practice, PID, CTUD, systematic troubleshooting, Danfoss VLT commissioning, number systems and data, electrical and control panel) for the [nineteen self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current at 144 cards (56 sprint + 88 units), while the prebuilt Anki `.apkg` still holds 112 cards — the binary lags this source by 32 cards, on the PID_Compact card's Unit 8 classification, the IEC language note below and the Unit 16–19 cards, until rebuilt; see the [Anki README](../anki/README.md).
 
 Tags: `#plc-fasttrack`. Per-sprint tag e.g. `#sprint-1`.
 
@@ -633,3 +633,37 @@ Byte/word order (endianness) mismatch between meter and PLC assembly. Swap bytes
 Thumbwheel byte reads 16#25, operator set 25 — why not 37, and what proves a fault?
 ?
 BCD: each nibble is a decimal digit, so 16#25 = 25, not hex 37. A nibble above 9 (A–F) is impossible in BCD — wiring/contact/conversion fault. Legacy literacy only.
+
+## Unit 19 — Electrical and control panel
+
+60204-1 or 61439 — which standard is the panel?
+?
+EN/IEC 60204-1 = electrical equipment of the machine from its supply connection; IEC 61439-1/-2 = the switchgear/controlgear assembly (tavle) as a product. Both can apply side by side; installation rules (DS/HD 60364) sit upstream of the main switch. Reading/verification only — building and sign-off are qualified/authorised work.
+
+MCB curves B, C, D — instant trip and the thermal guarantee?
+?
+Magnetic: B 3–5×In, C 5–10×In, D 10–20×In (C16 guaranteed instant above 160 A). Thermal same for all: no trip 1 h at 1.13×In, trip within 1 h at 1.45×In. Higher curve needs lower earth-fault loop impedance to disconnect in time.
+
+gG versus aM fuse on a motor circuit?
+?
+gG = general full-range (overload + short circuit). aM = motor partial-range (rides starting current, clears short circuits only above a threshold) — overload protection must come from a separate overload relay/motor protection switch set to nameplate current.
+
+RCD type for a three-phase drive — and why Type AC can be blind?
+?
+Type B (smooth DC + AC/pulsating/mixed frequency, IEC 62423) where the drive manual requires it. Type AC sees sine AC only; smooth DC saturates its core and blinds it. Hierarchy B ⊃ F ⊃ A ⊃ AC; manufacturer manual decides.
+
+Conductor colours in a European panel — and the limit of colour?
+?
+PE green/yellow exclusively, N blue, L1 brown, L2 black, L3 grey (IEC 60445); 0 V often blue in DC panels. Colour is identification, never proof: verify against drawing and by measurement after isolation/prove-dead.
+
+24 V drop: 10 A, 20 m one-way, 2.5 mm² versus 6 mm²?
+?
+R = 2·L·ρ/A, ρCu ≈ 0.0175. 2.5 mm²: 0.28 Ω → 2.8 V drop (11.7%, too much). 6 mm²: ≈0.117 Ω → ≈1.17 V (4.9%). 24 V distribution is sized by drop and branch selectivity, not ampacity alone.
+
+PELV versus SELV, and the second 0 V earth bond?
+?
+SELV secondary unearthed; PELV 0 V bonded to earth at one point (normal panel practice, defined fault path). A second accidental bond makes parallel earth paths through signal commons — intermittent faults, broken EMC discipline. Find, document, qualified fix.
+
+IP54 versus IP65 — and why the sealed panel still overheats?
+?
+IP54 dust-protected + splash-proof; IP65 dust-tight + water jets (IEC 60529). Sealing traps heat: PSU/PLC/drive losses need wall dissipation, filtered ventilation or cooling with derating — heat calculation, not just an IP label.

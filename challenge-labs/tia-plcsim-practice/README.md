@@ -14,7 +14,7 @@ description: >-
 > [Unit 5 · Counters](../../docs/units/counters-ctu-ctd-ctud.md),
 > [Unit 8 · Analog scaling & PID](../../docs/units/analog-scaling-pid-basics.md),
 > [Unit 11 · Program structure & data](../../docs/units/program-structure-and-data.md).
-> The eighteen units are the main path; this lab is practice for them.
+> The nineteen units are the main path; this lab is practice for them.
 > Arabic version: [مختبر TIA/PLCSIM العملي](../../docs/ar/tia-plcsim-practice-lab.md).
 
 > **Time:** ~3–4 hours in one sitting, or two sittings inside a 21-day TIA trial

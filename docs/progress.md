@@ -1,20 +1,20 @@
 ---
 title: Progress dashboard
 description: >-
-  Track your way through the eighteen self-contained PLC units in one place — mark each unit
+  Track your way through the nineteen self-contained PLC units in one place — mark each unit
   not started, in progress or done, with links to the unit, its Arabic version and its
   supporting practice. The optional Bolton sprints are listed secondarily below.
 hide:
   - toc
 ---
 
-# 📊 Progress Dashboard — the eighteen units
+# 📊 Progress Dashboard — the nineteen units
 
 One line per unit, in the suggested order. Set a status and it is remembered
 in this browser — no GitHub account, no Issues, nothing leaves your machine.
 The status here and the roadmap on the [start page](index.md) are the same
 data, so ticking one updates the other. Times are reading plus solving the
-six exercises before reading their solutions; Units 10–18 include TIA
+six exercises before reading their solutions; Units 10–19 include TIA
 Portal/PLCSIM work.
 
 <div class="plc-dash" markdown="0">
@@ -143,6 +143,12 @@ Portal/PLCSIM work.
         <td><a href="../units/number-systems-and-data/"><strong>18 · Number systems &amp; data</strong></a></td>
         <td>~5–6 h</td>
         <td><a href="../../interactive-tools/number-converter/index.html">Number-base converter</a>, Workbook 02 · <a href="../ar/number-systems-and-data/">بالعربية</a></td>
+      </tr>
+      <tr data-sprint-id="u19">
+        <td class="plc-dash__status"></td>
+        <td><a href="../units/electrical-and-control-panel/"><strong>19 · Electrical &amp; control panel</strong></a></td>
+        <td>~5–6 h</td>
+        <td>Worked read-a-panel exercise in the unit; no separate lab yet · <a href="../ar/electrical-and-control-panel/">بالعربية</a></td>
       </tr>
     </tbody>
   </table>

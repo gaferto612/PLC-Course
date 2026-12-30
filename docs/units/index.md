@@ -1,13 +1,13 @@
 ---
 title: Self-contained units — no textbook needed
 description: >-
-  Eighteen complete PLC lessons that teach from zero with factory examples and
+  Nineteen complete PLC lessons that teach from zero with factory examples and
   worked exercises. No Bolton textbook and no GitHub account required.
 ---
 
 # Self-contained units — no textbook needed
 
-These eighteen lessons are the rebuilt core of PLC-FastTrack. Each one teaches its
+These nineteen lessons are the rebuilt core of PLC-FastTrack. Each one teaches its
 topic from zero — diagrams, ladder and Structured Text, worked examples with
 numbers, common beginner errors, exercises with full solutions, and a
 self-check — so you can learn without owning any textbook. The older sprint
@@ -35,6 +35,7 @@ Suggested order:
 16. [Systematic troubleshooting — finding faults without guessing](systematic-troubleshooting.md) — method first: evidence, half-split and I/O-first testing, multimeter and TIA diagnostic tools, eight worked fault cases, an inserted-fault drill bank and Danish fault reporting.
 17. [Danfoss VLT drive commissioning — FC 302 in practice](danfoss-vlt-commissioning.md) — LCP and parameter groups, nameplate motor data and AMA, reference/ramps/limits, STO, alarms, LCP/MCT 10 backup and replace-drive, MCA 120/101 comms, EMC and discharge safety.
 18. [Number systems and data — bits, types, overflow and honest arithmetic](number-systems-and-data.md) — binary and hex, two's complement, INT/DINT/REAL overflow and comparison, bit masks, shift registers, FIFO queues, byte order and SWAP, legacy BCD, and scaling arithmetic in the right order.
+19. [Electrical and control panel fundamentals — reading the tavle without pretending to build it](electrical-and-control-panel.md) — standards map (EN 60204-1 vs IEC 61439), panel anatomy, schematics and IEC 81346, conductor colours, fuses/MCBs/RCDs, cable and voltage-drop awareness, earthing/EMC, 24 V distribution, FAT checks and Danish as-built documentation. Reading and verification, not panel building.
 
 Practising with the daily challenge? The [daily questions answer key](daily-questions-answer-key.md) gives the answer and a short explanation for all 122 questions, in bank order.
 
@@ -65,6 +66,7 @@ where the exercises inside the unit are currently the only practice.
 | 16 · Systematic troubleshooting | ~5–6 h | Units 3, 9–10, 13–14 | Eight worked fault cases and a 10-drill inserted-fault bank in the unit; TIA/PLCSIM fault injection in the practice lab. **No separate tool yet** — live fault work follows site procedures and qualified-person boundaries | Daily bank (troubleshooting), flashcards Unit 16 section |
 | 17 · Danfoss VLT commissioning | ~5–6 h | Units 3, 9, 13–14, 16 | Worked pump commissioning and night-shift replace-drive scenario in the unit; Danfoss Learning free e-learning linked. **No separate tool or lab yet** — real drives need qualified hardware work and discharge waits | Daily bank (Danfoss/drives), flashcards Unit 17 section |
 | 18 · Number systems & data | ~5–6 h | Units 2, 6, 8, 11 | [Number-base converter](../../interactive-tools/number-converter/index.html) (binary/hex/BCD bit toggling); [Workbook 02](../../workbooks/README.md) (number systems); Sprint 2 companion | Daily bank (number/data), flashcards Unit 18 section |
+| 19 · Electrical & control panel | ~5–6 h | Units 3, 14, 16, 17 | Worked read-a-panel exercise in the unit; no separate lab yet | Daily bank (electrical/panel), flashcards Unit 19 section |
 
 Reference shelf for all units: [glossary](../../reference/glossary.md),
 [Arabic–Danish–English glossary](../../reference/glossary-ar-da.md),
