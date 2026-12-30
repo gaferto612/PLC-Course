@@ -34,6 +34,8 @@ description: >-
 [المحركات ومحوّلات التردد والحساسات](motors-drives-and-sensors.md)،
 [PROFINET والاتصالات الصناعية](profinet-and-industrial-comms.md)،
 و[HMI والإنذارات والوصفات](hmi-alarms-recipes.md).
+أعطال المحوّلات تحديداً: [تشغيل محوّل Danfoss VLT](danfoss-vlt-commissioning.md)
+(الدرس 17) يغطي الإنذارات وقفل العطل واستبدال المحوّل.
 
 حقائق الأجهزة والبرمجيات في هذا الدرس تحققت من وثائق Siemens
 وDanfoss وإرشادات عامة في كانون الأول 2026. أسماء القوائم

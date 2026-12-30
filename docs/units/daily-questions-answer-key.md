@@ -2,14 +2,14 @@
 title: Daily questions — answer key
 description: >-
   Answer key for the 122 daily PLC challenge questions, aligned to the
-  sixteen self-contained units, with a short explanation for every answer.
+  seventeen self-contained units, with a short explanation for every answer.
 ---
 
 # Daily questions — answer key
 
-These answers match `reference/daily-questions.txt` question for question, in the same order and numbering: question 1 here is line 1 of the bank. Every question is aligned to the sixteen self-contained units: topics the units do not teach (BCD/octal drills, shift registers, FMEA/RPN scoring, R_TRIG as a named block, simulating in CODESYS instead of PLCSIM) were replaced with questions on taught material, the bank was rebalanced so Unit 10 (TIA Portal/PLCSIM) and Unit 5 (counters) are actually tested, and rebalanced again for Unit 16 (systematic troubleshooting). Try the question first, then read the answer.
+These answers match `reference/daily-questions.txt` question for question, in the same order and numbering: question 1 here is line 1 of the bank. Every question is aligned to the seventeen self-contained units: topics the units do not teach (BCD/octal drills, shift registers, FMEA/RPN scoring, R_TRIG as a named block, simulating in CODESYS instead of PLCSIM) were replaced with questions on taught material, the bank was rebalanced so Unit 10 (TIA Portal/PLCSIM) and Unit 5 (counters) are actually tested, rebalanced again for Unit 16 (systematic troubleshooting), and again for Unit 17 (Danfoss VLT commissioning). Try the question first, then read the answer.
 
-Topic coverage after the Unit 16 rebalance of 2026-12-30 (122 questions; a question spanning two units counts under both topics, so the coverage counts below sum to 134, not 122): safety 12, analog/PID including PID_Compact 10, Structured Text/languages 7, ladder/FBD 6, basics/scan 8, I/O wiring 6, TIA Portal/PLCSIM 12, program structure/data (Unit 11) 10, HMI/alarms/recipes (Unit 12) 10, PROFINET/industrial comms (Unit 13) 8, motors/drives/sensors (Unit 14) 10, professional practice (Unit 15) 8, timers 6, counters 6, SFC/GRAPH 5, systematic troubleshooting (Unit 16) 10 — approximate coverage counts, not a primary-topic partition of the 122. Method: starting from the Unit 15 rebalance counts, each of the ten replaced questions was subtracted once from its primary topic (safety −4, analog/PID −3, Structured Text/languages −3 — the most over-covered topics, preferring duplicates) and each new question counted once under systematic troubleshooting as its primary topic, even where it also touches another unit, so secondary topics are not inflated. Every unit remains covered at least five times. Ten questions were replaced for Unit 16, keeping the earlier rebalances intact.
+Topic coverage after the Unit 17 rebalance of 2026-12-30 (122 questions; a question spanning two units counts under both topics, so the coverage counts below sum to 134, not 122): safety 7, analog/PID including PID_Compact 10, Structured Text/languages 7, ladder/FBD 6, basics/scan 8, I/O wiring 6, TIA Portal/PLCSIM 8, program structure/data (Unit 11) 9, HMI/alarms/recipes (Unit 12) 10, PROFINET/industrial comms (Unit 13) 8, motors/drives/sensors (Unit 14) 10, professional practice (Unit 15) 8, timers 6, counters 6, SFC/GRAPH 5, systematic troubleshooting (Unit 16) 10, Danfoss VLT commissioning (Unit 17) 10 — approximate coverage counts, not a primary-topic partition of the 122. Method: starting from the Unit 16 rebalance counts, each of the ten replaced questions was subtracted once from its primary topic (safety −5, TIA Portal/PLCSIM −4, program structure/data −1 — the most over-covered topics, preferring duplicates) and each new question counted once under Danfoss VLT commissioning as its primary topic, even where it also touches another unit, so secondary topics are not inflated. Every unit remains covered at least five times. Ten questions were replaced for Unit 17, keeping the earlier rebalances intact.
 
 !!! warning "Safety answers are study material"
     The safety answers explain principles taught in [Safety with honest limits](safety-honest-limits.md). They do not qualify anyone to design, modify or validate a safety function; that needs risk assessment, the applicable standards and qualified people.
@@ -58,9 +58,9 @@ Topic coverage after the Unit 16 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** Scan (cycle) time is the time for one full read–execute–write cycle. A pulse that starts and ends between two input reads never appears in the process image, so the program never sees it.
 
-### 11. What is the difference between a library type and a master copy in TIA Portal, and why is copy-pasting a motor block into twelve projects not a library?
+### 11. On a Danfoss FC 302, what does AMA (par. 1-29) do, when do you run it, and when must you not run a complete AMA?
 
-**Answer:** A library type is versioned and keeps its link to the library, so a new version of FB_Motor can be adopted deliberately by projects using it. A master copy is an unlinked snapshot: paste and forget, no version, no update path. Copy-pasting into twelve projects creates twelve private dialects that drift apart; a project library serves one project, a global library shares types between projects.
+**Answer:** Automatic Motor Adaptation measures the connected motor's electrical characteristics so the drive's motor model (especially VVC+ / Flux) matches the real motor instead of a generic one. Enter the nameplate data first (1-20 to 1-25), motor cold and stopped, then run AMA from par. 1-29 and follow the LCP prompts. Do not run a complete AMA on a permanent-magnet motor, and not with an LC/sine filter fitted (reduced AMA or none, per the manual) — current software also offers AMA II / rotating / test variants, so read the options your firmware shows (Unit 17).
 
 ### 12. What is the difference between a Cat 0 stop and a Cat 1 stop?
 
@@ -74,9 +74,9 @@ Topic coverage after the Unit 16 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** DOL draws roughly 6–8× full-load current, about 90–120 A, with full starting torque. In star each winding sees line voltage/√3, so line current and torque are each about one third of DOL: roughly 30–40 A and one-third torque. That rules out loads needing high breakaway torque (loaded conveyor, compressor against pressure) and suits unloaded centrifugal pumps/fans (Unit 14).
 
-### 15. In TIA Portal, what is the difference between a compile error and a compile warning, and which one blocks downloading?
+### 15. A pump motor nameplate reads 7.5 kW, 400 V, 50 Hz, 14.8 A, 2900 rpm. Which Danfoss FC 302 parameters take these values, and why must they come from the plate, not the drive size?
 
-**Answer:** Errors (red in the Inspector) block downloading and must all be fixed — an undefined tag, a wrong data type, a missing block. Warnings still allow download but announce something suspicious, such as an unused variable or overlapping address. Zero errors is the gate to downloading; warnings are read, understood, and only then accepted.
+**Answer:** Par. 1-20 motor power 7.5 kW, 1-22 motor voltage 400 V, 1-23 motor frequency 50 Hz, 1-24 motor current 14.8 A, 1-25 motor nominal speed 2900 rpm (with 1-00 configuration mode and 1-01 motor control principle set for the application). The drive protects and models the motor from these numbers — overload (ETR), current limit and slip compensation all scale from 1-24 — so entering the drive's rating instead of the motor's leaves a smaller motor unprotected and a larger one nuisance-tripping. Copy the plate of the motor actually wired, star or delta as connected (Unit 17).
 
 ### 16. Why is the watchdog timer important in a PLC?
 
@@ -106,9 +106,9 @@ Topic coverage after the Unit 16 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** A GRAPH sequencer is a function block whose instance DB holds the sequence state (active steps, step times, mode and fault flags), called every scan by a calling block as a single instance. It runs on S7-1500 (and older S7-300/400), not on S7-1200 — the Units 10–12 tank project needs an S7-1500 in PLCSIM to practise GRAPH. Steps, transitions, branches and qualifier thinking are the SFC concept of Unit 7; GRAPH adds Siemens modes, interlock/supervision machinery and HMI diagnostics around them.
 
-### 23. In TIA Portal, why give signals PLC tag names like `Tank_High_Level` instead of using absolute addresses like `%I0.3` everywhere in the program?
+### 23. A Danfoss drive must run a fan from a 4-20 mA PLC signal with 20 s ramps and a 25 Hz minimum. Which parameter groups do you touch?
 
-**Answer:** Tags make logic readable and maintainable: `Tank_High_Level` says what the signal means at 3 a.m. during fault-finding, while `%I0.3` says only where it is wired. Keep absolute addresses in the tag table only, so rewiring changes one line, not fifty rungs.
+**Answer:** Reference and ramps are group 3-**: par. 3-15 Reference Resource 1 selects the analog input (terminal 53/54 configured in group 6-** for 4-20 mA scaling), 3-02/3-03 set minimum/maximum reference, and 3-41/3-42 set ramp-up/ramp-down times (20 s). Speed limits live in group 4-**: 4-11/4-13 are RPM limits and 4-12/4-14 are Hz limits, so the 25 Hz floor goes in 4-12 — mixing the Hz and RPM pairs is a classic commissioning error. Prove it: command 0%, 50%, 100% from the PLC and read back reference and output frequency in group 16-** readouts (Unit 17).
 
 ### 24. What is PLCSIM, and what are the steps from a compiled TIA project to a running simulated CPU?
 
@@ -118,17 +118,17 @@ Topic coverage after the Unit 16 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** By its device name, stored retentively in the device and assigned during commissioning (selected by MAC address, confirmed with flash-LED identify) or by the controller from configured topology. The MAC address identifies the hardware for naming; the IP address is normally assigned by the IO controller from the project at startup. A perfect IP plan with a wrong or missing name still gives a dark station.
 
-### 26. Why do safety functions usually require dual-channel inputs?
+### 26. What is STO on a Danfoss FC 302 (terminal 37, par. 5-19), what rating does Danfoss claim, and what does it not do?
 
-**Answer:** One fault — a welded contact, short or broken wire — must not defeat the function. Two channels let the safety device compare them, detect disagreement and go to the safe state.
+**Answer:** Safe Torque Off removes the drive's ability to produce motor torque when terminal 37 is de-energised — a stop category 0 function. Danfoss rates the FC 302 STO at Category 3 / PL d (ISO 13849-1) and SIL 2 / SILCL 2 (IEC 61508/62061), when wired and used as the manual specifies. It does not isolate mains voltage and does not provide electrical safety: the DC link and motor terminals can still be live, so isolation, lockout and prove-dead are still required before touching anything. STO is one element of a safety function designed by risk assessment, never a job for the standard PLC program (Unit 17).
 
 ### 27. What is a "force" in PLC terminology and why is it dangerous to leave active?
 
 **Answer:** A force overrides a value in the PLC regardless of the field or program. Left active it can keep an output energised or hide a real fault, so it must be removed, documented and never left on a running machine.
 
-### 28. What does ISO 13849 measure and what is a Performance Level?
+### 28. Night shift: a Danfoss FC 302 has failed and a spare is on the shelf. How do you move the parameters, and what do you check before running?
 
-**Answer:** ISO 13849 covers safety-related parts of machinery control systems; a Performance Level (PL a to e) rates how reliably a complete safety function performs, from architecture, diagnostics and component data. PL describes the whole function — sensor, logic, actuator — not a single device.
+**Answer:** Best case the parameters were backed up before the failure: LCP copy par. 0-50 [1] All to LCP stores them in the keypad, or an MCT 10 project file holds them on a PC. Fit the spare (same type/voltage/power class, option cards moved or matched), restore with 0-50 [2] All from LCP or download from MCT 10, then verify — do not trust the copy blindly: motor data 1-20 to 1-25 against the nameplate, reference resource and ramps, digital input functions, STO terminal 37 wiring and par. 5-19, comms option and address/name. Run first in Hand at low speed, check rotation direction, then Auto and prove the process over a full cycle. Record the swap and take a fresh backup (Unit 17).
 
 ### 29. A line trips and the HMI shows fourteen alarms within seconds. Why hunt the first-out alarm, and how do you separate cause from consequences?
 
@@ -266,9 +266,9 @@ Topic coverage after the Unit 16 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** Parallel divergence and convergence are drawn, not encoded: branches run together and the chart waits for all of them. In ladder the same recipe becomes flags and interlocks that are hard to read and easy to get subtly wrong. Several steps can be active at once in parallel branches — that is the point.
 
-### 62. In TIA Portal simulation, when do you use watch-table modify, and when would forcing be the wrong tool?
+### 62. On a Danfoss drive, what is the difference between a warning, an alarm (trip) and trip lock, and where do you read the history?
 
-**Answer:** Modify in a watch table sets an input/memory value the program and field can still overrule — the normal test bench in PLCSIM. Forcing overrides program and real signals until removed; on a real plant it needs site procedures and permits, must never touch safety signals, and every force must be removed and verified. For learning and testing logic, modify is the right tool.
+**Answer:** A warning means the drive keeps running but a limit is being approached or a condition is abnormal — act before it becomes a stop. An alarm trips the drive: output is removed and the motor coasts or ramps per configuration, and the cause must clear before reset. Trip lock is a serious fault state that needs a power cycle (mains off/on) after the cause is fixed, not just a reset press. Read the alarm/fault log in group 15-** (15-3*, last 10 on the LCP, naming varies with software version) and the readouts in 16-** before resetting — resetting first destroys the evidence, exactly like acknowledging every HMI alarm (Units 16-17).
 
 ### 63. What are the limits of forcing during troubleshooting: when is it acceptable, what must never be forced, and what discipline surrounds it?
 
@@ -278,9 +278,9 @@ Topic coverage after the Unit 16 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** An interlock is a condition guarding actions marked with the interlock link -(C)-: while it is false those actions are suspended, but the step stays active and its transition can still fire. A supervision is a condition that must not become true while the step is active (step time exceeded, high-high level); if it does, GRAPH raises a supervision error, halts advancement and requires acknowledgement. Neither is a safety function — both are standard program logic.
 
-### 65. In TIA Portal, why do you put reusable logic in a function block with an instance DB instead of copying rungs?
+### 65. A Siemens PLC must control a Danfoss FC 302 over PROFINET. Which option card, which parameter chooses the control profile, and what must be designed for comms loss?
 
-**Answer:** One tested block, many instances: each instance DB holds that motor's or valve's own state, timers and settings. Copying rungs multiplies bugs and makes every later fix a search-and-replace across the program.
+**Answer:** PROFINET needs the MCA 120 option card (PROFIBUS DP is the MCA 101). Par. 8-10 Control Word Profile selects the FC profile or the PROFIdrive profile, which changes the control/status word bit meanings — the PLC program, telegram choice and this parameter must agree, or start/reference bits land in the wrong places. Design the loss behaviour deliberately: on communication timeout the drive must go to the state the process needs (stop, hold, or a defined preset speed), the PLC must detect it via status/diagnostics, and the HMI must show 'drive comms lost' as itself, not a frozen plausible speed (Units 13 and 17).
 
 ### 66. In ST, why must a TON timer instance be called on every scan, and what goes wrong if you call it only inside an IF that is sometimes false?
 
@@ -298,9 +298,9 @@ Topic coverage after the Unit 16 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** The contactor feedback does not match the command: a contactor is welded, stuck, miswired or its auxiliary contact has failed. The relay refuses reset because it cannot prove power was actually removed — find the faulty contactor, do not jumper the loop.
 
-### 70. Why must an E-stop be hardwired (or safety-rated) instead of being a normal PLC input?
+### 70. Why does Danfoss demand a shielded motor cable with the shield clamped at both ends, and what goes wrong with a pigtail?
 
-**Answer:** A normal input plus standard program is an operational stop at best — one fault can defeat it and nothing proves power was removed. An E-stop needs a classified safety path, category 0 or 1, that removes power or torque with monitored devices.
+**Answer:** The drive output is fast PWM edges that radiate and conduct high-frequency noise; the shield is the return path that keeps that noise inside the cable system instead of through the plant's signal wiring and earth network. Clamp the shield with full contact (clamp/gland) at drive and motor, keep motor cables separated from signal cables (Danfoss guidance: 200 mm), and earth correctly. A twisted pigtail has high impedance at high frequency, so the shield effectively stops shielding where it matters — symptoms are encoder/analog noise, comms errors and nuisance earth-fault or overcurrent trips that look like 'drive problems' (Unit 17).
 
 ### 71. PROFINET communication to a running VFD is lost. What designed behaviour and HMI display are required, and what interface discipline prevents private dialects?
 
@@ -310,9 +310,9 @@ Topic coverage after the Unit 16 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** List every permissive and interlock condition in the rung or FB interface — Stop_OK, guard closed, overload healthy, drive ready, level acceptable, correct mode, no latched fault, downstream ready — and monitor them online to find the first one that is FALSE. That first false permissive is your half-split boundary: compare its field device, terminal and input image, remembering NC healthy wiring means TRUE means 'healthy', so a broken wire reads as a missing permissive. Do not jumper the chain to find the culprit; that defeats the protection you are testing. If every permissive is TRUE, move on to the command path, mode selection, output image and contactor feedback (Unit 16).
 
-### 73. A colleague says: "emergency stop, category 1, Category 3 architecture, PL d." Why are the two category numbers not the same thing?
+### 73. You have isolated a Danfoss FC 302 to change the motor cable. How long before you may touch the terminals, and how do you prove it?
 
-**Answer:** Stop category (IEC 60204-1) describes stopping and power behaviour: category 1 brakes then removes power. ISO 13849 Category describes control architecture: Category 3 tolerates a single fault without losing the function. Same word, different standards — merging the numbers means understanding neither.
+**Answer:** Isolating the mains does not make the drive dead: the DC-link capacitors hold charge. Danfoss specifies discharge wait bands by frame/voltage — 4, 7 or 15 minutes in the 0.25-75 kW guide, longer for large frames — and the label on the drive itself is the authority for that unit. Wait the stated time, lock and tag the isolator, then prove dead with a correctly rated tester proved before and after (prove-test-prove) at the terminals you will touch. STO, Off/Reset on the LCP and a stopped motor prove nothing about terminal voltage (Units 16-17).
 
 ### 74. A fault clears itself before you arrive, twice a shift. How do you hunt an intermittent fault without destroying the evidence?
 
@@ -504,9 +504,9 @@ Topic coverage after the Unit 16 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** Records/day x bytes/record x retention days, checked against the exact panel's storage and log limits before commissioning. Log on change or at a sane cycle, archive/export and rotate, and remember a panel log is not a historian — long-term history belongs in a proper historian/SCADA layer.
 
-### 121. What is the difference between a hazard and a risk in a machinery risk assessment, and why does the same blade change risk inside a closed housing?
+### 121. A Danfoss drive trips on motor overload (ETR) twice a shift. What do you check before anyone raises a limit?
 
-**Answer:** A hazard is the potential to cause harm — the sharp rotating blade. Risk combines probability and severity of harm in actual use: exposed on a bench it is high, inside a closed housing opened only with a tool it is far lower. The hazard did not change; the risk did.
+**Answer:** ETR is the drive's thermal model of the motor, fed by par. 1-24 motor current — so first verify 1-20 to 1-25 against the actual nameplate and connection; wrong motor data makes the model lie. Then measure: actual current in 16-** readouts versus nameplate, speed and load (a pump against a closed valve or a fan with blocked filters works harder), motor cooling (fan cowl, dust, ambient, slow running without forced ventilation), and starts per hour. Raising current limit or disabling ETR to stop trips removes the motor's protection — the Unit 14 overload-relay lesson in parameter form. Fix the load, cooling or data; record it (Unit 17).
 
 ### 122. Choose the timer: (a) alarm only if level stays high 10 s; (b) fan runs on 3 min after stop; (c) one 2 s lubrication shot per press. Name each timer and the question that decides it.
 

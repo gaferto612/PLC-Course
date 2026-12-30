@@ -6,7 +6,7 @@ description: >-
 ---
 # Pre-Assessment
 
-> **Main path first:** the [sixteen self-contained units](../../docs/units/index.md) (English and Arabic, no textbook) are the course's main path. This sprint is the optional Bolton companion's orientation.
+> **Main path first:** the [seventeen self-contained units](../../docs/units/index.md) (English and Arabic, no textbook) are the course's main path. This sprint is the optional Bolton companion's orientation.
 
 20 questions. Don't look anything up. Score yourself honestly.
 

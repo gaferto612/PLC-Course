@@ -8,11 +8,11 @@ Why is double-coiling considered a programming bug?
 A filler stops mid-cycle with no obvious alarm. What is the systematic troubleshooting method, and how do half-split and I/O-first stop you guessing?
 IEC 61131-3 once listed five languages. Which four remain current (LD, FBD, ST, SFC), what happened to IL, and which language is best suited for batch sequences?
 What is "scan time" and why does a fast input pulse risk being missed?
-What is the difference between a library type and a master copy in TIA Portal, and why is copy-pasting a motor block into twelve projects not a library?
+On a Danfoss FC 302, what does AMA (par. 1-29) do, when do you run it, and when must you not run a complete AMA?
 What is the difference between a Cat 0 stop and a Cat 1 stop?
 Why must STOP buttons typically be wired with NC contacts?
 A 15 A pump motor starts direct-on-line, then the same motor is started star-delta. Estimate both starting currents and the star-delta torque, and which loads does star-delta rule out?
-In TIA Portal, what is the difference between a compile error and a compile warning, and which one blocks downloading?
+A pump motor nameplate reads 7.5 kW, 400 V, 50 Hz, 14.8 A, 2900 rpm. Which Danfoss FC 302 parameters take these values, and why must they come from the plate, not the drive size?
 Why is the watchdog timer important in a PLC?
 A colleague says 'we have a backup': one eight-month-old project archive on the engineering PC, HMI never backed up, drive parameters only in the drives, archive never retrieved. What is missing, and what three rules turn files into a backup system?
 A CTU counter has PV = 24 and has counted 23 bottles. What are CV and Q, and what happens on the next bottle's rising edge?
@@ -20,12 +20,12 @@ What does startup OB100 do, when does it run, and what must it never do?
 On a CTUD counter, what do the R and LD inputs each do, and why does resetting at the wrong moment lose a part?
 Why is the seal-in latch the most common rung pattern in industrial control?
 In TIA Portal GRAPH, what is the sequencer built from, which CPU families can run it, and how does it relate to the SFC concept?
-In TIA Portal, why give signals PLC tag names like `Tank_High_Level` instead of using absolute addresses like `%I0.3` everywhere in the program?
+A Danfoss drive must run a fan from a 4-20 mA PLC signal with 20 s ramps and a 25 Hz minimum. Which parameter groups do you touch?
 What is PLCSIM, and what are the steps from a compiled TIA project to a running simulated CPU?
 A PROFINET IO device has a MAC address, a device name (NameOfStation) and an IP address. Which one does the IO controller find it by, and who normally assigns the IP address?
-Why do safety functions usually require dual-channel inputs?
+What is STO on a Danfoss FC 302 (terminal 37, par. 5-19), what rating does Danfoss claim, and what does it not do?
 What is a "force" in PLC terminology and why is it dangerous to leave active?
-What does ISO 13849 measure and what is a Performance Level?
+Night shift: a Danfoss FC 302 has failed and a spare is on the shelf. How do you move the parameters, and what do you check before running?
 A line trips and the HMI shows fourteen alarms within seconds. Why hunt the first-out alarm, and how do you separate cause from consequences?
 A level channel shows bad quality and you measure 0 mA in the loop. How do you diagnose the broken 4-20 mA loop segment by segment?
 Before a planned change, online/offline comparison shows three blocks different with no log entry. What do you do, in what order, and what do you refuse?
@@ -59,18 +59,18 @@ What is a UDT (PLC data type), how does it differ from an inline STRUCT, and how
 In SFC, what is the difference between the N, S, and P action qualifiers?
 An SFC step must run a pump for exactly 10 seconds even if the step exits early. Which qualifier pattern do you need?
 What makes SFC better than a ladder state machine for a batch recipe with parallel branches?
-In TIA Portal simulation, when do you use watch-table modify, and when would forcing be the wrong tool?
+On a Danfoss drive, what is the difference between a warning, an alarm (trip) and trip lock, and where do you read the history?
 What are the limits of forcing during troubleshooting: when is it acceptable, what must never be forced, and what discipline surrounds it?
 In GRAPH, what is the difference between an interlock and a supervision on a step, and which one can halt advancement?
-In TIA Portal, why do you put reusable logic in a function block with an instance DB instead of copying rungs?
+A Siemens PLC must control a Danfoss FC 302 over PROFINET. Which option card, which parameter chooses the control profile, and what must be designed for comms loss?
 In ST, why must a TON timer instance be called on every scan, and what goes wrong if you call it only inside an IF that is sometimes false?
 An S7-1500 accesses outside a DB at runtime with no OB121 loaded. What happens, what changes if an empty OB121 is loaded, and how does an S7-1200 differ?
 The fill valve and level switches sit on a remote ET 200 station that dies mid-fill. What must happen to inputs, outputs, sequence and restart — and why is that still not a safety function?
 What does it mean when a safety relay's feedback loop (EDM) refuses to reset?
-Why must an E-stop be hardwired (or safety-rated) instead of being a normal PLC input?
+Why does Danfoss demand a shielded motor cable with the shield clamped at both ends, and what goes wrong with a pigtail?
 PROFINET communication to a running VFD is lost. What designed behaviour and HMI display are required, and what interface discipline prevents private dialects?
 A motor will not start: Start is pressed, no fault is shown. How do you walk the permissive chain to find the blocker?
-A colleague says: "emergency stop, category 1, Category 3 architecture, PL d." Why are the two category numbers not the same thing?
+You have isolated a Danfoss FC 302 to change the motor cable. How long before you may touch the terminals, and how do you prove it?
 A fault clears itself before you arrive, twice a shift. How do you hunt an intermittent fault without destroying the evidence?
 Why does a Category 1 stop need power held during deceleration, and what happens if it drops early?
 An E-stop is pressed while the machine is merely Ready, not running. What must the standard PLC do with its power-permit coordination signal, why — and why can that signal never be part of the safety path itself?
@@ -118,5 +118,5 @@ A contractor wants PUT/GET enabled so a PC tool can read any DB it needs, on one
 What is STO in a drive, which stop category is it, and why is it neither electrical isolation nor a job for a standard PLC stop?
 Why put a flow totaliser in a cyclic interrupt OB (for example OB35 at 100 ms) instead of OB1, and what discipline keeps interrupt code safe?
 The HMI data log fills the panel storage after a month. What design arithmetic should have prevented the surprise?
-What is the difference between a hazard and a risk in a machinery risk assessment, and why does the same blade change risk inside a closed housing?
+A Danfoss drive trips on motor overload (ETR) twice a shift. What do you check before anyone raises a limit?
 Choose the timer: (a) alarm only if level stays high 10 s; (b) fan runs on 3 min after stop; (c) one 2 s lubrication shot per press. Name each timer and the question that decides it.

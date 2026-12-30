@@ -2,14 +2,14 @@
 title: Flashcard bundle — all sprints
 description: >-
   The complete PLC-FastTrack spaced-repetition deck covering all six sprints plus the
-  self-contained units (TIA Portal/PLCSIM, program structure/data, HMI, PROFINET/comms, PID, counters, systematic troubleshooting), in Obsidian
-  Spaced Repetition format. This file is the current source (120 cards); the prebuilt Anki .apkg
+  self-contained units (TIA Portal/PLCSIM, program structure/data, HMI, PROFINET/comms, PID, counters, systematic troubleshooting, Danfoss VLT), in Obsidian
+  Spaced Repetition format. This file is the current source (128 cards); the prebuilt Anki .apkg
   still holds 112 cards — the binary lags this source (PID_Compact card's Unit 8 classification,
-  the IEC language note and the Unit 16 cards) until it is rebuilt.
+  the IEC language note and the Unit 16–17 cards) until it is rebuilt.
 ---
 # PLC-FastTrack Flashcard Bundle (Obsidian Spaced-Repetition format)
 
-A consolidated set of flashcards covering all six sprints plus units sections (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET/industrial comms, motors/drives/sensors, professional practice, PID, CTUD, systematic troubleshooting) for the [sixteen self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current at 120 cards (56 sprint + 64 units), while the prebuilt Anki `.apkg` still holds 112 cards — the binary lags this source on the PID_Compact card's Unit 8 classification, the IEC language note below and the Unit 16 cards until rebuilt; see the [Anki README](../anki/README.md).
+A consolidated set of flashcards covering all six sprints plus units sections (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET/industrial comms, motors/drives/sensors, professional practice, PID, CTUD, systematic troubleshooting, Danfoss VLT commissioning) for the [seventeen self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current at 128 cards (56 sprint + 72 units), while the prebuilt Anki `.apkg` still holds 112 cards — the binary lags this source on the PID_Compact card's Unit 8 classification, the IEC language note below and the Unit 16–17 cards until rebuilt; see the [Anki README](../anki/README.md).
 
 Tags: `#plc-fasttrack`. Per-sprint tag e.g. `#sprint-1`.
 
@@ -565,3 +565,37 @@ Timestamps, first-out alarm, diagnostic-buffer events, LED states/photos, trends
 What belongs in a fault report / shift handover?
 ?
 Precise symptom and machine state, time and exact first-out alarm, diagnostic events, measurements as values with units and test points, what was checked and ruled out, anything changed/forced/bypassed and its removal, parts used, temporary state and risks, proven over a full cycle or still intermittent — plus next step and owner. Facts separate from guesses.
+
+## Unit 17 — Danfoss VLT commissioning
+
+FC 302 motor data: which parameters, from where?
+?
+From the motor nameplate as connected: 1-20 power, 1-22 voltage, 1-23 frequency, 1-24 current, 1-25 nominal speed; plus 1-00 configuration mode and 1-01 control principle (U/f, VVC+, Flux). Never copy the drive rating — ETR overload and current limit scale from 1-24.
+
+AMA (par. 1-29): what, when, when not?
+?
+Automatic Motor Adaptation measures the motor so the drive model matches it. Nameplate data first, motor cold and stopped. No complete AMA on PM motors or with LC/sine filter (reduced/none per manual); newer software adds AMA II/rotating/test options.
+
+Reference and ramps on FC 302: where?
+?
+Group 3-**: 3-15 Reference Resource 1 (e.g. analog input 53/54 scaled in 6-**), 3-02/3-03 min/max reference, 3-41/3-42 ramp up/down. Limits group 4-**: 4-11/4-13 RPM, 4-12/4-14 Hz — do not mix the pairs.
+
+STO terminal 37: rating and limits?
+?
+Safe Torque Off, stop category 0; Danfoss rates FC 302 STO Category 3 / PL d / SIL 2 when wired per manual (par. 5-19). It does not isolate mains or provide electrical safety — DC link can stay live; isolate, lock, prove dead before touching.
+
+Warning vs alarm vs trip lock?
+?
+Warning: running, limit approached. Alarm: drive trips, cause must clear before reset. Trip lock: serious fault, needs mains power cycle after fixing cause. Read alarm log 15-3* and readouts 16-** before resetting.
+
+Parameter backup and replace-drive?
+?
+LCP copy par. 0-50 [1] All to LCP / [2] All from LCP, or MCT 10 project (Basic free/limited, Advanced licensed, via MyDrive Suite). After restore verify motor data, reference/ramps, inputs, STO, comms; Hand low-speed rotation check, then Auto, full cycle, fresh backup.
+
+MCA 120 vs MCA 101, par. 8-10?
+?
+MCA 120 = PROFINET, MCA 101 = PROFIBUS DP. Par. 8-10 selects FC profile vs PROFIdrive profile — control/status word bits differ; PLC telegram and parameter must agree. Design comms-loss state and HMI indication deliberately.
+
+EMC and discharge: two rules?
+?
+Shielded motor cable, shield clamped full-contact both ends (no pigtails), 200 mm from signal cables, correct earthing. After isolation wait the label discharge time (4/7/15 min bands by frame, longer large) then prove-test-prove — STO/Off proves nothing.

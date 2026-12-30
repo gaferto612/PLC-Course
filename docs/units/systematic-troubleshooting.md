@@ -27,6 +27,8 @@ Companions: [TIA Portal hands-on](tia-portal-hands-on.md),
 [Motors, drives and sensors](motors-drives-and-sensors.md),
 [PROFINET and industrial communications](profinet-and-industrial-comms.md)
 and [HMI, alarms and recipes](hmi-alarms-recipes.md).
+Drive-specific faults: [Danfoss VLT drive commissioning](danfoss-vlt-commissioning.md)
+(Unit 17) covers alarms, trip lock and replace-drive.
 
 Vendor facts were checked against Siemens TIA Portal diagnostics
 documentation and drive-manufacturer fault guidance in December
