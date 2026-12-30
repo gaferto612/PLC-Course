@@ -1,0 +1,263 @@
+{
+  "lab": "lab-09-analog-scaling",
+  "cases": [
+    {
+      "name": "Empty tank — raw 0 scales to 0.0% / 0.0 m, alarm clears",
+      "scans": [
+        {
+          "expect": {
+            "High_Alarm": false,
+            "Level_Pct": 0.0,
+            "Level_m": 0.0,
+            "Overrange": false,
+            "Sensor_Fault": false,
+            "Underrange": false
+          },
+          "inputs": {
+            "High_Alarm": true,
+            "Raw_Level": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "Quarter full — raw 6912 scales to 25.0% / 1.25 m",
+      "scans": [
+        {
+          "expect": {
+            "High_Alarm": false,
+            "Level_Pct": 25.0,
+            "Level_m": 1.25,
+            "Overrange": false,
+            "Sensor_Fault": false,
+            "Underrange": false
+          },
+          "inputs": {
+            "High_Alarm": true,
+            "Raw_Level": 6912
+          }
+        }
+      ]
+    },
+    {
+      "name": "Half full — raw 13824 scales to 50.0% / 2.5 m",
+      "scans": [
+        {
+          "expect": {
+            "High_Alarm": false,
+            "Level_Pct": 50.0,
+            "Level_m": 2.5,
+            "Overrange": false,
+            "Sensor_Fault": false,
+            "Underrange": false
+          },
+          "inputs": {
+            "High_Alarm": false,
+            "Raw_Level": 13824
+          }
+        }
+      ]
+    },
+    {
+      "name": "Three-quarter full — raw 20736 scales to 75.0% / 3.75 m, alarm clears",
+      "scans": [
+        {
+          "expect": {
+            "High_Alarm": false,
+            "Level_Pct": 75.0,
+            "Level_m": 3.75,
+            "Overrange": false,
+            "Sensor_Fault": false,
+            "Underrange": false
+          },
+          "inputs": {
+            "High_Alarm": true,
+            "Raw_Level": 20736
+          }
+        }
+      ]
+    },
+    {
+      "name": "Full tank — raw 27648 scales to 100.0% / 5.0 m and sets high alarm",
+      "scans": [
+        {
+          "expect": {
+            "High_Alarm": true,
+            "Level_Pct": 100.0,
+            "Level_m": 5.0,
+            "Overrange": false,
+            "Sensor_Fault": false,
+            "Underrange": false
+          },
+          "inputs": {
+            "High_Alarm": false,
+            "Raw_Level": 27648
+          }
+        }
+      ]
+    },
+    {
+      "name": "Overrange — raw 31104 clamps to 100.0% / 5.0 m, flag set, alarm set",
+      "scans": [
+        {
+          "expect": {
+            "High_Alarm": true,
+            "Level_Pct": 100.0,
+            "Level_m": 5.0,
+            "Overrange": true,
+            "Sensor_Fault": false,
+            "Underrange": false
+          },
+          "inputs": {
+            "High_Alarm": false,
+            "Raw_Level": 31104
+          }
+        }
+      ]
+    },
+    {
+      "name": "Overrange boundary — raw 32511 is still overrange, not a fault",
+      "scans": [
+        {
+          "expect": {
+            "High_Alarm": true,
+            "Level_Pct": 100.0,
+            "Level_m": 5.0,
+            "Overrange": true,
+            "Sensor_Fault": false,
+            "Underrange": false
+          },
+          "inputs": {
+            "High_Alarm": false,
+            "Raw_Level": 32511
+          }
+        }
+      ]
+    },
+    {
+      "name": "Overflow/substitute — raw 32767 is a fault, fail-safe 0.0, alarm cleared",
+      "scans": [
+        {
+          "expect": {
+            "High_Alarm": false,
+            "Level_Pct": 0.0,
+            "Level_m": 0.0,
+            "Overrange": false,
+            "Sensor_Fault": true,
+            "Underrange": false
+          },
+          "inputs": {
+            "High_Alarm": true,
+            "Raw_Level": 32767
+          }
+        }
+      ]
+    },
+    {
+      "name": "Wire break — raw -32768 is a fault, fail-safe 0.0, alarm cleared",
+      "scans": [
+        {
+          "expect": {
+            "High_Alarm": false,
+            "Level_Pct": 0.0,
+            "Level_m": 0.0,
+            "Overrange": false,
+            "Sensor_Fault": true,
+            "Underrange": false
+          },
+          "inputs": {
+            "High_Alarm": true,
+            "Raw_Level": -32768
+          }
+        }
+      ]
+    },
+    {
+      "name": "Underrange boundary — raw -4864 clamps to 0.0 with flag, no fault",
+      "scans": [
+        {
+          "expect": {
+            "High_Alarm": false,
+            "Level_Pct": 0.0,
+            "Level_m": 0.0,
+            "Overrange": false,
+            "Sensor_Fault": false,
+            "Underrange": true
+          },
+          "inputs": {
+            "High_Alarm": true,
+            "Raw_Level": -4864
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fault boundary — raw -4865 is one count past underrange, so a fault",
+      "scans": [
+        {
+          "expect": {
+            "High_Alarm": false,
+            "Level_Pct": 0.0,
+            "Level_m": 0.0,
+            "Overrange": false,
+            "Sensor_Fault": true,
+            "Underrange": false
+          },
+          "inputs": {
+            "High_Alarm": true,
+            "Raw_Level": -4865
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hysteresis — alarm sets at 93.75%, holds at 87.5%, clears at 75.0%",
+      "scans": [
+        {
+          "expect": {
+            "High_Alarm": true
+          },
+          "inputs": {
+            "High_Alarm": false,
+            "Raw_Level": 25920
+          }
+        },
+        {
+          "expect": {
+            "High_Alarm": true
+          },
+          "inputs": {
+            "Raw_Level": 24192
+          }
+        },
+        {
+          "expect": {
+            "High_Alarm": false,
+            "Level_Pct": 75.0,
+            "Level_m": 3.75,
+            "Overrange": false,
+            "Sensor_Fault": false,
+            "Underrange": false
+          },
+          "inputs": {
+            "Raw_Level": 20736
+          }
+        }
+      ]
+    },
+    {
+      "name": "Hysteresis hold from seed — seeded alarm stays set at 87.5%",
+      "scans": [
+        {
+          "expect": {
+            "High_Alarm": true
+          },
+          "inputs": {
+            "High_Alarm": true,
+            "Raw_Level": 24192
+          }
+        }
+      ]
+    }
+  ]
+}

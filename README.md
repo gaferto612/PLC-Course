@@ -69,9 +69,14 @@ Daily practice: the [122-question bank](reference/daily-questions.txt) with a
   (TON/TOF/TP/CTU),
   [number-base converter](interactive-tools/number-converter/index.html), and
   the [car-factory simulator](interactive-tools/car-factory-simulator/index.html).
-- **6 challenge labs** ([challenge-labs/](challenge-labs/lab-01-traffic-light/README.md))
+- **9 challenge labs** ([challenge-labs/](challenge-labs/lab-01-traffic-light/README.md))
   with auto-graded Structured Text solutions, from a traffic light to a
-  burner sequence and an emergency-stop coordination exercise.
+  burner sequence, emergency-stop coordination, hand-built TON/TOF timers
+  (Lab 07), a CTUD batch counter (Lab 08) and 4–20 mA analog scaling with
+  fault detection (Lab 09) — plus a guided
+  [TIA/PLCSIM practice lab](challenge-labs/tia-plcsim-practice/README.md)
+  (checklist-graded, with fault injection) and an
+  [Arabic labs guide](docs/ar/challenge-labs.md).
 - **6 workbooks** ([workbooks/](workbooks/README.md)) — Jupyter notebook
   templates for I/O mapping, number systems, ladder translation, ST vs
   legacy IL, timer state machines and a safety FMEA.

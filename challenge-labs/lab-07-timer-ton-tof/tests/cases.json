@@ -1,0 +1,802 @@
+{
+  "cases": [
+    {
+      "name": "TON accumulating below PT over multiple scans \u2014 no alarm yet",
+      "scans": [
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 200,
+            "ET_Fan_ms": 500,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 500,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 500,
+            "Scan_ms": 200
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 400,
+            "ET_Fan_ms": 500,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 500,
+            "Scan_ms": 200
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 600,
+            "ET_Fan_ms": 500,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 500,
+            "Scan_ms": 200
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 800,
+            "ET_Fan_ms": 500,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 500,
+            "Scan_ms": 200
+          }
+        }
+      ]
+    },
+    {
+      "name": "TON reaching PT exactly \u2014 alarm fires in that scan",
+      "scans": [
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 750,
+            "ET_Fan_ms": 300,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "ET_Alarm_ms": 500,
+            "ET_Fan_ms": 300,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 300,
+            "Scan_ms": 250
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": true,
+            "ET_Alarm_ms": 1000,
+            "ET_Fan_ms": 300,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 300,
+            "Scan_ms": 250
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": true,
+            "ET_Alarm_ms": 1000,
+            "ET_Fan_ms": 300,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 300,
+            "Scan_ms": 250
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fault injection \u2014 TON input flicker/drop resets ET to 0 before PT",
+      "scans": [
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 300,
+            "ET_Fan_ms": 400,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 400,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 400,
+            "Scan_ms": 300
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 600,
+            "ET_Fan_ms": 400,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 400,
+            "Scan_ms": 300
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 400,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": false,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 400,
+            "Scan_ms": 300
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 300,
+            "ET_Fan_ms": 400,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 400,
+            "Scan_ms": 300
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 600,
+            "ET_Fan_ms": 400,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 400,
+            "Scan_ms": 300
+          }
+        }
+      ]
+    },
+    {
+      "name": "TON ET capped at PT while input held (overshoot scan)",
+      "scans": [
+        {
+          "expect": {
+            "Alarm_Out": true,
+            "ET_Alarm_ms": 1000,
+            "ET_Fan_ms": 200,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "ET_Alarm_ms": 800,
+            "ET_Fan_ms": 200,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 200,
+            "Scan_ms": 400
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": true,
+            "ET_Alarm_ms": 1000,
+            "ET_Fan_ms": 200,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 200,
+            "Scan_ms": 400
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": true,
+            "ET_Alarm_ms": 1000,
+            "ET_Fan_ms": 200,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 200,
+            "Scan_ms": 400
+          }
+        }
+      ]
+    },
+    {
+      "name": "PT_Alarm = 0 \u2014 alarm immediate with input true, off with input false",
+      "scans": [
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 500,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": false,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 500,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 0,
+            "PT_Fan_ms": 500,
+            "Scan_ms": 100
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": true,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 500,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 0,
+            "PT_Fan_ms": 500,
+            "Scan_ms": 100
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": true,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 500,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 0,
+            "PT_Fan_ms": 500,
+            "Scan_ms": 100
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 500,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": false,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 0,
+            "PT_Fan_ms": 500,
+            "Scan_ms": 100
+          }
+        }
+      ]
+    },
+    {
+      "name": "Fault injection \u2014 Scan_ms = 0 (stalled scan) freezes both ETs",
+      "scans": [
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 300,
+            "ET_Fan_ms": 500,
+            "Fan_Out": true
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 200,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 600,
+            "Scan_ms": 300
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 300,
+            "ET_Fan_ms": 500,
+            "Fan_Out": true
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 600,
+            "Scan_ms": 0
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 300,
+            "ET_Fan_ms": 500,
+            "Fan_Out": true
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 600,
+            "Scan_ms": 0
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 600,
+            "ET_Fan_ms": 600,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 600,
+            "Scan_ms": 300
+          }
+        }
+      ]
+    },
+    {
+      "name": "Negative Scan_ms treated as 0 \u2014 ETs never rewind",
+      "scans": [
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 200,
+            "ET_Fan_ms": 300,
+            "Fan_Out": true
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 100,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 500,
+            "PT_Fan_ms": 400,
+            "Scan_ms": 200
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 200,
+            "ET_Fan_ms": 300,
+            "Fan_Out": true
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 500,
+            "PT_Fan_ms": 400,
+            "Scan_ms": -50
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 200,
+            "ET_Fan_ms": 300,
+            "Fan_Out": true
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 500,
+            "PT_Fan_ms": 400,
+            "Scan_ms": -1000
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 400,
+            "ET_Fan_ms": 400,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 500,
+            "PT_Fan_ms": 400,
+            "Scan_ms": 200
+          }
+        }
+      ]
+    },
+    {
+      "name": "TOF run-on after Fan_Run drops \u2014 expires exactly at PT",
+      "scans": [
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 0,
+            "Fan_Out": true
+          },
+          "inputs": {
+            "Alarm_In": false,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 450,
+            "Fan_Run": true,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 600,
+            "Scan_ms": 200
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 0,
+            "Fan_Out": true
+          },
+          "inputs": {
+            "Alarm_In": false,
+            "Fan_Run": true,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 600,
+            "Scan_ms": 200
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 200,
+            "Fan_Out": true
+          },
+          "inputs": {
+            "Alarm_In": false,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 600,
+            "Scan_ms": 200
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 400,
+            "Fan_Out": true
+          },
+          "inputs": {
+            "Alarm_In": false,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 600,
+            "Scan_ms": 200
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 600,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": false,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 600,
+            "Scan_ms": 200
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 600,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": false,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 1000,
+            "PT_Fan_ms": 600,
+            "Scan_ms": 200
+          }
+        }
+      ]
+    },
+    {
+      "name": "TOF retrigger during run-on resets ET \u2014 full run-on again",
+      "scans": [
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 0,
+            "Fan_Out": true
+          },
+          "inputs": {
+            "Alarm_In": false,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 0,
+            "Fan_Run": true,
+            "PT_Alarm_ms": 800,
+            "PT_Fan_ms": 600,
+            "Scan_ms": 200
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 200,
+            "Fan_Out": true
+          },
+          "inputs": {
+            "Alarm_In": false,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 800,
+            "PT_Fan_ms": 600,
+            "Scan_ms": 200
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 400,
+            "Fan_Out": true
+          },
+          "inputs": {
+            "Alarm_In": false,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 800,
+            "PT_Fan_ms": 600,
+            "Scan_ms": 200
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 0,
+            "Fan_Out": true
+          },
+          "inputs": {
+            "Alarm_In": false,
+            "Fan_Run": true,
+            "PT_Alarm_ms": 800,
+            "PT_Fan_ms": 600,
+            "Scan_ms": 200
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 200,
+            "Fan_Out": true
+          },
+          "inputs": {
+            "Alarm_In": false,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 800,
+            "PT_Fan_ms": 600,
+            "Scan_ms": 200
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 400,
+            "Fan_Out": true
+          },
+          "inputs": {
+            "Alarm_In": false,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 800,
+            "PT_Fan_ms": 600,
+            "Scan_ms": 200
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 600,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": false,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 800,
+            "PT_Fan_ms": 600,
+            "Scan_ms": 200
+          }
+        }
+      ]
+    },
+    {
+      "name": "PT_Fan = 0 \u2014 no run-on, fan stops with Fan_Run",
+      "scans": [
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 0,
+            "Fan_Out": true
+          },
+          "inputs": {
+            "Alarm_In": false,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 0,
+            "Fan_Run": true,
+            "PT_Alarm_ms": 500,
+            "PT_Fan_ms": 0,
+            "Scan_ms": 100
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 0,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": false,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 500,
+            "PT_Fan_ms": 0,
+            "Scan_ms": 100
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 0,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": false,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 500,
+            "PT_Fan_ms": 0,
+            "Scan_ms": 100
+          }
+        }
+      ]
+    },
+    {
+      "name": "Both timers independent in the same scans",
+      "scans": [
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 200,
+            "ET_Fan_ms": 0,
+            "Fan_Out": true
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 0,
+            "Fan_Run": true,
+            "PT_Alarm_ms": 600,
+            "PT_Fan_ms": 400,
+            "Scan_ms": 200
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 400,
+            "ET_Fan_ms": 200,
+            "Fan_Out": true
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 600,
+            "PT_Fan_ms": 400,
+            "Scan_ms": 200
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": true,
+            "ET_Alarm_ms": 600,
+            "ET_Fan_ms": 400,
+            "Fan_Out": false
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 600,
+            "PT_Fan_ms": 400,
+            "Scan_ms": 200
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 0,
+            "ET_Fan_ms": 0,
+            "Fan_Out": true
+          },
+          "inputs": {
+            "Alarm_In": false,
+            "Fan_Run": true,
+            "PT_Alarm_ms": 600,
+            "PT_Fan_ms": 400,
+            "Scan_ms": 200
+          }
+        },
+        {
+          "expect": {
+            "Alarm_Out": false,
+            "ET_Alarm_ms": 200,
+            "ET_Fan_ms": 200,
+            "Fan_Out": true
+          },
+          "inputs": {
+            "Alarm_In": true,
+            "Fan_Run": false,
+            "PT_Alarm_ms": 600,
+            "PT_Fan_ms": 400,
+            "Scan_ms": 200
+          }
+        }
+      ]
+    }
+  ],
+  "lab": "lab-07-timer-ton-tof"
+}

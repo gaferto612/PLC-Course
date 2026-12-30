@@ -55,7 +55,7 @@ This is the longest reading load in the course. Pace it across the whole week.
 **Day 2** — Read Ch. 10. Build CTU and CTUD examples. Make a parts counter that resets each shift.
 **Day 3** — Read Ch. 8 + 11. Build a shift register conveyor model.
 **Day 4** — Read Ch. 12. Workbook: implement temperature scaling (RTD raw → °C) in ST.
-**Day 5** — Lab 03 (tank) and Lab 04 (batch mixer). Submit both PRs.
+**Day 5** — Lab 03 (tank) and Lab 04 (batch mixer). Submit both PRs. Then, for the real timer/counter/scaling practice the flags in Labs 03–04 skip: [Lab 07 · Timers by hand](../../challenge-labs/lab-07-timer-ton-tof/README.md), [Lab 08 · Counter by hand](../../challenge-labs/lab-08-counter-ctud/README.md) and [Lab 09 · Analog scaling](../../challenge-labs/lab-09-analog-scaling/README.md).
 
 ---
 
@@ -65,6 +65,7 @@ This is the longest reading load in the course. Pace it across the whole week.
 - [ ] Timer/Counter Playground used for ≥4 scenarios
 - [ ] Workbook completed
 - [ ] Lab 03 + Lab 04 submitted (auto-grader green)
+- [ ] Labs 07 + 08 + 09 submitted (auto-grader green) — timer, counter and scaling built by hand
 - [ ] Flashcards reviewed
 - [ ] Sprint Issue updated
 
