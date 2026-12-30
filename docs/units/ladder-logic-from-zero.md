@@ -806,3 +806,5 @@ Optional only; nothing above depends on it:
 - Bolton, *Programmable Logic Controllers*, Ladder chapter — if you already own it.
 
 Next: [timers TON, TOF and TP](timers-ton-tof-tp.md) and [I/O wiring in practice](io-wiring-in-practice.md).
+
+See also: [Pneumatics and hydraulics](pneumatics-and-hydraulics.md) (Unit 20) — where these rungs meet real valves and cylinders, and why a bistable 5/2 valve remembers like a seal-in while a spring-return valve forgets on power loss.

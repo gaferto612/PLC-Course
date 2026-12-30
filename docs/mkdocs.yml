@@ -1,5 +1,5 @@
 site_name: PLC-FastTrack
-site_description: Nineteen self-contained PLC units in English and Arabic (scan cycle to HMI, PROFINET, motors, drives, sensors, professional practice, systematic troubleshooting, Danfoss VLT commissioning and number systems and data), with simulators, labs, a 122-question bank and flashcards. No textbook needed; Bolton sprints are an optional companion.
+site_description: Twenty self-contained PLC units in English and Arabic (scan cycle to HMI, PROFINET, motors, drives, sensors, professional practice, systematic troubleshooting, Danfoss VLT commissioning, number systems and data, electrical and control panel fundamentals, and pneumatics and hydraulics), with simulators, labs, a 122-question bank and flashcards. No textbook needed; Bolton sprints are an optional companion.
 site_url: https://gaferto612.github.io/PLC-Course/
 repo_url: https://github.com/gaferto612/PLC-Course
 repo_name: gaferto612/PLC-Course
@@ -151,8 +151,9 @@ nav:
       - "Unit 17 · Danfoss VLT commissioning": docs/units/danfoss-vlt-commissioning.md
       - "Unit 18 · Number systems and data": docs/units/number-systems-and-data.md
       - "Unit 19 · Electrical & control panel": docs/units/electrical-and-control-panel.md
+      - "Unit 20 · Pneumatics & hydraulics": docs/units/pneumatics-and-hydraulics.md
       - Daily questions — answer key (122): docs/units/daily-questions-answer-key.md
-  - بالعربية — الدروس التسعة عشر:
+  - بالعربية — الدروس العشرون:
       - الصفحة العربية: docs/ar/index.md
       - "الدرس 1 · أساسيات PLC ودورة المسح": docs/ar/plc-basics-scan-cycle.md
       - "الدرس 2 · Ladder من الصفر": docs/ar/ladder-logic-from-zero.md
@@ -173,6 +174,7 @@ nav:
       - "الدرس 17 · تشغيل Danfoss VLT": docs/ar/danfoss-vlt-commissioning.md
       - "الدرس 18 · أنظمة الأعداد والبيانات": docs/ar/number-systems-and-data.md
       - "الدرس 19 · الكهرباء ولوحة التحكم": docs/ar/electrical-and-control-panel.md
+      - "الدرس 20 · الهواء المضغوط والهيدروليك": docs/ar/pneumatics-and-hydraulics.md
       - قاموس عربي–دنماركي–إنجليزي: reference/glossary-ar-da.md
       - المختبرات العملية — دليل عربي: docs/ar/challenge-labs.md
       - مختبر TIA/PLCSIM العملي: docs/ar/tia-plcsim-practice-lab.md

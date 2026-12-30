@@ -6,7 +6,7 @@ description: >-
 ---
 # Sprint 0 — Orientation
 
-> **Main path first:** the [nineteen self-contained units](../../docs/units/index.md) (English and Arabic, no textbook) are the course's main path. This sprint is the optional Bolton companion's orientation.
+> **Main path first:** the [twenty self-contained units](../../docs/units/index.md) (English and Arabic, no textbook) are the course's main path. This sprint is the optional Bolton companion's orientation.
 
 > **Bolton chapters:** Preface + Ch. 1 intro
 > **Time budget:** ~1 hour
@@ -72,9 +72,9 @@ at a time with `tag:sprint-5`, plus 56 units cards).
 
 Prefer Obsidian? Open
 [`flashcards/obsidian/all-sprints.md`](../../flashcards/obsidian/all-sprints.md)
-with the Spaced Repetition plugin instead — the source is at 144 cards
-(56 sprint cards plus 80 units cards); the prebuilt .apkg above lags it
-by 24 cards at 112 cards until rebuilt.
+with the Spaced Repetition plugin instead — the source is at 152 cards
+(56 sprint cards plus 96 units cards); the prebuilt .apkg above lags it
+by 40 cards at 112 cards until rebuilt.
 
 See [`flashcards/anki/README.md`](../../flashcards/anki/README.md) for how to
 rebuild the deck after editing cards.

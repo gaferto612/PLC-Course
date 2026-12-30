@@ -2,14 +2,14 @@
 title: Daily questions — answer key
 description: >-
   Answer key for the 122 daily PLC challenge questions, aligned to the
-  nineteen self-contained units, with a short explanation for every answer.
+  twenty self-contained units, with a short explanation for every answer.
 ---
 
 # Daily questions — answer key
 
-These answers match `reference/daily-questions.txt` question for question, in the same order and numbering: question 1 here is line 1 of the bank. Every question is aligned to the nineteen self-contained units: topics the units once did not teach (BCD/octal drills, shift registers, FMEA/RPN scoring, R_TRIG as a named block, simulating in CODESYS instead of PLCSIM) were replaced with questions on taught material, the bank was rebalanced so Unit 10 (TIA Portal/PLCSIM) and Unit 5 (counters) are actually tested, rebalanced again for Unit 16 (systematic troubleshooting) and Unit 17 (Danfoss VLT commissioning), again for Unit 18 (number systems and data) — which now teaches the BCD and shift-register material the bank once had to avoid — and again for Unit 19 (electrical and control panel fundamentals, reading and verification only). Try the question first, then read the answer.
+These answers match `reference/daily-questions.txt` question for question, in the same order and numbering: question 1 here is line 1 of the bank. Every question is aligned to the twenty self-contained units: topics the units once did not teach (BCD/octal drills, shift registers, FMEA/RPN scoring, R_TRIG as a named block, simulating in CODESYS instead of PLCSIM) were replaced with questions on taught material, the bank was rebalanced so Unit 10 (TIA Portal/PLCSIM) and Unit 5 (counters) are actually tested, rebalanced again for Unit 16 (systematic troubleshooting) and Unit 17 (Danfoss VLT commissioning), again for Unit 18 (number systems and data) — which now teaches the BCD and shift-register material the bank once had to avoid — again for Unit 19 (electrical and control panel fundamentals, reading and verification only), and again for Unit 20 (pneumatics and hydraulics). Try the question first, then read the answer.
 
-Topic coverage after the Unit 19 rebalance of 2026-12-30 (122 questions; a question spanning two units counts under both topics, so the coverage counts below sum to 134, not 122): safety 7, analog/PID including PID_Compact 6, Structured Text/languages 7, ladder/FBD 6, basics/scan 7, I/O wiring 6, TIA Portal/PLCSIM 7, program structure/data (Unit 11) 7, HMI/alarms/recipes (Unit 12) 5, PROFINET/industrial comms (Unit 13) 7, motors/drives/sensors (Unit 14) 6, professional practice (Unit 15) 6, timers 6, counters 6, SFC/GRAPH 5, systematic troubleshooting (Unit 16) 10, Danfoss VLT commissioning (Unit 17) 10, number systems and data (Unit 18) 10, electrical and control panel (Unit 19) 10 — approximate coverage counts, not a primary-topic partition of the 122. Method: starting from the Unit 18 rebalance counts, each of the ten replaced questions was subtracted once from its primary topic (analog/PID −3, HMI/alarms/recipes −3, motors/drives/sensors −2, program structure/data −1, professional practice −1 — the over-covered topics, preferring duplicates: PT100 and broken-wire repeats, alarm/HMI repeats, soft-starter and starter-device questions the new material supersedes) and each new question counted once under electrical and control panel as its primary topic. Every unit remains covered at least five times. Ten questions were replaced for Unit 19, keeping the earlier rebalances intact.
+Topic coverage after the Unit 20 rebalance of 2026-12-30 (122 questions; a question spanning two units counts under both topics, so the coverage counts below sum to 134, not 122): safety 6, analog/PID including PID_Compact 5, Structured Text/languages 6, ladder/FBD 5, basics/scan 6, I/O wiring 5, TIA Portal/PLCSIM 7, program structure/data (Unit 11) 6, HMI/alarms/recipes (Unit 12) 5, PROFINET/industrial comms (Unit 13) 6, motors/drives/sensors (Unit 14) 6, professional practice (Unit 15) 6, timers 5, counters 6, SFC/GRAPH 5, systematic troubleshooting (Unit 16) 9, Danfoss VLT commissioning (Unit 17) 10, number systems and data (Unit 18) 10, electrical and control panel (Unit 19) 10, pneumatics and hydraulics (Unit 20) 10 — approximate coverage counts, not a primary-topic partition of the 122. Method: starting from the Unit 19 rebalance counts, each of the ten replaced questions was subtracted once from its primary topic (ladder/FBD −1, basics/scan −1, I/O wiring −1, Structured Text/languages −1, timers −1, program structure/data −1, systematic troubleshooting −1, safety −1, PROFINET/industrial comms −1, analog/PID −1 — preferring duplicates and the weakest questions: series-AND triviality, the missed-pulse and PNP-pairing repeats, TOF and FUNCTION/FB repeats of earlier questions, forcing-limits and Cat 1 repeats, and the unreachable-station and loop-current repeats) and each new question counted once under pneumatics and hydraulics as its primary topic. Every unit remains covered at least five times. Ten questions were replaced for Unit 20, keeping the earlier rebalances intact.
 
 !!! warning "Safety answers are study material"
     The safety answers explain principles taught in [Safety with honest limits](safety-honest-limits.md). They do not qualify anyone to design, modify or validate a safety function; that needs risk assessment, the applicable standards and qualified people.
@@ -32,9 +32,9 @@ Topic coverage after the Unit 19 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** 16#2F = 0010 1111 in binary = 47 decimal (2×16 + 15). Hex is base 16 and 16 = 2⁴, so each hex digit is exactly one nibble (4 bits): 2 = 0010, F = 1111. That is why words and addresses are printed in hex — you can read the bit pattern digit by digit instead of converting (Unit 18).
 
-### 5. In ladder logic, what does a series connection of two NO contacts represent?
+### 5. In a pneumatic FRL unit, what do the filter, regulator and lubricator each do, in what order do they sit, and why is the lubricator often omitted on modern cylinders and valves?
 
-**Answer:** AND: both contacts must be TRUE for power flow to reach the coil. Series contacts are the ladder form of a logical AND.
+**Answer:** Air passes filter → regulator → lubricator. The filter removes water droplets and particles (drain the bowl; a clogged element starves flow and drops pressure under load). The regulator sets and holds the working pressure downstream — set it with air flowing, because a static gauge hides droop. The lubricator adds oil mist for older air tools and cylinders that need it. Many modern cylinders and valves are pre-lubricated for life with grease that oil mist washes out, and oil contaminates exhaust air and product zones, so the lubricator is often omitted unless the component maker demands it — never add one by habit (Unit 20).
 
 ### 6. What is the difference between a TON and a TOF timer?
 
@@ -144,9 +144,9 @@ Topic coverage after the Unit 19 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** Resolve the difference first: compare to see exactly what differs, ask who changed it and why, check shift and change logs, and decide deliberately which side is truth. Archive the current running state before touching anything so rollback exists, record the finding and decision, then proceed on the resolved base or postpone. Refuse to download over an unexplained difference — you may erase the fix keeping the line running — and refuse to skip the archive under production pressure.
 
-### 32. A sensor pulse lasts 2 ms but the scan time is 10 ms. What happens, and how do you fix it?
+### 32. A double-acting cylinder is driven by a 5/2 valve. What is the difference between a bistable (memory) valve and a single-solenoid spring-return valve when PLC power or air is lost mid-stroke?
 
-**Answer:** It will usually be missed entirely, because it may fall between input reads and the input filter may reject it. Fix it with a longer pulse, a faster task or hardware interrupt, a high-speed counter, or a sensor that latches — and check filter settings.
+**Answer:** A bistable 5/2 has two solenoids (or a detent): a short pulse shifts it and it stays shifted with no signal, so on power loss the cylinder keeps being driven to, or held at, its last commanded end — memory in hardware. A single-solenoid spring-return valve needs its coil energised to stay shifted; lose the signal and the spring drives it back, so the cylinder returns toward its home position (if air remains). Neither is automatically 'safe': choose per machine — a clamp that must not release wants memory or a rod lock, a press that must open on stop wants spring return — and remember air loss leaves both wherever friction and load leave them (Unit 20).
 
 ### 33. Which variables deserve the Retain setting in an optimized DB — a batch total, a pump Run_Command, a recipe setpoint, a motor start counter — and why?
 
@@ -156,9 +156,9 @@ Topic coverage after the Unit 19 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** C curve magnetic release trips instantly between 5 and 10 times rating: 80–160 A for a C16, guaranteed above 160 A. The thermal release is curve-independent (IEC 60898-1): it must not trip within 1 h at 1.13×In and must trip within 1 h at 1.45×In. A D curve (10–20×In) needs a much larger fault current to trip instantly, so the earth-fault loop impedance Zs must be correspondingly lower (Zs × Ia ≤ U0 with Ia the upper magnetic limit) or disconnection in time is not guaranteed — curve choice is checked against the loop, not just the load (Unit 19).
 
-### 35. A PNP (sourcing) sensor is wired to a sinking input module. Is that correct or a wiring error, and why? What pairing would actually leave the input permanently off?
+### 35. Why is cylinder speed normally controlled meter-out (throttling the exhaust) rather than meter-in, and what goes wrong with meter-in on a vertical or overrunning load?
 
-**Answer:** Correct — that is exactly the right pairing: a PNP sensor sources current into a sinking input whose common is on 0 V. The pairing that leaves the input permanently OFF is PNP into a sourcing input (common on +24 V): no voltage difference, no current, input FALSE forever while the sensor lamp still lights.
+**Answer:** Meter-out restricts the air leaving the cylinder, so the piston is cushioned between pressurised air on both sides and moves smoothly even as load changes. Meter-in restricts the supply: the exhaust side is nearly empty, so the piston can lurch, stick-slip, and on a vertical or overrunning load run away faster than air can fill behind it, then slam when pressure catches up. That is why the flow controls on cylinder ports are normally one-way throttles arranged meter-out in each direction — free flow in, throttled flow out (Unit 20).
 
 ### 36. In a European panel you find green/yellow, blue, brown, black and grey conductors. Which function does each colour identify, and why is colour identification never proof that a conductor is dead or correctly connected?
 
@@ -172,9 +172,9 @@ Topic coverage after the Unit 19 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** Meter and leads together must be rated for the installation category and voltage — CAT III for industrial distribution and motor starters, CAT IV at the service entrance; the CAT rating is about transient overvoltage energy, not just the printed volts, so a cheap CAT I meter has no place in a starter panel. Inspect leads and insulation, use the correct jacks (never the current jack across a voltage — that is a short circuit through the meter), and prove the tester on a known source or proving unit before and after when proving dead: prove, test, prove again. Resistance and continuity only on an isolated dead circuit, allow VFD DC-bus discharge time, and work to site isolation, PPE and authorisation rules — measurement is not isolation (Unit 16).
 
-### 39. In ST, a FOR loop walks `Temp_Sensor[1..10]`. Why must the loop stay inside 1..10, and what can happen if it asks for element 11?
+### 39. A pneumatic cylinder has a 50 mm bore and 6 bar gauge pressure on the cap end. Estimate the theoretical push force, and name two reasons the usable force is less.
 
-**Answer:** The bounds are part of the array declaration `ARRAY[1..10] OF REAL`; element 11 does not exist. Depending on platform, an out-of-bounds access faults the CPU or reads neighbouring memory and returns a plausible-looking wrong value. A loop over an array must have known, in-bounds limits — that is also what makes it safe inside a scan.
+**Answer:** Force = pressure × area. Area = π/4 × (0.050 m)² ≈ 1.96×10⁻³ m²; 6 bar = 6×10⁵ Pa, so F ≈ 6×10⁵ × 1.96×10⁻³ ≈ 1,180 N, about 1.18 kN (roughly 120 kg-force). Usable force is less because seal and guide friction eats part of it, the rod side has back-pressure while moving (and a smaller annulus area on retract), and pressure at the cylinder droops below the regulator setting while air flows through valves and tubing. Size with margin — working at 50–70% of theoretical is normal practice (Unit 20).
 
 ### 40. What is the difference between a gG fuse and an aM fuse, and why does an aM fuse on a motor circuit still need an overload relay beside it?
 
@@ -184,9 +184,9 @@ Topic coverage after the Unit 19 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** What exactly changes, why, what could it break, how it will be tested, and how it will be rolled back — written before the change, tested offline (for example in PLCSIM), downloaded in a planned window, and verified. The change is finished only when the archive, change log, drawings and parameter list agree with the running line, including emergency fixes logged the same shift. Anything touching interlocks, bypasses or safety functions follows formal risk assessment; a standard PLC is not the safety path.
 
-### 42. A TOF timer's input goes false. When does its Q output go false?
+### 42. How does a reed switch on a pneumatic cylinder report end position to the PLC, what must be true of the cylinder for it to work, and what are its typical failure modes?
 
-**Answer:** Q stays TRUE for PT after IN goes FALSE, then goes FALSE. That held-on tail is the whole point of an off-delay, e.g. a fan run-on.
+**Answer:** A magnet built into the piston passes the reed switch clamped in a slot on the barrel; the field closes the reed contacts, giving a digital input (often with an LED on the switch). The cylinder must have a magnetic piston — a plain piston gives no signal at all. Failures: switch slid along the slot so it triggers early/late or never, broken cable (flexing at the moving end), contacts welded or gone high-resistance, and two switches so close both read TRUE mid-stroke. Diagnose I/O-first: LED on the switch, voltage at the terminal, input image in the PLC, then the logic (Unit 20).
 
 ### 43. How does a TP pulse timer behave if its input stays true longer than PT?
 
@@ -244,9 +244,9 @@ Topic coverage after the Unit 19 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** Loop resistance R = 2·L·rho/A. At 2.5 mm²: R = 2×20×0.0175/2.5 = 0.28 ohm, drop = 10 A × 0.28 = 2.8 V, about 11.7% of 24 V — loads and sensors at the far end starve. At 6 mm²: R ≈ 0.117 ohm, drop ≈ 1.17 V, about 4.9%. The same absolute drop on 400 V is under 1%, which is why 24 V distribution is sized by voltage drop and branch fusing/selectivity, not ampacity alone. Awareness only — final sizing is qualified design (Unit 19).
 
-### 57. What is the difference between a FUNCTION and a FUNCTION_BLOCK in IEC 61131-3?
+### 57. An SFC step commands a cylinder to extend and waits for its end-position sensor, but the sensor never comes. How should the program detect this, and what must it not do?
 
-**Answer:** A FUNCTION computes outputs from inputs with no retained instance memory between calls. A FUNCTION_BLOCK has instances, each with its own stored data, so it can remember state like a timer or counter.
+**Answer:** Supervise the step with a timeout: start a timer when the step activates, set well above the slowest healthy stroke time, and if the transition condition is still false when it expires, raise a specific fault ('cylinder X did not reach extended position'), stop the sequence in a defined state and tell the operator where to look. It must not wait forever in silence, and it must not simply advance anyway or auto-retry endlessly — a missing sensor signal means a jam, lost air, a dead valve coil or a failed sensor, and forcing the sequence on can crash tooling into a part that never moved (Unit 20).
 
 ### 58. What is a UDT (PLC data type), how does it differ from an inline STRUCT, and how is a Motor_UDT used as an FB InOut parameter?
 
@@ -270,9 +270,9 @@ Topic coverage after the Unit 19 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** A warning means the drive keeps running but a limit is being approached or a condition is abnormal — act before it becomes a stop. An alarm trips the drive: output is removed and the motor coasts or ramps per configuration, and the cause must clear before reset. Trip lock is a serious fault state that needs a power cycle (mains off/on) after the cause is fixed, not just a reset press. Read the alarm/fault log in group 15-** (15-3*, last 10 on the LCP, naming varies with software version) and the readouts in 16-** before resetting — resetting first destroys the evidence, exactly like acknowledging every HMI alarm (Units 16-17).
 
-### 63. What are the limits of forcing during troubleshooting: when is it acceptable, what must never be forced, and what discipline surrounds it?
+### 63. Why is a small compressed-air leak an energy problem, not just a noise problem, and how do you hunt leaks without creating a hazard?
 
-**Answer:** A force is a last-resort diagnostic under site authorisation or permit: one signal, its effect understood, the machine in a safe state, someone attending, a time limit, and a log entry with handover if the shift changes. Never force safety signals — E-stop, guard switches, safety relay or STO paths — and never use a force to keep production running or to defeat an interlock; prefer watch-table modify, simulation, or a designed, visible, expiring bypass. Afterwards remove the force and verify removal every time: force table empty, CPU force indication clear, output following the logic again, and the removal recorded. A forgotten force leaves the plant looking normal while one signal is frozen by hand (Unit 16).
+**Answer:** Compressed air is one of the most expensive energy carriers in a plant: the compressor works continuously to replace leaked air, so a few millimetres of hole at 6–7 bar can waste kilowatts around the clock and drop pressure for real actuators at peak demand. Hunt with ears and soapy water or an ultrasonic detector on a pressurised system, tag and log each leak, then isolate, vent and prove zero pressure before opening any fitting. Never feel for a leak with a hand near a possible jet, and never tighten or disconnect a pressurised hose that can whip (Unit 20).
 
 ### 64. In GRAPH, what is the difference between an interlock and a supervision on a step, and which one can halt advancement?
 
@@ -318,9 +318,9 @@ Topic coverage after the Unit 19 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** Do not reset or acknowledge the evidence away. Capture timestamps, the first-out alarm, diagnostic-buffer events, LED states (a photo helps) and trends of the relevant signals — process value, motor current, supply voltage — plus the conditions: product, speed, temperature, washdown, which shift, what else started at that moment. Then inspect for the classic intermittent causes: loose or corroded terminals, cable damage and flexing, EMC routing next to drive cables, a sensor working at the edge of its sensing distance or alignment, heat-sensitive electronics. Add first-out latching or faster logging if the design allows, change one variable at a time, and monitor for a defined period before calling it fixed; swapping parts blindly destroys the pattern (Unit 16).
 
-### 75. Why does a Category 1 stop need power held during deceleration, and what happens if it drops early?
+### 75. A hydraulic hose shows a fine mist leak at high pressure. Why must you never check it with your hand, and what is the correct response?
 
-**Answer:** Category 1 braking needs power and control alive during deceleration; removing it early turns the stop into a coast, possibly for minutes. The safety function therefore holds power for the monitored stop, then removes it at standstill or on time limit — never powered forever awaiting a stop that never comes.
+**Answer:** A pinhole jet at hydraulic pressure (100–300 bar) can inject oil through skin like a needle — a hydraulic injection injury that looks like a pinprick but destroys tissue and needs emergency surgery within hours; waiting to see if it hurts can cost a finger. Never use a hand; a piece of cardboard held at a distance shows the jet safely. Correct response: stop the pump, isolate and depressurise including any accumulator, prove zero pressure, then replace the hose — and anyone who may have been injected goes to hospital immediately, telling them it is a high-pressure injection injury (Unit 20).
 
 ### 76. An E-stop is pressed while the machine is merely Ready, not running. What must the standard PLC do with its power-permit coordination signal, why — and why can that signal never be part of the safety path itself?
 
@@ -396,9 +396,9 @@ Topic coverage after the Unit 19 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** The HMI is not a hardwired contact: comms can freeze with the bit set, and a screen can be left showing a stale state. Use momentary set/reset or a pulse the PLC consumes and clears itself, with permissives and interlocks in the PLC deciding — and never use an HMI button as the safety path; the e-stop stays hardwired.
 
-### 94. A PROFINET station in your TIA project is unreachable online. What do you check first: device name, IP address, or the program?
+### 94. What does a hydraulic accumulator store, why does it stay dangerous after the pump stops, and what must happen before hydraulic work starts?
 
-**Answer:** Device identity and link first: the station's PROFINET device name and IP address must match the project, and the cable/link must be healthy. A name or IP mismatch means you are not talking to the device you think you are; no program change fixes that. Then read the diagnostic buffer.
+**Answer:** An accumulator stores pressurised oil against a gas charge (usually nitrogen behind a bladder or piston): it smooths pulsation, supplies peak flow and can hold a load or finish a stroke with the pump off. That stored energy stays after shutdown — the circuit can move or jet oil with every motor stopped. Before work: isolate the pump, discharge the accumulator through its bleed valve to tank per the maker's procedure, prove zero pressure on a gauge (and by trying the function), and lock/tag against recharging. The nitrogen precharge side is a pressure vessel — only trained people with the right kit touch it (Unit 20).
 
 ### 95. What is IO-Link, what does an IODD file do, and why is IO-Link not a fieldbus replacement?
 
@@ -480,9 +480,9 @@ Topic coverage after the Unit 19 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** Simulation catches logic errors — wrong permissives, seal-in faults, timer mistakes — where the only casualty is a wrong lamp on screen. It can never prove wiring, sensor polarity, contact bounce, real timing or safety behaviour. A clean PLCSIM test script is necessary before hardware, not a substitute for commissioning checks.
 
-### 115. The HMI level looks wrong but the program scaling looks right. How does measuring the actual loop current with a multimeter separate a field fault from a program fault?
+### 115. Air and PLC power both fail with a pneumatic gripper holding a part over a conveyor. What decides whether the part drops, stays held or is driven somewhere, and how is that decided in design rather than discovered?
 
-**Answer:** The measured current is ground truth from the field: 16 mA must mean 75% of range whatever the screen says. If current and scaling agree but the display differs, the fault is in the program or HMI; if the current itself is wrong, go to the transmitter, loop and wiring.
+**Answer:** The valve type and circuit decide: a spring-return valve with air still present drives the gripper to its home state (often open — part drops); a bistable valve holds its last position until air decays, then grip force fades with pressure; check valves or a small reservoir can trap air and hold the grip for a time; a spring-closed (air-to-open) gripper keeps holding with no air at all. Design decides by risk assessment first — what must this axis do on air loss, power loss and E-stop: hold, release, retract or stay — then valve, spring, check-valve and counterbalance choices implement it, and commissioning proves it by actually dumping air and power in a controlled test (Unit 20).
 
 ### 116. In ST, a CASE statement selects recipe steps by a State variable. What must the ELSE branch do, and why?
 
