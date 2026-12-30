@@ -6,9 +6,9 @@ description: >-
 ---
 # Glossary
 
-> Vocabulary for the [fifteen self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
+> Vocabulary for the [sixteen self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
 
-A working glossary for PLC-FastTrack: the vocabulary of the fifteen self-contained units and the optional Bolton sprints.
+A working glossary for PLC-FastTrack: the vocabulary of the sixteen self-contained units and the optional Bolton sprints.
 
 ## A
 
@@ -283,3 +283,10 @@ A working glossary for PLC-FastTrack: the vocabulary of the fifteen self-contain
 | FAT / SAT | Factory Acceptance Test (builder, simulated signals, vs specification) / Site Acceptance Test (installed, real process, in its environment) (Unit 15) |
 | PID_Compact | Siemens PID technology object (S7-1200/S7-1500) in a cyclic interrupt OB; modes 0 inactive, 1 pretuning, 2 fine tuning, 3 automatic, 4 manual; standard control, not the safety path (Unit 8) |
 | As-built (som udført) | Drawing corrected to what was actually built and wired; paper must match plant (Unit 15) |
+| Systematic troubleshooting | Method before parts: define symptom, make safe, gather evidence, half-split/I/O-first test one hypothesis, repair, prove, document (Unit 16) |
+| Half-split | Test at the midpoint of the signal chain so each test eliminates half the system; repeat on the guilty half (Unit 16) |
+| First-out alarm | The first alarm in a cascade — usually the cause; the flood after it is mostly consequences (Unit 16) |
+| Diagnostic buffer | CPU/module event log in TIA Portal: timestamped faults, mode changes and diagnostic interrupts — read before resetting anything (Unit 16) |
+| Force (limits) | Forcing overrides process values for testing; never on safety signals, always removed and documented afterwards (Unit 16) |
+| Intermittent fault | Fault that comes and goes with heat, vibration, moisture or loose terminals; needs logged evidence, not a declared fix (Unit 16) |
+| Fault report (fejlfinding / driftsstop) | Written symptom, evidence, root cause, repair, proof and handover; Danish: fejlfinding = troubleshooting, driftsstop = production stop (Unit 16) |

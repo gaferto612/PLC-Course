@@ -1,13 +1,13 @@
 ---
 title: Self-contained units — no textbook needed
 description: >-
-  Fifteen complete PLC lessons that teach from zero with factory examples and
+  Sixteen complete PLC lessons that teach from zero with factory examples and
   worked exercises. No Bolton textbook and no GitHub account required.
 ---
 
 # Self-contained units — no textbook needed
 
-These fifteen lessons are the rebuilt core of PLC-FastTrack. Each one teaches its
+These sixteen lessons are the rebuilt core of PLC-FastTrack. Each one teaches its
 topic from zero — diagrams, ladder and Structured Text, worked examples with
 numbers, common beginner errors, exercises with full solutions, and a
 self-check — so you can learn without owning any textbook. The older sprint
@@ -32,6 +32,7 @@ Suggested order:
 13. [PROFINET and industrial communications](profinet-and-industrial-comms.md) — IO controller/device, device naming and IP, topology/LLDP, ET 200 distributed I/O, GSDML, diagnostics and failure behaviour, IO-Link, Modbus, OPC UA, PUT/GET honesty and segmentation.
 14. [Motors, drives and sensors](motors-drives-and-sensors.md) — nameplates, contactors, DOL/star-delta/soft starter/VFD, drive communications and protection, and sensor selection including PT100, with honest safety limits.
 15. [Professional practice — backup, change, security and commissioning](professional-practice.md) — backup and restore, change management and version control, cybersecurity and NIS2 awareness, FAT/SAT commissioning, panel basics and Danish documentation.
+16. [Systematic troubleshooting — finding faults without guessing](systematic-troubleshooting.md) — method first: evidence, half-split and I/O-first testing, multimeter and TIA diagnostic tools, eight worked fault cases, an inserted-fault drill bank and Danish fault reporting.
 
 Practising with the daily challenge? The [daily questions answer key](daily-questions-answer-key.md) gives the answer and a short explanation for all 122 questions, in bank order.
 
@@ -59,6 +60,7 @@ where the exercises inside the unit are currently the only practice.
 | 13 · PROFINET & industrial comms | ~5–6 h | Units 3, 10–12 | TIA Portal hardware configuration and commissioning checks in the unit. **No separate tool or lab yet** — real stations need hardware | Daily bank (PROFINET/comms), flashcards Unit 13 section |
 | 14 · Motors, drives & sensors | ~5–6 h | Units 3, 8–9, 13 | Worked starter, drive-interface and sensor checks in the unit. **No separate tool or lab yet** — real motors/drives need qualified hardware work | Daily bank (motors/drives/sensors), flashcards Unit 14 section |
 | 15 · Professional practice | ~5–6 h | Units 10–14 | Worked backup audit, change request, zones/conduits sketch and FAT/SAT classification in the unit. **No separate tool or lab yet** — real changes follow site procedures | Daily bank (professional practice), flashcards Unit 15 section |
+| 16 · Systematic troubleshooting | ~5–6 h | Units 3, 9–10, 13–14 | Eight worked fault cases and a 10-drill inserted-fault bank in the unit; TIA/PLCSIM fault injection in the practice lab. **No separate tool yet** — live fault work follows site procedures and qualified-person boundaries | Daily bank (troubleshooting), flashcards Unit 16 section |
 
 Reference shelf for all units: [glossary](../../reference/glossary.md),
 [Arabic–Danish–English glossary](../../reference/glossary-ar-da.md),

@@ -7,7 +7,7 @@ description: >-
 ---
 # Lab 08 — Counter by Hand: Batch Counter (CTUD)
 
-> **Supports:** [Unit 5 · Counters CTU, CTD and CTUD](../../docs/units/counters-ctu-ctd-ctud.md) and [Unit 6 · Structured Text](../../docs/units/structured-text-from-zero.md) — rising-edge detection, up/down counting and reset priority, built by hand. The fifteen units are the main path; this lab is practice for them.
+> **Supports:** [Unit 5 · Counters CTU, CTD and CTUD](../../docs/units/counters-ctu-ctd-ctud.md) and [Unit 6 · Structured Text](../../docs/units/structured-text-from-zero.md) — rising-edge detection, up/down counting and reset priority, built by hand. The sixteen units are the main path; this lab is practice for them.
 >
 > 🇸🇦 Arabic guidance for the challenge labs: [../../docs/ar/challenge-labs.md](../../docs/ar/challenge-labs.md).
 
