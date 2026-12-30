@@ -1,13 +1,13 @@
 ---
 title: Self-contained units — no textbook needed
 description: >-
-  Sixteen complete PLC lessons that teach from zero with factory examples and
+  Seventeen complete PLC lessons that teach from zero with factory examples and
   worked exercises. No Bolton textbook and no GitHub account required.
 ---
 
 # Self-contained units — no textbook needed
 
-These sixteen lessons are the rebuilt core of PLC-FastTrack. Each one teaches its
+These seventeen lessons are the rebuilt core of PLC-FastTrack. Each one teaches its
 topic from zero — diagrams, ladder and Structured Text, worked examples with
 numbers, common beginner errors, exercises with full solutions, and a
 self-check — so you can learn without owning any textbook. The older sprint
@@ -33,6 +33,7 @@ Suggested order:
 14. [Motors, drives and sensors](motors-drives-and-sensors.md) — nameplates, contactors, DOL/star-delta/soft starter/VFD, drive communications and protection, and sensor selection including PT100, with honest safety limits.
 15. [Professional practice — backup, change, security and commissioning](professional-practice.md) — backup and restore, change management and version control, cybersecurity and NIS2 awareness, FAT/SAT commissioning, panel basics and Danish documentation.
 16. [Systematic troubleshooting — finding faults without guessing](systematic-troubleshooting.md) — method first: evidence, half-split and I/O-first testing, multimeter and TIA diagnostic tools, eight worked fault cases, an inserted-fault drill bank and Danish fault reporting.
+17. [Danfoss VLT drive commissioning — FC 302 in practice](danfoss-vlt-commissioning.md) — LCP and parameter groups, nameplate motor data and AMA, reference/ramps/limits, STO, alarms, LCP/MCT 10 backup and replace-drive, MCA 120/101 comms, EMC and discharge safety.
 
 Practising with the daily challenge? The [daily questions answer key](daily-questions-answer-key.md) gives the answer and a short explanation for all 122 questions, in bank order.
 
@@ -61,6 +62,7 @@ where the exercises inside the unit are currently the only practice.
 | 14 · Motors, drives & sensors | ~5–6 h | Units 3, 8–9, 13 | Worked starter, drive-interface and sensor checks in the unit. **No separate tool or lab yet** — real motors/drives need qualified hardware work | Daily bank (motors/drives/sensors), flashcards Unit 14 section |
 | 15 · Professional practice | ~5–6 h | Units 10–14 | Worked backup audit, change request, zones/conduits sketch and FAT/SAT classification in the unit. **No separate tool or lab yet** — real changes follow site procedures | Daily bank (professional practice), flashcards Unit 15 section |
 | 16 · Systematic troubleshooting | ~5–6 h | Units 3, 9–10, 13–14 | Eight worked fault cases and a 10-drill inserted-fault bank in the unit; TIA/PLCSIM fault injection in the practice lab. **No separate tool yet** — live fault work follows site procedures and qualified-person boundaries | Daily bank (troubleshooting), flashcards Unit 16 section |
+| 17 · Danfoss VLT commissioning | ~5–6 h | Units 3, 9, 13–14, 16 | Worked pump commissioning and night-shift replace-drive scenario in the unit; Danfoss Learning free e-learning linked. **No separate tool or lab yet** — real drives need qualified hardware work and discharge waits | Daily bank (Danfoss/drives), flashcards Unit 17 section |
 
 Reference shelf for all units: [glossary](../../reference/glossary.md),
 [Arabic–Danish–English glossary](../../reference/glossary-ar-da.md),

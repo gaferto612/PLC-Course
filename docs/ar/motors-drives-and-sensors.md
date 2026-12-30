@@ -26,6 +26,7 @@ CPU والشاشة أمام المشغّل والشبكة إلى المنشأة.
 [بنية البرنامج والبيانات](program-structure-and-data.md)،
 [PROFINET والاتصالات الصناعية](profinet-and-industrial-comms.md)،
 و[السلامة بحدود صادقة](safety-honest-limits.md).
+لعائلة محوّلات حقيقية من أولها لآخرها: [تشغيل محوّل Danfoss VLT](danfoss-vlt-commissioning.md) (الدرس 17).
 
 حقائق الشركات والمعايير في هذا الدرس تحققت من وثائق Siemens (عائلات
 محوّلات SINAMICS ومواد Safety Integrated) والمعايير المذكورة في النص

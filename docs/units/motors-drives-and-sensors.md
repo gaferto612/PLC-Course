@@ -27,6 +27,8 @@ Companions: [I/O wiring in practice](io-wiring-in-practice.md),
 [Program structure and data](program-structure-and-data.md),
 [PROFINET and industrial communications](profinet-and-industrial-comms.md)
 and [Safety: honest limits](safety-honest-limits.md).
+For one real drive family end to end, see
+[Danfoss VLT drive commissioning](danfoss-vlt-commissioning.md) (Unit 17).
 
 Vendor and standards facts here were checked against Siemens
 documentation (SINAMICS drive families and Safety Integrated

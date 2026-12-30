@@ -15,7 +15,7 @@ description: >-
 
 هذا درس مكتمل بذاته، وهو الدرس الثالث عشر في السلسلة العربية، ومكتوب لمن يعيد التعلّم: لا تحتاج كتاباً، ولا يدّعي أن يجعلك مختص شبكات أو خبير PLC. الدروس السابقة وضعت البرنامج داخل وحدة CPU والشاشة أمام المشغّل. هذا الدرس يصل وحدة CPU بالمنشأة: محطة الإدخال/الإخراج البعيدة قرب الخزان، والحساس الذي يبلّغ أكثر من تشغيل/إيقاف، والعدّاد الذي يتكلم Modbus، والنظام فوق PLC الذي يريد البيانات عبر OPC UA.
 
-النسخة الإنجليزية: [PROFINET & industrial communications](../units/profinet-and-industrial-comms.md). دروس مرافقة: [توصيل I/O عملياً](io-wiring-in-practice.md)، و[بنية البرنامج والبيانات](program-structure-and-data.md)، و[HMI والإنذارات والوصفات وتسجيل البيانات](hmi-alarms-recipes.md)، و[TIA Portal عملياً](tia-portal-hands-on.md)، و[السلامة بحدود صادقة](safety-honest-limits.md).
+النسخة الإنجليزية: [PROFINET & industrial communications](../units/profinet-and-industrial-comms.md). دروس مرافقة: [توصيل I/O عملياً](io-wiring-in-practice.md)، و[بنية البرنامج والبيانات](program-structure-and-data.md)، و[HMI والإنذارات والوصفات وتسجيل البيانات](hmi-alarms-recipes.md)، و[TIA Portal عملياً](tia-portal-hands-on.md)، و[السلامة بحدود صادقة](safety-honest-limits.md)، و[تشغيل محوّل Danfoss VLT](danfoss-vlt-commissioning.md) (الدرس 17: بطاقتا MCA 120 وMCA 101 على محوّل حقيقي).
 
 حقائق الشركات والمعايير في هذا الدرس تحققت من وثائق Siemens ومواد منظمة PROFIBUS & PROFINET International (اختصاراً PI) في كانون الأول 2026. شبكة PROFINET هي نظام الإيثرنت الصناعي الذي تديره PI ويقع ضمن عائلة معايير IEC 61158 وIEC 61784. أسماء القوائم والوظائف المدعومة وتفاصيل التراخيص تعتمد على وحدة CPU والبرنامج الثابت وإصدار TIA Portal أمامك — تحقق دائماً من دليل جهازك. لا نذكر أسعاراً.
 

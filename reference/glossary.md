@@ -6,9 +6,9 @@ description: >-
 ---
 # Glossary
 
-> Vocabulary for the [sixteen self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
+> Vocabulary for the [seventeen self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
 
-A working glossary for PLC-FastTrack: the vocabulary of the sixteen self-contained units and the optional Bolton sprints.
+A working glossary for PLC-FastTrack: the vocabulary of the seventeen self-contained units and the optional Bolton sprints.
 
 ## A
 
@@ -290,3 +290,11 @@ A working glossary for PLC-FastTrack: the vocabulary of the sixteen self-contain
 | Force (limits) | Forcing overrides process values for testing; never on safety signals, always removed and documented afterwards (Unit 16) |
 | Intermittent fault | Fault that comes and goes with heat, vibration, moisture or loose terminals; needs logged evidence, not a declared fix (Unit 16) |
 | Fault report (fejlfinding / driftsstop) | Written symptom, evidence, root cause, repair, proof and handover; Danish: fejlfinding = troubleshooting, driftsstop = production stop (Unit 16) |
+| Frequency converter / VLT | Danfoss drive family (FC 301/302) that feeds a motor variable voltage/frequency; commission from the nameplate, not the drive rating (Unit 17) |
+| AMA (par. 1-29) | Automatic Motor Adaptation: drive measures the motor after nameplate entry; no complete AMA on PM motors or with LC/sine filter (Unit 17) |
+| Ramp (3-41/3-42) | Programmed acceleration/deceleration time to/from reference on a Danfoss drive (Unit 17) |
+| Reference Resource (3-15) | Selects where the speed reference comes from (analog input, preset, bus); scaling in group 6-** (Unit 17) |
+| STO (terminal 37) | Safe Torque Off, stop category 0, Cat 3/PL d/SIL 2 on FC 302 per Danfoss — not electrical isolation (Unit 17) |
+| Trip lock | Serious drive fault state needing a mains power cycle after the cause is fixed, not just reset (Unit 17) |
+| LCP copy (0-50) | Store all parameters in the keypad / restore from it — the replace-drive backup path, verified after restore (Unit 17) |
+| MCA 120 / MCA 101 | Danfoss option cards: PROFINET / PROFIBUS DP; par. 8-10 chooses FC vs PROFIdrive control profile (Unit 17) |

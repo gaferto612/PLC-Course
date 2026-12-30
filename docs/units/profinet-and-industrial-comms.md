@@ -23,8 +23,10 @@ Arabic version: [PROFINET والاتصالات الصناعية](../ar/profinet-
 Companions: [I/O wiring in practice](io-wiring-in-practice.md),
 [Program structure and data](program-structure-and-data.md),
 [HMI, alarms, recipes and data logging](hmi-alarms-recipes.md),
-[TIA Portal hands-on](tia-portal-hands-on.md) and
-[Safety: honest limits](safety-honest-limits.md).
+[TIA Portal hands-on](tia-portal-hands-on.md),
+[Safety: honest limits](safety-honest-limits.md) and
+[Danfoss VLT drive commissioning](danfoss-vlt-commissioning.md) (Unit 17:
+MCA 120 PROFINET / MCA 101 PROFIBUS on a real drive).
 
 Vendor and standards facts here were checked against Siemens
 documentation and PROFIBUS & PROFINET International (PI) material in
