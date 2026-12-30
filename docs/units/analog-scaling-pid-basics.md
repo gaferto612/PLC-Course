@@ -192,6 +192,8 @@ Do not assume `NORM_X` clamps to 0–1: it exceeds both if raw leaves its range 
 
 For outputs the roles swap: `NORM_X` normalises percentage (0–100) to a fraction; `SCALE_X` scales it to counts (0–27648).
 
+Why the order matters — convert counts to REAL before multiplying or dividing, or integer arithmetic truncates and overflows first — is worked through in [Unit 18 · Number systems and data](number-systems-and-data.md).
+
 ## Open loop and closed loop
 
 So far we have only measured. Control begins when the measurement moves something in the process.

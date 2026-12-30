@@ -7,7 +7,7 @@ description: >-
 ---
 # Lab 09 — Analog Scaling: 4–20 mA Level with Fault Detection
 
-> **Supports:** [Unit 8 · Analog scaling and PID basics](../../docs/units/analog-scaling-pid-basics.md) — the Siemens counts range map and the scaling equation; channel wiring and live-zero behaviour are [Unit 3 · I/O wiring in practice](../../docs/units/io-wiring-in-practice.md). The seventeen units are the main path; this lab is practice for them.
+> **Supports:** [Unit 8 · Analog scaling and PID basics](../../docs/units/analog-scaling-pid-basics.md) — the Siemens counts range map and the scaling equation; channel wiring and live-zero behaviour are [Unit 3 · I/O wiring in practice](../../docs/units/io-wiring-in-practice.md). The eighteen units are the main path; this lab is practice for them.
 
 > **Sprint:** 5 companion
 > **Languages allowed:** ST or LD (this auto-grader checks ST)

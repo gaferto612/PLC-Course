@@ -363,7 +363,9 @@ versions depend on the library and CPU. The engineering work is
 mostly mapping: which register holds the flow total, is it one word
 or two, signed or unsigned, scaled how, which byte/word order, and
 the classic off-by-one between register numbering in the manual
-(40001-style) and the address on the wire. Write the map down as a
+(40001-style) and the address on the wire. Byte and word order (endianness)
+and the `SWAP` fix for a garbled value are taught in
+[Unit 18 · Number systems and data](number-systems-and-data.md). Write the map down as a
 table in the project documentation; test reads before writes; and
 handle timeouts and stale data in the program, because a Modbus
 partner that stops answering leaves your last values sitting there

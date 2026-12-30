@@ -2,14 +2,14 @@
 title: Daily questions — answer key
 description: >-
   Answer key for the 122 daily PLC challenge questions, aligned to the
-  seventeen self-contained units, with a short explanation for every answer.
+  eighteen self-contained units, with a short explanation for every answer.
 ---
 
 # Daily questions — answer key
 
-These answers match `reference/daily-questions.txt` question for question, in the same order and numbering: question 1 here is line 1 of the bank. Every question is aligned to the seventeen self-contained units: topics the units do not teach (BCD/octal drills, shift registers, FMEA/RPN scoring, R_TRIG as a named block, simulating in CODESYS instead of PLCSIM) were replaced with questions on taught material, the bank was rebalanced so Unit 10 (TIA Portal/PLCSIM) and Unit 5 (counters) are actually tested, rebalanced again for Unit 16 (systematic troubleshooting), and again for Unit 17 (Danfoss VLT commissioning). Try the question first, then read the answer.
+These answers match `reference/daily-questions.txt` question for question, in the same order and numbering: question 1 here is line 1 of the bank. Every question is aligned to the eighteen self-contained units: topics the units once did not teach (BCD/octal drills, shift registers, FMEA/RPN scoring, R_TRIG as a named block, simulating in CODESYS instead of PLCSIM) were replaced with questions on taught material, the bank was rebalanced so Unit 10 (TIA Portal/PLCSIM) and Unit 5 (counters) are actually tested, rebalanced again for Unit 16 (systematic troubleshooting) and Unit 17 (Danfoss VLT commissioning), and again for Unit 18 (number systems and data) — which now teaches the BCD and shift-register material the bank once had to avoid. Try the question first, then read the answer.
 
-Topic coverage after the Unit 17 rebalance of 2026-12-30 (122 questions; a question spanning two units counts under both topics, so the coverage counts below sum to 134, not 122): safety 7, analog/PID including PID_Compact 10, Structured Text/languages 7, ladder/FBD 6, basics/scan 8, I/O wiring 6, TIA Portal/PLCSIM 8, program structure/data (Unit 11) 9, HMI/alarms/recipes (Unit 12) 10, PROFINET/industrial comms (Unit 13) 8, motors/drives/sensors (Unit 14) 10, professional practice (Unit 15) 8, timers 6, counters 6, SFC/GRAPH 5, systematic troubleshooting (Unit 16) 10, Danfoss VLT commissioning (Unit 17) 10 — approximate coverage counts, not a primary-topic partition of the 122. Method: starting from the Unit 16 rebalance counts, each of the ten replaced questions was subtracted once from its primary topic (safety −5, TIA Portal/PLCSIM −4, program structure/data −1 — the most over-covered topics, preferring duplicates) and each new question counted once under Danfoss VLT commissioning as its primary topic, even where it also touches another unit, so secondary topics are not inflated. Every unit remains covered at least five times. Ten questions were replaced for Unit 17, keeping the earlier rebalances intact.
+Topic coverage after the Unit 18 rebalance of 2026-12-30 (122 questions; a question spanning two units counts under both topics, so the coverage counts below sum to 134, not 122): safety 7, analog/PID including PID_Compact 9, Structured Text/languages 7, ladder/FBD 6, basics/scan 7, I/O wiring 6, TIA Portal/PLCSIM 7, program structure/data (Unit 11) 8, HMI/alarms/recipes (Unit 12) 8, PROFINET/industrial comms (Unit 13) 7, motors/drives/sensors (Unit 14) 8, professional practice (Unit 15) 7, timers 6, counters 6, SFC/GRAPH 5, systematic troubleshooting (Unit 16) 10, Danfoss VLT commissioning (Unit 17) 10, number systems and data (Unit 18) 10 — approximate coverage counts, not a primary-topic partition of the 122. Method: starting from the Unit 17 rebalance counts, each of the ten replaced questions was subtracted once from its primary topic (analog/PID −1, basics/scan −1, TIA Portal/PLCSIM −1, program structure/data −1, HMI/alarms/recipes −2, PROFINET/industrial comms −1, motors/drives/sensors −2, professional practice −1 — the over-covered topics, preferring duplicates: the 4–20 mA and PT100 repeats, the watchdog, the PLCSIM steps, the INT-wrap and backup questions the new material supersedes) and each new question counted once under number systems and data as its primary topic, even where it also touches another unit, so secondary topics are not inflated. Every unit remains covered at least five times. Ten questions were replaced for Unit 18, keeping the earlier rebalances intact.
 
 !!! warning "Safety answers are study material"
     The safety answers explain principles taught in [Safety with honest limits](safety-honest-limits.md). They do not qualify anyone to design, modify or validate a safety function; that needs risk assessment, the applicable standards and qualified people.
@@ -28,9 +28,9 @@ Topic coverage after the Unit 17 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** Downloads and simulation check the configured device against the target: a mismatched CPU or firmware makes PLCSIM refuse to start or the download complain about the device. Match the project CPU to what PLCSIM supports (classic vs G2 in current versions) and, on real hardware, to the cabinet CPU digit for digit.
 
-### 4. Why is a 4-20 mA signal preferred over a 0-10 V signal for long cable runs?
+### 4. A status byte reads 16#2F in hex. What is it in binary and in decimal, and why does one hex digit map exactly onto four bits?
 
-**Answer:** Current is largely immune to cable resistance and induced noise over distance, and the 4 mA live zero separates a real zero reading from a broken wire. A voltage signal loses voltage along the cable and picks up interference, with no built-in wire-break distinction at 0 V.
+**Answer:** 16#2F = 0010 1111 in binary = 47 decimal (2×16 + 15). Hex is base 16 and 16 = 2⁴, so each hex digit is exactly one nibble (4 bits): 2 = 0010, F = 1111. That is why words and addresses are printed in hex — you can read the bit pattern digit by digit instead of converting (Unit 18).
 
 ### 5. In ladder logic, what does a series connection of two NO contacts represent?
 
@@ -78,13 +78,13 @@ Topic coverage after the Unit 17 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** Par. 1-20 motor power 7.5 kW, 1-22 motor voltage 400 V, 1-23 motor frequency 50 Hz, 1-24 motor current 14.8 A, 1-25 motor nominal speed 2900 rpm (with 1-00 configuration mode and 1-01 motor control principle set for the application). The drive protects and models the motor from these numbers — overload (ETR), current limit and slip compensation all scale from 1-24 — so entering the drive's rating instead of the motor's leaves a smaller motor unprotected and a larger one nuisance-tripping. Copy the plate of the motor actually wired, star or delta as connected (Unit 17).
 
-### 16. Why is the watchdog timer important in a PLC?
+### 16. An 8-bit signed value holds 1111 1111, and another holds 1000 0000. What decimal values are they in two's complement, and why is there no negative zero?
 
-**Answer:** It is firmware cycle-time supervision: if a scan exceeds the configured maximum, the CPU faults to a safe state instead of running stale logic forever. You set the limit in hardware configuration; you do not 'feed' it from application code.
+**Answer:** 1111 1111 = −1 and 1000 0000 = −128. In two's complement the top bit carries weight −128 (for 8 bits), so the range is −128…+127 and every pattern is used exactly once: 0000 0000 is the only zero, and negating a value means invert all bits and add 1 (Unit 18).
 
-### 17. A colleague says 'we have a backup': one eight-month-old project archive on the engineering PC, HMI never backed up, drive parameters only in the drives, archive never retrieved. What is missing, and what three rules turn files into a backup system?
+### 17. An INT batch total stands at 32767 and one more part is counted. What does the total show next, why, and what is the design fix?
 
-**Answer:** Most of the set is missing: current program, HMI project, drive parameters, network plan (IP addresses, device names, topology), passwords stored properly, licence/software versions, as-built drawings and I/O list, and the change log. The three rules are 3-2-1 copies (three copies, two storage kinds, one away from the machine), restore tests (retrieve, compile and compare before a breakdown forces it), and freshness (archive after every accepted change).
+**Answer:** It wraps to −32768: an INT is 16 bits, range −32768…32767, and adding 1 to 0111 1111 1111 1111 gives 1000 0000 0000 0000, which two's complement reads as −32768 — no error, no saturation, just a silently wrong total. Use a DINT (about ±2.1 billion) for totals, or range-check before adding; the same wrap bites UINT at 65535 → 0 (Unit 18).
 
 ### 18. A CTU counter has PV = 24 and has counted 23 bottles. What are CV and Q, and what happens on the next bottle's rising edge?
 
@@ -110,9 +110,9 @@ Topic coverage after the Unit 17 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** Reference and ramps are group 3-**: par. 3-15 Reference Resource 1 selects the analog input (terminal 53/54 configured in group 6-** for 4-20 mA scaling), 3-02/3-03 set minimum/maximum reference, and 3-41/3-42 set ramp-up/ramp-down times (20 s). Speed limits live in group 4-**: 4-11/4-13 are RPM limits and 4-12/4-14 are Hz limits, so the 25 Hz floor goes in 4-12 — mixing the Hz and RPM pairs is a classic commissioning error. Prove it: command 0%, 50%, 100% from the PLC and read back reference and output frequency in group 16-** readouts (Unit 17).
 
-### 24. What is PLCSIM, and what are the steps from a compiled TIA project to a running simulated CPU?
+### 24. A REAL level is compared with `IF Level_m = 2.5 THEN` and the branch never runs, although the display shows 2.50 m. Why, and what comparison is correct?
 
-**Answer:** PLCSIM is Siemens' simulated S7 CPU on your PC. Compile clean, start simulation, choose the PLCSIM PG/PC interface, review the load preview (target = simulator, not a real PLC), load, then start the module to RUN. It proves logic behaviour for tested inputs — not wiring, sensor behaviour or safety.
+**Answer:** REAL is binary floating point with about 7 significant digits: most decimal values (2.5 is exact, but a computed level such as 27648-count scaling rarely lands on it exactly) are stored as the nearest representable value, so exact equality with a computed REAL almost never holds — the display rounds, the stored value does not. Compare with a tolerance band, e.g. `ABS(Level_m - 2.5) < 0.01`, sized to the process (Unit 18).
 
 ### 25. A PROFINET IO device has a MAC address, a device name (NameOfStation) and an IP address. Which one does the IO controller find it by, and who normally assigns the IP address?
 
@@ -130,9 +130,9 @@ Topic coverage after the Unit 17 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** Best case the parameters were backed up before the failure: LCP copy par. 0-50 [1] All to LCP stores them in the keypad, or an MCT 10 project file holds them on a PC. Fit the spare (same type/voltage/power class, option cards moved or matched), restore with 0-50 [2] All from LCP or download from MCT 10, then verify — do not trust the copy blindly: motor data 1-20 to 1-25 against the nameplate, reference resource and ramps, digital input functions, STO terminal 37 wiring and par. 5-19, comms option and address/name. Run first in Hand at low speed, check rotation direction, then Auto and prove the process over a full cycle. Record the swap and take a fresh backup (Unit 17).
 
-### 29. A line trips and the HMI shows fourteen alarms within seconds. Why hunt the first-out alarm, and how do you separate cause from consequences?
+### 29. A drive status word must be tested for bit 2 (value 4) only, ignoring all other bits. What mask and operation do you use, and how do you set and clear that bit without touching the rest?
 
-**Answer:** The first alarm in time — the first-out alarm, latched or timestamped by design — sits closest to the initiating fault; the other thirteen are usually consequences (the pump stops, so pressure falls, so the next stage starves). Sort by timestamp, not by the order of the alarm list, and check trends just before the first event and what the process was doing. Fixing the loudest or latest alarm fixes a symptom. If there is no first-out capture, reconstruct the order from diagnostic-buffer and trend timestamps — and treat adding first-out capture and suppressing consequential alarms as the design lesson. Acknowledging everything first destroys the evidence (Unit 16).
+**Answer:** AND with the mask 16#0004: `(Status_Word AND 16#0004) <> 0` is TRUE only if bit 2 is set, because AND forces every unmasked bit to 0. Set the bit with OR 16#0004, clear it with AND NOT 16#0004 (AND 16#FFFB), toggle it with XOR 16#0004 — each leaves the other fifteen bits untouched (Unit 18).
 
 ### 30. A level channel shows bad quality and you measure 0 mA in the loop. How do you diagnose the broken 4-20 mA loop segment by segment?
 
@@ -232,13 +232,13 @@ Topic coverage after the Unit 17 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** One count. IEC counters count rising edges internally — CTU remembers the previous CU state — so holding the button adds nothing and no external one-shot is needed. Double counting comes from the signal itself bouncing or chattering across the edge, or from calling the counter conditionally so it misses the FALSE between presses.
 
-### 54. A centrifugal pump absorbing 6 kW at full speed is slowed to 70% speed. Ideal absorbed power, head capability, and the static-head trap?
+### 54. A conveyor must remember which of the last 16 pockets held a faulty part, so a reject gate 16 pockets downstream can fire. How does a shift register do this, and what decides when it shifts?
 
-**Answer:** Affinity laws: power ∝ speed³, so 0.7³=0.343 and ideal absorbed power is about 2.1 kW; head capability falls to 0.7²=49%. If static head dominates, shut-off head at 70% speed may be below the lift, the check valve never opens and flow is zero while the motor turns. Check pump curve, static/friction split, minimum flow/speed and motor cooling (Unit 14).
+**Answer:** Keep a 16-bit WORD where each bit is one pocket: on each pocket-index pulse (one pocket pitch of travel, from an encoder or pocket sensor edge — not every scan), shift the word left by one (SHL) and load the new pocket's fault bit into bit 0. After 16 shifts that bit reaches bit 15, exactly when the pocket reaches the gate; test it with a mask (AND 16#8000) to fire the reject. Shifting on scan instead of on pocket movement destroys the position tracking (Unit 18).
 
-### 55. The diagnostic buffer shows OB86 station fail/return six times in an hour and one OB82 wire-break event just before the first failure. How do you read that sequence, and what do you check first?
+### 55. A Modbus energy meter's 32-bit total reads as a huge wrong number in the PLC, but the same registers look right in the meter manual's example. What byte/word-order fault is this, and what fixes it?
 
-**Answer:** Read the buffer as a timeline and start from the earliest event, not the latest flood: OB82 is a diagnostic interrupt from a module or channel (wire break, short circuit, undervoltage) where diagnostics are enabled, while OB86 reports rack/station failure and return. One channel event followed by repeated station flapping points away from program logic and towards the physical layer — station supply voltage under load, loose terminals or connectors, PROFINET cable and switch-port diagnostics, vibration, heat or EMC from a drive starting. Correlate timestamps with motor starts and process events. An empty OB82/OB86 only keeps the CPU in RUN; the program must still treat the data as invalid on every failure, alarm naming the station, and restart deliberately (Unit 16).
+**Answer:** Endianness mismatch: the meter sends its 32-bit value in a different byte/word order than the PLC assembles it (Modbus registers are 16-bit words; which word is high, and the byte order inside each word, varies by vendor). The bits are all there, just rearranged — hence a plausible-looking but wildly wrong magnitude. Fix by swapping bytes within each word and/or swapping the two words (Siemens `SWAP` on the WORD/DWORD, or the library's byte-order option), then prove it against a known value, not by eyeballing (Unit 18).
 
 ### 56. A global DB declares Level_Sensors as Array[1..8] of BOOL and a FOR loop runs 1 TO 10. What happens at elements 9 and 10, and how do you guard a computed index?
 
@@ -404,9 +404,9 @@ Topic coverage after the Unit 17 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** IO-Link (IEC 61131-9) is a point-to-point link between one smart sensor/actuator and one port of an IO-Link master, over an ordinary unshielded 3-wire cable up to 20 m, carrying the digital value plus parameters and diagnostics. The IODD is the manufacturer's XML device description imported into the configuration tool (archive the exact version). The master connects upward over PROFINET, so IO-Link is the last metre to the sensor, below the fieldbus — not a replacement for it.
 
-### 96. A batch total in a global DB is written by two different blocks and an INT total wraps negative after a busy month. What two design rules were broken?
+### 96. An old thumbwheel switch wired to an input byte reads 16#25. The operator set 25 — so why must the program not treat the byte as the number 37, and what value would prove the wiring or switch faulty?
 
-**Answer:** One writer per global DB value, and choose the type for the range. Two writers to one global variable is the double-coil error in DB form: last writer wins and the fault looks intermittent. An INT total wraps past 32767 to negative; exact totals belong in DINT (and retentive, if they must survive power loss).
+**Answer:** Thumbwheels speak BCD (binary-coded decimal): each nibble is one decimal digit, so 16#25 means digits '2' and '5' = 25, while reading the same byte as plain binary/hex gives 37. Any nibble above 9 (A–F, e.g. 16#2A) is impossible in BCD and proves a wiring, contact or conversion fault. BCD is legacy literacy for old devices, not a modern design choice (Unit 18).
 
 ### 97. What is the difference between an HMI tag and a PLC tag, and what does the acquisition cycle control?
 
@@ -424,9 +424,9 @@ Topic coverage after the Unit 17 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** 30000 is overrange (27649–32511): above nominal top, direction real, accuracy not guaranteed — display with warning or clamp with a warning bit. 32767 is the overflow error value: announce a measurement fault and do not scale it into a calm-looking number. Nominal is 0–27648; underrange and -32768 underflow cover the low side and wire break.
 
-### 101. Why do trends show PV, SP and output together, and what does a flat PV with a swinging output tell you?
+### 101. Scaling raw counts in ST, a colleague writes `Level_m := Raw / 27648 * 5;` with Raw an INT and Level_m a REAL, and the level sits at 0 until the tank is full. What went wrong, and what is the correct order?
 
-**Answer:** Together they show cause and effect: whether the loop is chasing the setpoint or fighting the process. Flat PV with swinging output suggests a dead sensor, a stuck valve/actuator, or tuning far too aggressive — the trend separates sensor, actuator and tuning faults faster than numbers alone.
+**Answer:** Integer arithmetic happened first: `Raw / 27648` is INT division, which truncates — 0 for every Raw below 27648, then 1 at full scale — and assigning that to a REAL afterwards cannot rescue the lost fraction. Convert before you calculate: `Level_m := INT_TO_REAL(Raw) / 27648.0 * 5.0;` (or use NORM_X/SCALE_X, Unit 8), and watch the other order trap too: multiplying INTs first can overflow 32767 before the division brings it back (Unit 18).
 
 ### 102. Inside FB_Motor, a TON and a CTU are declared in the Static section. What is that called, where does their data live, and why does each motor get its own timer and counter?
 
@@ -460,9 +460,9 @@ Topic coverage after the Unit 17 rebalance of 2026-12-30 (122 questions; a quest
 
 **Answer:** Either you edited offline and never downloaded, or someone changed the program in the CPU. If your offline project is the intended one, download it (checking the target first) and watch the flags clear. If the online change is unknown, do not overwrite blindly — find out who changed what and why before downloading over it.
 
-### 110. A PT100 reads 119.25 ohm at the transmitter and the same probe on a long 2-wire cable adds 2 ohm. What temperature, what error, and what is the proper cure?
+### 110. Parts entering a buffer must leave in the same order, with their recipe numbers attached. Why is a FIFO queue the right structure, and what must the program handle at its ends?
 
-**Answer:** IEC 60751: 50 °C is about 119.40 Ω, so the product is near 49–50 °C before lead effects. Extra 2 Ω in 2-wire makes the transmitter see about 121.25 Ω and report roughly 5 °C high (about 2.6 °C per ohm). Cure is 3-wire connection, a local head transmitter to 4–20 mA with fault-current wire-break signalling, or documented measured compensation — not an undocumented scaling offset (Unit 14).
+**Answer:** FIFO (first in, first out) is a queue: each part's data (recipe number, result, timestamp) is pushed at the tail when it enters and popped from the head when it leaves, so order — and the data travelling with each part — is preserved, unlike a stack (LIFO) or a shift register that only carries bits. The program must handle full (stop or alarm, never silently overwrite the oldest part) and empty (popping nothing must not invent a part), and keep head/tail indices wrapping inside the array bounds (Unit 18).
 
 ### 111. A self-resetting TON with PT = T#1s drives a lamp directly (IN := NOT Q). How often does the lamp flash, how long is each flash, and is it a 50% square wave?
 

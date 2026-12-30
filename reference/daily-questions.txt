@@ -1,7 +1,7 @@
 What are the four phases of a PLC scan cycle, in order?
 What is the difference between sourcing (PNP) and sinking (NPN) inputs?
 In TIA Portal, why must the S7-1200 CPU you add to the project match the real (or simulated) CPU's order number and firmware?
-Why is a 4-20 mA signal preferred over a 0-10 V signal for long cable runs?
+A status byte reads 16#2F in hex. What is it in binary and in decimal, and why does one hex digit map exactly onto four bits?
 In ladder logic, what does a series connection of two NO contacts represent?
 What is the difference between a TON and a TOF timer?
 Why is double-coiling considered a programming bug?
@@ -13,20 +13,20 @@ What is the difference between a Cat 0 stop and a Cat 1 stop?
 Why must STOP buttons typically be wired with NC contacts?
 A 15 A pump motor starts direct-on-line, then the same motor is started star-delta. Estimate both starting currents and the star-delta torque, and which loads does star-delta rule out?
 A pump motor nameplate reads 7.5 kW, 400 V, 50 Hz, 14.8 A, 2900 rpm. Which Danfoss FC 302 parameters take these values, and why must they come from the plate, not the drive size?
-Why is the watchdog timer important in a PLC?
-A colleague says 'we have a backup': one eight-month-old project archive on the engineering PC, HMI never backed up, drive parameters only in the drives, archive never retrieved. What is missing, and what three rules turn files into a backup system?
+An 8-bit signed value holds 1111 1111, and another holds 1000 0000. What decimal values are they in two's complement, and why is there no negative zero?
+An INT batch total stands at 32767 and one more part is counted. What does the total show next, why, and what is the design fix?
 A CTU counter has PV = 24 and has counted 23 bottles. What are CV and Q, and what happens on the next bottle's rising edge?
 What does startup OB100 do, when does it run, and what must it never do?
 On a CTUD counter, what do the R and LD inputs each do, and why does resetting at the wrong moment lose a part?
 Why is the seal-in latch the most common rung pattern in industrial control?
 In TIA Portal GRAPH, what is the sequencer built from, which CPU families can run it, and how does it relate to the SFC concept?
 A Danfoss drive must run a fan from a 4-20 mA PLC signal with 20 s ramps and a 25 Hz minimum. Which parameter groups do you touch?
-What is PLCSIM, and what are the steps from a compiled TIA project to a running simulated CPU?
+A REAL level is compared with `IF Level_m = 2.5 THEN` and the branch never runs, although the display shows 2.50 m. Why, and what comparison is correct?
 A PROFINET IO device has a MAC address, a device name (NameOfStation) and an IP address. Which one does the IO controller find it by, and who normally assigns the IP address?
 What is STO on a Danfoss FC 302 (terminal 37, par. 5-19), what rating does Danfoss claim, and what does it not do?
 What is a "force" in PLC terminology and why is it dangerous to leave active?
 Night shift: a Danfoss FC 302 has failed and a spare is on the shelf. How do you move the parameters, and what do you check before running?
-A line trips and the HMI shows fourteen alarms within seconds. Why hunt the first-out alarm, and how do you separate cause from consequences?
+A drive status word must be tested for bit 2 (value 4) only, ignoring all other bits. What mask and operation do you use, and how do you set and clear that bit without touching the rest?
 A level channel shows bad quality and you measure 0 mA in the loop. How do you diagnose the broken 4-20 mA loop segment by segment?
 Before a planned change, online/offline comparison shows three blocks different with no log entry. What do you do, in what order, and what do you refuse?
 A sensor pulse lasts 2 ms but the scan time is 10 ms. What happens, and how do you fix it?
@@ -51,8 +51,8 @@ In IEC 62443 language, what are a zone, a conduit and a security level, and why 
 A latch coil shows rung power flow but the stored bit is 0. Which one should the HMI display, and why?
 A batch counter must keep its count through a power failure. What decides whether CV survives, and what must you verify before trusting it?
 A pushbutton is held down for five seconds in front of an IEC CTU counter. How many counts does it add, why is no separate one-shot needed, and what actually causes double counting?
-A centrifugal pump absorbing 6 kW at full speed is slowed to 70% speed. Ideal absorbed power, head capability, and the static-head trap?
-The diagnostic buffer shows OB86 station fail/return six times in an hour and one OB82 wire-break event just before the first failure. How do you read that sequence, and what do you check first?
+A conveyor must remember which of the last 16 pockets held a faulty part, so a reject gate 16 pockets downstream can fire. How does a shift register do this, and what decides when it shifts?
+A Modbus energy meter's 32-bit total reads as a huge wrong number in the PLC, but the same registers look right in the meter manual's example. What byte/word-order fault is this, and what fixes it?
 A global DB declares Level_Sensors as Array[1..8] of BOOL and a FOR loop runs 1 TO 10. What happens at elements 9 and 10, and how do you guard a computed index?
 What is the difference between a FUNCTION and a FUNCTION_BLOCK in IEC 61131-3?
 What is a UDT (PLC data type), how does it differ from an inline STRUCT, and how is a Motor_UDT used as an FB InOut parameter?
@@ -93,12 +93,12 @@ PID_Compact on S7-1200/S7-1500: where is it called from, what do modes 0–4 mea
 An HMI button sets a Start bit in the PLC. Why must the PLC logic not trust that bit as a maintained command, and how do you make it safe?
 A PROFINET station in your TIA project is unreachable online. What do you check first: device name, IP address, or the program?
 What is IO-Link, what does an IODD file do, and why is IO-Link not a fieldbus replacement?
-A batch total in a global DB is written by two different blocks and an INT total wraps negative after a busy month. What two design rules were broken?
+An old thumbwheel switch wired to an input byte reads 16#25. The operator set 25 — so why must the program not treat the byte as the number 37, and what value would prove the wiring or switch faulty?
 What is the difference between an HMI tag and a PLC tag, and what does the acquisition cycle control?
 A recipe download from the HMI writes setpoints straight into the running DB. What staging pattern makes it safe?
 Why can a standard CPU and standard program never be the safety path for an emergency stop, however well the logic is written?
 A Siemens 4-20 mA channel reads 30000 counts, then later 32767. What does each value mean, and what should the program do with each?
-Why do trends show PV, SP and output together, and what does a flat PV with a swinging output tell you?
+Scaling raw counts in ST, a colleague writes `Level_m := Raw / 27648 * 5;` with Raw an INT and Level_m a REAL, and the level sits at 0 until the tank is full. What went wrong, and what is the correct order?
 Inside FB_Motor, a TON and a CTU are declared in the Static section. What is that called, where does their data live, and why does each motor get its own timer and counter?
 Hand/Auto and Local/Remote are both 'modes'. What must the PLC logic guarantee when the mode changes?
 A Modbus TCP energy meter stops answering and its last values still look plausible on the HMI. What design rules prevent this trap, and what is Modbus's honest security limit?
@@ -107,7 +107,7 @@ A PID_Compact level loop has range 0–5 m, setpoint 2.5 m and PV steady at 2.4 
 Basic Panel, Comfort Panel, Unified Comfort Panel: what actually differs for the programmer, beyond screen size?
 How do you expose PLC data to a plant historian over OPC UA honestly — interface, security and failure behaviour?
 TIA Portal flags blocks as different in online/offline comparison. Give two causes and the safe next step for each.
-A PT100 reads 119.25 ohm at the transmitter and the same probe on a long 2-wire cable adds 2 ohm. What temperature, what error, and what is the proper cure?
+Parts entering a buffer must leave in the same order, with their recipe numbers attached. Why is a FIFO queue the right structure, and what must the program handle at its ends?
 A self-resetting TON with PT = T#1s drives a lamp directly (IN := NOT Q). How often does the lamp flash, how long is each flash, and is it a 50% square wave?
 The drawing shows a high-level limit of 4.2 m, the HMI shows 4.6 m, and the parameter list is missing. What principle is broken, what documents should agree, and what Danish terms name two of them?
 Before downloading from TIA Portal, the load dialogue shows a target and a PG/PC interface. Why do you read both aloud, every time?

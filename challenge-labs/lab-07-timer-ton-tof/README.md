@@ -7,7 +7,7 @@ description: >-
 ---
 # Lab 07 — Timers by Hand: Alarm Delay (TON) + Fan Run-On (TOF)
 
-> **Supports:** [Unit 4 · Timers TON, TOF and TP](../../docs/units/timers-ton-tof-tp.md) and [Unit 6 · Structured Text](../../docs/units/structured-text-from-zero.md) — the timer behaviour from Unit 4, written in the ST of Unit 6. The seventeen units are the main path; this lab is practice for them. Arabic guidance for the challenge labs: [دليل التحديات بالعربية](../../docs/ar/challenge-labs.md).
+> **Supports:** [Unit 4 · Timers TON, TOF and TP](../../docs/units/timers-ton-tof-tp.md) and [Unit 6 · Structured Text](../../docs/units/structured-text-from-zero.md) — the timer behaviour from Unit 4, written in the ST of Unit 6. The eighteen units are the main path; this lab is practice for them. Arabic guidance for the challenge labs: [دليل التحديات بالعربية](../../docs/ar/challenge-labs.md).
 
 > **Sprint:** 5 — Timers & sequences
 > **Languages allowed:** ST or LD (this auto-grader checks ST)
