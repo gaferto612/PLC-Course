@@ -806,3 +806,5 @@ Danfoss facts were checked against these primary sources, December
   [Systematic troubleshooting](systematic-troubleshooting.md),
   [PROFINET and industrial communications](profinet-and-industrial-comms.md),
   [Safety with honest limits](safety-honest-limits.md).
+
+Companion: [Electrical and control panel fundamentals](electrical-and-control-panel.md) (Unit 19) reads the panel these circuits live in — protection, earthing and 24 V distribution, with honest limits.

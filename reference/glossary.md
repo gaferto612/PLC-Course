@@ -6,9 +6,9 @@ description: >-
 ---
 # Glossary
 
-> Vocabulary for the [eighteen self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
+> Vocabulary for the [nineteen self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
 
-A working glossary for PLC-FastTrack: the vocabulary of the eighteen self-contained units and the optional Bolton sprints.
+A working glossary for PLC-FastTrack: the vocabulary of the nineteen self-contained units and the optional Bolton sprints.
 
 ## A
 
@@ -306,3 +306,11 @@ A working glossary for PLC-FastTrack: the vocabulary of the eighteen self-contai
 | FIFO (queue) | First in, first out: part data pushed at the tail, popped at the head in order; full and empty handled explicitly (Unit 18) |
 | Endianness / SWAP | Byte/word order inside a multi-byte value; a meter/PLC mismatch garbles the value, `SWAP` rearranges it — prove against a known value (Unit 18) |
 | BCD (legacy) | Binary-coded decimal: each nibble one decimal digit, so 16#25 means 25, not 37; thumbwheels and old devices only (Unit 18) |
+| Control panel (tavle) | Machine switchgear/controlgear enclosure; in Denmark building/modifying it is authorised-company work — PLC technician reads, verifies, reports (Unit 19) |
+| EN 60204-1 vs IEC 61439 | Machine electrical equipment from the supply point vs the assembly (panel) as a product; both can apply side by side (Unit 19) |
+| MCB curve B/C/D | Magnetic instant trip 3–5 / 5–10 / 10–20 ×In; thermal 1.13×In no-trip 1 h, 1.45×In trip within 1 h for all curves (Unit 19) |
+| RCD Type AC/A/F/B | Residual-current waveform ladder: sine / +pulsating DC / +mixed frequency / +smooth DC; three-phase drives may need Type B per manual (Unit 19) |
+| SCCR / prospective fault current | Fault current available at a point vs the assembly/device rating that must withstand and clear it safely (Unit 19) |
+| Selectivity | Only the protective device nearest the fault trips; designed from device curves, never guessed (Unit 19) |
+| PELV / SELV | Separated extra-low voltage with 0 V earthed at one point (PELV, normal panel 24 V) vs unearthed (SELV) (Unit 19) |
+| Som udført (as-built) | Danish as-built drawings/component list matching the real panel after every change; mismatch is a documentation fault to report (Unit 19) |

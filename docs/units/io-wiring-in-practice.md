@@ -445,3 +445,5 @@ Optional only; nothing above depends on it:
 - Bolton, *Programmable Logic Controllers*, I/O and sensor chapters — if already owned.
 
 Reminder: isolate and verify before wiring; mains for qualified authorised people only; no qualification for Danish licensable work (**autorisation**) is conferred here. Next: [Ladder logic from zero](ladder-logic-from-zero.md) and [timers TON, TOF and TP](timers-ton-tof-tp.md).
+
+Companion: [Electrical and control panel fundamentals](electrical-and-control-panel.md) (Unit 19) reads the panel these circuits live in — protection, earthing and 24 V distribution, with honest limits.

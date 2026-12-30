@@ -31,29 +31,29 @@ A level channel shows bad quality and you measure 0 mA in the loop. How do you d
 Before a planned change, online/offline comparison shows three blocks different with no log entry. What do you do, in what order, and what do you refuse?
 A sensor pulse lasts 2 ms but the scan time is 10 ms. What happens, and how do you fix it?
 Which variables deserve the Retain setting in an optimized DB — a batch total, a pump Run_Command, a recipe setpoint, a motor start counter — and why?
-Why is a 3-wire PT100 the industrial default, and what error does 1 ohm of lead resistance cause in a 2-wire reading?
+A C16 MCB feeds a small motor circuit. Between what currents does its magnetic release trip instantly, what does the thermal release guarantee at 1.13 and 1.45 times rating, and why does a D curve demand a lower earth-fault loop impedance?
 A PNP (sourcing) sensor is wired to a sinking input module. Is that correct or a wiring error, and why? What pairing would actually leave the input permanently off?
-What does a broken wire look like on a 4-20 mA loop, and why can the PLC detect it?
+In a European panel you find green/yellow, blue, brown, black and grey conductors. Which function does each colour identify, and why is colour identification never proof that a conductor is dead or correctly connected?
 Why does a reusable motor belong in an FB rather than an FC, and what must each of two pump calls have of its own?
 Before measuring in a 400 V motor starter with a multimeter, what CAT rating and prove checks apply, and what must you never do?
 In ST, a FOR loop walks `Temp_Sensor[1..10]`. Why must the loop stay inside 1..10, and what can happen if it asks for element 11?
-Soft starter versus VFD on a throttled centrifugal pump: which controls running speed and can save energy, and what honest check comes first?
+What is the difference between a gG fuse and an aM fuse, and why does an aM fuse on a motor circuit still need an overload relay beside it?
 What five questions must a change to a running PLC system answer before it happens, and when is the change finished?
 A TOF timer's input goes false. When does its Q output go false?
 How does a TP pulse timer behave if its input stays true longer than PT?
-Archived .zap snapshots versus Git with the TIA Portal Version Control Interface: what does each give you that the other does not?
+In Denmark, who may build or modify a tavle (control panel) and fixed strong-current installation, what does the autoriseret elinstallatør rule mean for a PLC technician, and where is the hedged boundary for control-system work?
 What is the difference between QU and QD on a CTUD counter?
 An ET 200 station fails mid-process on an S7-1500 with no OB86 loaded. What does the CPU do, what do OB82 and OB86 each report, and what must the program therefore do?
 What does a retentive timer do across a power cycle, and when is that dangerous?
-Contactor, overload relay and breaker/fuses on a motor starter: what job does each do, and what does none of them prove?
+A three-phase Danfoss drive needs residual-current protection. Why can a Type AC RCD be blind on that circuit, which RCD type detects smooth DC residual current, and whose manual decides?
 Write the seal-in rung for a motor: START (NO), STOP (NC field contact), MOTOR coil. Which instruction symbol does STOP get, and why?
 In IEC 62443 language, what are a zone, a conduit and a security level, and why does reachability equal permission for classic PLC protocols?
-A latch coil shows rung power flow but the stored bit is 0. Which one should the HMI display, and why?
+A schematic designates a contactor -K3 in location +A1 under function =PUMP1. What do the =, + and - prefixes mean in IEC 81346, and how do cross-references and the terminal plan let you find the same device on another page?
 A batch counter must keep its count through a power failure. What decides whether CV survives, and what must you verify before trusting it?
 A pushbutton is held down for five seconds in front of an IEC CTU counter. How many counts does it add, why is no separate one-shot needed, and what actually causes double counting?
 A conveyor must remember which of the last 16 pockets held a faulty part, so a reject gate 16 pockets downstream can fire. How does a shift register do this, and what decides when it shifts?
 A Modbus energy meter's 32-bit total reads as a huge wrong number in the PLC, but the same registers look right in the meter manual's example. What byte/word-order fault is this, and what fixes it?
-A global DB declares Level_Sensors as Array[1..8] of BOOL and a FOR loop runs 1 TO 10. What happens at elements 9 and 10, and how do you guard a computed index?
+A 24 V DC load draws 10 A at the end of a 20 m one-way cable. Estimate the voltage drop in 2.5 mm² and in 6 mm² copper (rho about 0.0175 ohm·mm²/m), and why does the same cable look fine on a 400 V motor but fail here?
 What is the difference between a FUNCTION and a FUNCTION_BLOCK in IEC 61131-3?
 What is a UDT (PLC data type), how does it differ from an inline STRUCT, and how is a Motor_UDT used as an FB InOut parameter?
 In SFC, what is the difference between the N, S, and P action qualifiers?
@@ -82,7 +82,7 @@ On the first cycle after power-up or restart, why must a program not assume outp
 A tank has continuous level for PID control. Why must high-high overfill protection be an independent device/input, and how must its broken wire read?
 A sensor datasheet says Sn = 8 mm, output voltage drop 1.5 V, leakage 0.8 mA. What three checks do you make before wiring it to a 24 V input?
 What do NORM_X and SCALE_X each do in Siemens analog scaling, and why does NORM_X alone not protect you from an overflow value?
-A high-level alarm chatters on and off at the limit. What two design features stop the chattering without hiding a real high level?
+What is the difference between PELV and SELV for a 24 V DC control supply, why is the 0 V rail usually bonded to earth in a panel, and what fault does a second accidental 0 V earth connection create?
 An operator acknowledges a high-level alarm and the level is still high. What should the alarm state show, and why is acknowledgement not a reset?
 When do you stop troubleshooting, keep the machine stopped and escalate instead of pushing on?
 What is an alarm flood, roughly how many alarms in 10 minutes counts as one, and what design choices prevent it?
@@ -94,7 +94,7 @@ An HMI button sets a Start bit in the PLC. Why must the PLC logic not trust that
 A PROFINET station in your TIA project is unreachable online. What do you check first: device name, IP address, or the program?
 What is IO-Link, what does an IODD file do, and why is IO-Link not a fieldbus replacement?
 An old thumbwheel switch wired to an input byte reads 16#25. The operator set 25 — so why must the program not treat the byte as the number 37, and what value would prove the wiring or switch faulty?
-What is the difference between an HMI tag and a PLC tag, and what does the acquisition cycle control?
+What is prospective short-circuit current at a panel, what does SCCR/Icw rating prove, and why can a correctly sized MCB still be the wrong device if its breaking capacity is too low?
 A recipe download from the HMI writes setpoints straight into the running DB. What staging pattern makes it safe?
 Why can a standard CPU and standard program never be the safety path for an emergency stop, however well the logic is written?
 A Siemens 4-20 mA channel reads 30000 counts, then later 32767. What does each value mean, and what should the program do with each?
@@ -104,7 +104,7 @@ Hand/Auto and Local/Remote are both 'modes'. What must the PLC logic guarantee w
 A Modbus TCP energy meter stops answering and its last values still look plausible on the HMI. What design rules prevent this trap, and what is Modbus's honest security limit?
 A bypass (override) is needed for a faulty level switch. What four disciplines make it acceptable, and what must never be bypassed?
 A PID_Compact level loop has range 0–5 m, setpoint 2.5 m and PV steady at 2.4 m. A colleague wants to run pretuning now. Will it start well, what arithmetic decides, and what do you check first?
-Basic Panel, Comfort Panel, Unified Comfort Panel: what actually differs for the programmer, beyond screen size?
+A panel is marked IP54 and another IP65. What does each digit promise, and why does a sealed IP65 panel still overheat if heat load and ventilation are not calculated?
 How do you expose PLC data to a plant historian over OPC UA honestly — interface, security and failure behaviour?
 TIA Portal flags blocks as different in online/offline comparison. Give two causes and the safe next step for each.
 Parts entering a buffer must leave in the same order, with their recipe numbers attached. Why is a FIFO queue the right structure, and what must the program handle at its ends?

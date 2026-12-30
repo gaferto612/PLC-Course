@@ -7,7 +7,7 @@ description: >-
 ---
 # Sprint 2 — Digital Foundations & Number Systems
 
-> **Self-contained units:** [Unit 18 · Number systems and data](../../docs/units/number-systems-and-data.md) teaches binary/hex, two's complement, overflow, masks, shift registers, FIFO, byte order and legacy octal/BCD literacy self-containedly. Start from the [eighteen units](../../docs/units/index.md) for the main path; this sprint is the optional Bolton companion.
+> **Self-contained units:** [Unit 18 · Number systems and data](../../docs/units/number-systems-and-data.md) teaches binary/hex, two's complement, overflow, masks, shift registers, FIFO, byte order and legacy octal/BCD literacy self-containedly. Start from the [nineteen units](../../docs/units/index.md) for the main path; this sprint is the optional Bolton companion.
 
 > **Bolton chapters:** 3–4
 > **Time budget:** 5–7 hours
