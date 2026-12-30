@@ -813,3 +813,5 @@ The following is optional:
   work on a real installation.
 
 Companion: [Electrical and control panel fundamentals](electrical-and-control-panel.md) (Unit 19) reads the panel these circuits live in — protection, earthing and 24 V distribution, with honest limits.
+
+Companion: [Pneumatics and hydraulics](pneumatics-and-hydraulics.md) (Unit 20) applies this method to air: FRL and pressure first, valve and sensor evidence next, and stored-energy safety before any hose is touched.

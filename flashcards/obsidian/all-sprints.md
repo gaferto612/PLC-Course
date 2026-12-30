@@ -2,14 +2,14 @@
 title: Flashcard bundle — all sprints
 description: >-
   The complete PLC-FastTrack spaced-repetition deck covering all six sprints plus the
-  self-contained units (TIA Portal/PLCSIM, program structure/data, HMI, PROFINET/comms, PID, counters, systematic troubleshooting, Danfoss VLT, number systems and data), in Obsidian
-  Spaced Repetition format. This file is the current source (144 cards); the prebuilt Anki .apkg
-  still holds 112 cards — the binary lags this source by 32 cards (PID_Compact card's Unit 8 classification,
-  the IEC language note and the Unit 16–19 cards) until it is rebuilt.
+  self-contained units (TIA Portal/PLCSIM, program structure/data, HMI, PROFINET/comms, PID, counters, systematic troubleshooting, Danfoss VLT, number systems and data, electrical and control panel, pneumatics and hydraulics), in Obsidian
+  Spaced Repetition format. This file is the current source (152 cards); the prebuilt Anki .apkg
+  still holds 112 cards — the binary lags this source by 40 cards (PID_Compact card's Unit 8 classification,
+  the IEC language note and the Unit 16–20 cards) until it is rebuilt.
 ---
 # PLC-FastTrack Flashcard Bundle (Obsidian Spaced-Repetition format)
 
-A consolidated set of flashcards covering all six sprints plus units sections (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET/industrial comms, motors/drives/sensors, professional practice, PID, CTUD, systematic troubleshooting, Danfoss VLT commissioning, number systems and data, electrical and control panel) for the [nineteen self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current at 144 cards (56 sprint + 88 units), while the prebuilt Anki `.apkg` still holds 112 cards — the binary lags this source by 32 cards, on the PID_Compact card's Unit 8 classification, the IEC language note below and the Unit 16–19 cards, until rebuilt; see the [Anki README](../anki/README.md).
+A consolidated set of flashcards covering all six sprints plus units sections (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET/industrial comms, motors/drives/sensors, professional practice, PID, CTUD, systematic troubleshooting, Danfoss VLT commissioning, number systems and data, electrical and control panel, pneumatics and hydraulics) for the [twenty self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current at 152 cards (56 sprint + 96 units), while the prebuilt Anki `.apkg` still holds 112 cards — the binary lags this source by 40 cards, on the PID_Compact card's Unit 8 classification, the IEC language note below and the Unit 16–20 cards, until rebuilt; see the [Anki README](../anki/README.md).
 
 Tags: `#plc-fasttrack`. Per-sprint tag e.g. `#sprint-1`.
 
@@ -667,3 +667,37 @@ SELV secondary unearthed; PELV 0 V bonded to earth at one point (normal panel pr
 IP54 versus IP65 — and why the sealed panel still overheats?
 ?
 IP54 dust-protected + splash-proof; IP65 dust-tight + water jets (IEC 60529). Sealing traps heat: PSU/PLC/drive losses need wall dissipation, filtered ventilation or cooling with derating — heat calculation, not just an IP label.
+
+## Unit 20 — Pneumatics and hydraulics
+
+FRL unit: order and jobs — and why often no lubricator?
+?
+Filter → regulator → lubricator. Filter removes water/particles (drain it), regulator holds working pressure (set it flowing), lubricator adds oil mist. Modern pre-lubricated cylinders/valves often forbid oil mist — it washes out their grease; fit a lubricator only if the maker demands it.
+
+5/2 bistable versus spring-return on power/air loss?
+?
+Bistable (two solenoids/detent) remembers its last shifted position with no signal — cylinder stays driven/held at last end. Spring-return needs coil power to stay shifted; lose it and the spring sends the cylinder home (if air remains). Neither is automatically safe — choose by risk assessment.
+
+Meter-out versus meter-in cylinder speed control?
+?
+Meter-out throttles the exhaust: piston cushioned between pressurised air both sides, smooth under changing load. Meter-in starves the supply — lurch, stick-slip, runaway on vertical/overrunning loads. Cylinder-port flow controls are normally one-way throttles set meter-out each direction.
+
+Cylinder force: 50 mm bore at 6 bar — and why usable is less?
+?
+F = p·A = 6×10⁵ Pa × π/4·(0.05 m)² ≈ 1.18 kN theoretical push. Less in practice: seal friction, rod-side back-pressure (smaller annulus on retract), pressure droop while flowing. Work at 50–70% of theoretical.
+
+Reed switch end-position sensing: needs and failures?
+?
+Piston magnet closes reed contacts in a barrel slot → digital input (often LED). Needs a magnetic piston. Failures: switch slid in slot, flex-broken cable, welded/high-resistance contacts. Diagnose I/O-first: LED, terminal voltage, input image, logic.
+
+SFC step waits for a cylinder sensor that never comes — program response?
+?
+Step timeout supervision: timer from step activation, well above slowest healthy stroke; on expiry raise a specific fault, stop in a defined state, point at the cylinder. Never wait silently forever, never advance anyway or auto-retry endlessly.
+
+Compressed-air leak: why energy, and safe hunting?
+?
+Compressor replaces leaked air continuously — a few mm hole at 6–7 bar wastes kilowatts 24/7 and droops pressure at peak demand. Hunt by ear/soap/ultrasonic, tag and log; isolate, vent, prove zero before opening fittings. No hand near a jet, no touching pressurised hoses.
+
+Hydraulic injection and accumulator: the two stored-energy rules?
+?
+Never check a hydraulic leak with a hand — a pinhole jet injects oil through skin; use cardboard at distance, and any suspected injection is a hospital emergency. Accumulators stay pressurised after pump stop: isolate, bleed to tank per maker, prove zero pressure before work.

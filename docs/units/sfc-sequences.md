@@ -890,3 +890,5 @@ All optional; nothing above depends on it.
 Try it: draw the tank in CODESYS simulation, force the sensors, watch two
 steps lit together. Seeing parallelism work ends the one-step belief for
 good.
+
+See also: [Pneumatics and hydraulics](pneumatics-and-hydraulics.md) (Unit 20) — cylinder end-position sensors as transition conditions, and timeout supervision when a step's cylinder never arrives.

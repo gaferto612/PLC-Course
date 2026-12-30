@@ -2,7 +2,7 @@ What are the four phases of a PLC scan cycle, in order?
 What is the difference between sourcing (PNP) and sinking (NPN) inputs?
 In TIA Portal, why must the S7-1200 CPU you add to the project match the real (or simulated) CPU's order number and firmware?
 A status byte reads 16#2F in hex. What is it in binary and in decimal, and why does one hex digit map exactly onto four bits?
-In ladder logic, what does a series connection of two NO contacts represent?
+In a pneumatic FRL unit, what do the filter, regulator and lubricator each do, in what order do they sit, and why is the lubricator often omitted on modern cylinders and valves?
 What is the difference between a TON and a TOF timer?
 Why is double-coiling considered a programming bug?
 A filler stops mid-cycle with no obvious alarm. What is the systematic troubleshooting method, and how do half-split and I/O-first stop you guessing?
@@ -29,17 +29,17 @@ Night shift: a Danfoss FC 302 has failed and a spare is on the shelf. How do you
 A drive status word must be tested for bit 2 (value 4) only, ignoring all other bits. What mask and operation do you use, and how do you set and clear that bit without touching the rest?
 A level channel shows bad quality and you measure 0 mA in the loop. How do you diagnose the broken 4-20 mA loop segment by segment?
 Before a planned change, online/offline comparison shows three blocks different with no log entry. What do you do, in what order, and what do you refuse?
-A sensor pulse lasts 2 ms but the scan time is 10 ms. What happens, and how do you fix it?
+A double-acting cylinder is driven by a 5/2 valve. What is the difference between a bistable (memory) valve and a single-solenoid spring-return valve when PLC power or air is lost mid-stroke?
 Which variables deserve the Retain setting in an optimized DB — a batch total, a pump Run_Command, a recipe setpoint, a motor start counter — and why?
 A C16 MCB feeds a small motor circuit. Between what currents does its magnetic release trip instantly, what does the thermal release guarantee at 1.13 and 1.45 times rating, and why does a D curve demand a lower earth-fault loop impedance?
-A PNP (sourcing) sensor is wired to a sinking input module. Is that correct or a wiring error, and why? What pairing would actually leave the input permanently off?
+Why is cylinder speed normally controlled meter-out (throttling the exhaust) rather than meter-in, and what goes wrong with meter-in on a vertical or overrunning load?
 In a European panel you find green/yellow, blue, brown, black and grey conductors. Which function does each colour identify, and why is colour identification never proof that a conductor is dead or correctly connected?
 Why does a reusable motor belong in an FB rather than an FC, and what must each of two pump calls have of its own?
 Before measuring in a 400 V motor starter with a multimeter, what CAT rating and prove checks apply, and what must you never do?
-In ST, a FOR loop walks `Temp_Sensor[1..10]`. Why must the loop stay inside 1..10, and what can happen if it asks for element 11?
+A pneumatic cylinder has a 50 mm bore and 6 bar gauge pressure on the cap end. Estimate the theoretical push force, and name two reasons the usable force is less.
 What is the difference between a gG fuse and an aM fuse, and why does an aM fuse on a motor circuit still need an overload relay beside it?
 What five questions must a change to a running PLC system answer before it happens, and when is the change finished?
-A TOF timer's input goes false. When does its Q output go false?
+How does a reed switch on a pneumatic cylinder report end position to the PLC, what must be true of the cylinder for it to work, and what are its typical failure modes?
 How does a TP pulse timer behave if its input stays true longer than PT?
 In Denmark, who may build or modify a tavle (control panel) and fixed strong-current installation, what does the autoriseret elinstallatør rule mean for a PLC technician, and where is the hedged boundary for control-system work?
 What is the difference between QU and QD on a CTUD counter?
@@ -54,13 +54,13 @@ A pushbutton is held down for five seconds in front of an IEC CTU counter. How m
 A conveyor must remember which of the last 16 pockets held a faulty part, so a reject gate 16 pockets downstream can fire. How does a shift register do this, and what decides when it shifts?
 A Modbus energy meter's 32-bit total reads as a huge wrong number in the PLC, but the same registers look right in the meter manual's example. What byte/word-order fault is this, and what fixes it?
 A 24 V DC load draws 10 A at the end of a 20 m one-way cable. Estimate the voltage drop in 2.5 mm² and in 6 mm² copper (rho about 0.0175 ohm·mm²/m), and why does the same cable look fine on a 400 V motor but fail here?
-What is the difference between a FUNCTION and a FUNCTION_BLOCK in IEC 61131-3?
+An SFC step commands a cylinder to extend and waits for its end-position sensor, but the sensor never comes. How should the program detect this, and what must it not do?
 What is a UDT (PLC data type), how does it differ from an inline STRUCT, and how is a Motor_UDT used as an FB InOut parameter?
 In SFC, what is the difference between the N, S, and P action qualifiers?
 An SFC step must run a pump for exactly 10 seconds even if the step exits early. Which qualifier pattern do you need?
 What makes SFC better than a ladder state machine for a batch recipe with parallel branches?
 On a Danfoss drive, what is the difference between a warning, an alarm (trip) and trip lock, and where do you read the history?
-What are the limits of forcing during troubleshooting: when is it acceptable, what must never be forced, and what discipline surrounds it?
+Why is a small compressed-air leak an energy problem, not just a noise problem, and how do you hunt leaks without creating a hazard?
 In GRAPH, what is the difference between an interlock and a supervision on a step, and which one can halt advancement?
 A Siemens PLC must control a Danfoss FC 302 over PROFINET. Which option card, which parameter chooses the control profile, and what must be designed for comms loss?
 In ST, why must a TON timer instance be called on every scan, and what goes wrong if you call it only inside an IF that is sometimes false?
@@ -72,7 +72,7 @@ PROFINET communication to a running VFD is lost. What designed behaviour and HMI
 A motor will not start: Start is pressed, no fault is shown. How do you walk the permissive chain to find the blocker?
 You have isolated a Danfoss FC 302 to change the motor cable. How long before you may touch the terminals, and how do you prove it?
 A fault clears itself before you arrive, twice a shift. How do you hunt an intermittent fault without destroying the evidence?
-Why does a Category 1 stop need power held during deceleration, and what happens if it drops early?
+A hydraulic hose shows a fine mist leak at high pressure. Why must you never check it with your hand, and what is the correct response?
 An E-stop is pressed while the machine is merely Ready, not running. What must the standard PLC do with its power-permit coordination signal, why — and why can that signal never be part of the safety path itself?
 What belongs in a fault report or shift handover so the next person can act without re-diagnosing from zero?
 What is NIS2 in Denmark at awareness level: which law, in force when, who is in scope, and what is an operator/technician's part?
@@ -91,7 +91,7 @@ A 15 A pump trips its overload twice a shift and a colleague proposes raising th
 What does LLDP give a PROFINET system, and which preconditions make device replacement without a programming device work at 03:00?
 PID_Compact on S7-1200/S7-1500: where is it called from, what do modes 0–4 mean, and why can Mode and State differ?
 An HMI button sets a Start bit in the PLC. Why must the PLC logic not trust that bit as a maintained command, and how do you make it safe?
-A PROFINET station in your TIA project is unreachable online. What do you check first: device name, IP address, or the program?
+What does a hydraulic accumulator store, why does it stay dangerous after the pump stops, and what must happen before hydraulic work starts?
 What is IO-Link, what does an IODD file do, and why is IO-Link not a fieldbus replacement?
 An old thumbwheel switch wired to an input byte reads 16#25. The operator set 25 — so why must the program not treat the byte as the number 37, and what value would prove the wiring or switch faulty?
 What is prospective short-circuit current at a panel, what does SCCR/Icw rating prove, and why can a correctly sized MCB still be the wrong device if its breaking capacity is too low?
@@ -112,7 +112,7 @@ A self-resetting TON with PT = T#1s drives a lamp directly (IN := NOT Q). How of
 The drawing shows a high-level limit of 4.2 m, the HMI shows 4.6 m, and the parameter list is missing. What principle is broken, what documents should agree, and what Danish terms name two of them?
 Before downloading from TIA Portal, the load dialogue shows a target and a PG/PC interface. Why do you read both aloud, every time?
 Why simulate a new program in PLCSIM before connecting real outputs, and what can simulation never prove?
-The HMI level looks wrong but the program scaling looks right. How does measuring the actual loop current with a multimeter separate a field fault from a program fault?
+Air and PLC power both fail with a pneumatic gripper holding a part over a conveyor. What decides whether the part drops, stays held or is driven somewhere, and how is that decided in design rather than discovered?
 In ST, a CASE statement selects recipe steps by a State variable. What must the ELSE branch do, and why?
 A contractor wants PUT/GET enabled so a PC tool can read any DB it needs, on one flat network with office PCs. What do you refuse, and what do you offer instead?
 What is STO in a drive, which stop category is it, and why is it neither electrical isolation nor a job for a standard PLC stop?

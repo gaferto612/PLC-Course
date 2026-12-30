@@ -794,3 +794,5 @@ exact equipment before relying on any detail.
   (Unit 15), [Systematic troubleshooting](systematic-troubleshooting.md)
   (Unit 16), [Danfoss VLT commissioning](danfoss-vlt-commissioning.md)
   (Unit 17).
+
+Next: [Pneumatics and hydraulics](pneumatics-and-hydraulics.md) (Unit 20) — the other energy system the panel commands, from FRL and 5/2 valves to cylinders, accumulators and the safe state when air or power disappears.

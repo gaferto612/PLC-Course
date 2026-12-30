@@ -1,14 +1,14 @@
 ---
 title: Progress dashboard
 description: >-
-  Track your way through the nineteen self-contained PLC units in one place — mark each unit
+  Track your way through the twenty self-contained PLC units in one place — mark each unit
   not started, in progress or done, with links to the unit, its Arabic version and its
   supporting practice. The optional Bolton sprints are listed secondarily below.
 hide:
   - toc
 ---
 
-# 📊 Progress Dashboard — the nineteen units
+# 📊 Progress Dashboard — the twenty units
 
 One line per unit, in the suggested order. Set a status and it is remembered
 in this browser — no GitHub account, no Issues, nothing leaves your machine.
@@ -149,6 +149,12 @@ Portal/PLCSIM work.
         <td><a href="../units/electrical-and-control-panel/"><strong>19 · Electrical &amp; control panel</strong></a></td>
         <td>~5–6 h</td>
         <td>Worked read-a-panel exercise in the unit; no separate lab yet · <a href="../ar/electrical-and-control-panel/">بالعربية</a></td>
+      </tr>
+      <tr data-sprint-id="u20">
+        <td class="plc-dash__status"></td>
+        <td><a href="../units/pneumatics-and-hydraulics/"><strong>20 · Pneumatics &amp; hydraulics</strong></a></td>
+        <td>~5–6 h</td>
+        <td>Worked valve/cylinder exercises in the unit; no separate lab yet · <a href="../ar/pneumatics-and-hydraulics/">بالعربية</a></td>
       </tr>
     </tbody>
   </table>

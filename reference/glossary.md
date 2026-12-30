@@ -6,9 +6,9 @@ description: >-
 ---
 # Glossary
 
-> Vocabulary for the [nineteen self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
+> Vocabulary for the [twenty self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
 
-A working glossary for PLC-FastTrack: the vocabulary of the nineteen self-contained units and the optional Bolton sprints.
+A working glossary for PLC-FastTrack: the vocabulary of the twenty self-contained units and the optional Bolton sprints.
 
 ## A
 
@@ -314,3 +314,12 @@ A working glossary for PLC-FastTrack: the vocabulary of the nineteen self-contai
 | Selectivity | Only the protective device nearest the fault trips; designed from device curves, never guessed (Unit 19) |
 | PELV / SELV | Separated extra-low voltage with 0 V earthed at one point (PELV, normal panel 24 V) vs unearthed (SELV) (Unit 19) |
 | Som udført (as-built) | Danish as-built drawings/component list matching the real panel after every change; mismatch is a documentation fault to report (Unit 19) |
+
+| FRL unit | Filter → regulator → lubricator air preparation; regulator set flowing, lubricator often omitted on modern pre-lubricated components (Unit 20) |
+| 5/2 valve (bistable / spring-return) | Five ports, two positions; bistable remembers last shift with no signal, spring-return needs coil power to stay shifted — safe state is a design choice (Unit 20) |
+| Meter-out flow control | Throttling cylinder exhaust so the piston is cushioned both sides; meter-in lurches and runs away on overrunning loads (Unit 20) |
+| Reed switch (cylinder) | Piston magnet closes reed contacts in a barrel slot for end-position feedback; needs a magnetic piston (Unit 20) |
+| Cylinder force | F = pressure × piston area (50 mm bore at 6 bar ≈ 1.18 kN theoretical); friction, back-pressure and droop reduce usable force (Unit 20) |
+| Timeout supervision | Step timer that faults a sequence when an expected sensor never arrives, instead of waiting silently or advancing anyway (Unit 20) |
+| Hydraulic injection injury | Pinhole jet forcing oil through skin — pinprick look, surgical emergency; never check a hydraulic leak by hand (Unit 20) |
+| Hydraulic accumulator | Pressurised oil stored against a nitrogen charge; stays dangerous after pump stop until bled and proved at zero pressure (Unit 20) |
