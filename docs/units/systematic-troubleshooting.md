@@ -787,6 +787,8 @@ pending native review, as in the other units.
 | terminal | klemme | طرف توصيل |
 | earth fault | jordfejl | عطل أرضي |
 
+When the fault is in the data rather than the machine — stale tags, clock drift, historian gaps — see [Unit 22 · SCADA, historian and SQL](scada-historian-and-sql.md).
+
 ## Optional further reading
 
 The following is optional:

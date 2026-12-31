@@ -6,7 +6,7 @@ description: >-
 ---
 # Sprint 0 — Orientation
 
-> **Main path first:** the [twenty-one self-contained units](../../docs/units/index.md) (English and Arabic, no textbook) are the course's main path. This sprint is the optional Bolton companion's orientation.
+> **Main path first:** the [twenty-two self-contained units](../../docs/units/index.md) (English and Arabic, no textbook) are the course's main path. This sprint is the optional Bolton companion's orientation.
 
 > **Bolton chapters:** Preface + Ch. 1 intro
 > **Time budget:** ~1 hour
@@ -68,13 +68,14 @@ Use the `🏃 Sprint Progress Tracker` template — one Issue per sprint. This i
 Install [Anki](https://apps.ankiweb.net/), then import the prebuilt deck:
 [`flashcards/anki/plc-fasttrack.apkg`](../../flashcards/anki/plc-fasttrack.apkg)
 — 160 cards (56 across all six sprints, tagged so you can drill one sprint
-at a time with `tag:sprint-5`, plus 104 units cards).
+at a time with `tag:sprint-5`, plus 104 units cards; the source is at
+168 cards, so the binary lags it by the 8 Unit 22 cards until rebuilt).
 
 Prefer Obsidian? Open
 [`flashcards/obsidian/all-sprints.md`](../../flashcards/obsidian/all-sprints.md)
-with the Spaced Repetition plugin instead — the source is at 160 cards
-(56 sprint cards plus 104 units cards), and the prebuilt .apkg above
-matches it at 160 cards.
+with the Spaced Repetition plugin instead — the source is at 168 cards
+(56 sprint cards plus 112 units cards); the prebuilt .apkg above lags it
+by 8 cards at 160 cards until rebuilt.
 
 See [`flashcards/anki/README.md`](../../flashcards/anki/README.md) for how to
 rebuild the deck after editing cards.

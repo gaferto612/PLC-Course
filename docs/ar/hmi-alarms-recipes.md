@@ -381,6 +381,8 @@ Plant_Data (global DB)
 | المشغّل | actuator | aktuator |
 | تشخيص الأعطال | fault diagnosis / troubleshooting | fejlfinding |
 
+فوق اللوحة تقع طبقة المصنع: [الدرس 22 · SCADA والمؤرّخ وSQL](scada-historian-and-sql.md) يشرح الفرق بين SCADA وHMI وتاريخ المؤرّخ وتقارير الإنتاج.
+
 ## قراءة إضافية اختيارية
 
 ما يلي اختياري:

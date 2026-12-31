@@ -16,7 +16,7 @@ description: >-
 > [الدرس 5 · العدّادات](counters-ctu-ctd-ctud.md)،
 > [الدرس 8 · القياس التناظري وPID](analog-scaling-pid-basics.md)،
 > [الدرس 11 · بنية البرنامج والبيانات](program-structure-and-data.md).
-> الدروس الواحدة والعشرون هي المسار الرئيسي؛ هذا المختبر تمرين عليها.
+> الدروس الاثنان والعشرون هي المسار الرئيسي؛ هذا المختبر تمرين عليها.
 > النسخة الإنجليزية: [TIA/PLCSIM practice lab](../../challenge-labs/tia-plcsim-practice/README.md).
 
 > **الوقت:** ~3–4 ساعات بجلسة واحدة، أو جلستان داخل تجربة TIA ذات 21 يوماً

@@ -1,13 +1,13 @@
 ---
 title: Self-contained units — no textbook needed
 description: >-
-  Twenty-one complete PLC lessons that teach from zero with factory examples and
+  Twenty-two complete PLC lessons that teach from zero with factory examples and
   worked exercises. No Bolton textbook and no GitHub account required.
 ---
 
 # Self-contained units — no textbook needed
 
-These twenty-one lessons are the rebuilt core of PLC-FastTrack. Each one teaches its
+These twenty-two lessons are the rebuilt core of PLC-FastTrack. Each one teaches its
 topic from zero — diagrams, ladder and Structured Text, worked examples with
 numbers, common beginner errors, exercises with full solutions, and a
 self-check — so you can learn without owning any textbook. The older sprint
@@ -38,6 +38,7 @@ Suggested order:
 19. [Electrical and control panel fundamentals — reading the tavle without pretending to build it](electrical-and-control-panel.md) — standards map (EN 60204-1 vs IEC 61439), panel anatomy, schematics and IEC 81346, conductor colours, fuses/MCBs/RCDs, cable and voltage-drop awareness, earthing/EMC, 24 V distribution, FAT checks and Danish as-built documentation. Reading and verification, not panel building.
 20. [Pneumatics and hydraulics — valves, cylinders and safe stored energy](pneumatics-and-hydraulics.md) — air preparation (FRL), 5/2 memory versus spring-return valves, meter-out flow control, cylinder force, reed position sensing, timeout faults, leak energy, hydraulic injection and accumulator safety, and designing the safe state on air or power loss.
 21. [Motion and encoders — counting fast, moving precisely](motion-and-encoders.md) — why the scan misses pulses, incremental quadrature and absolute encoders, HSC and speed measurement, counts-to-millimetres, stepper PTO, servo technology objects and MC instructions, homing, following error, backlash and coupling-slip troubleshooting.
+22. [SCADA, historian and SQL — where the data goes](scada-historian-and-sql.md) — ISA-95 levels, SCADA versus HMI, tag databases, polling versus subscription, deadband and compression, historian store-and-forward and quality flags, worked SQL production reports, OEE, audit trails and data troubleshooting.
 
 Practising with the daily challenge? The [daily questions answer key](daily-questions-answer-key.md) gives the answer and a short explanation for all 122 questions, in bank order.
 
@@ -71,6 +72,7 @@ where the exercises inside the unit are currently the only practice.
 | 19 · Electrical & control panel | ~5–6 h | Units 3, 14, 16, 17 | Worked read-a-panel exercise in the unit; no separate lab yet | Daily bank (electrical/panel), flashcards Unit 19 section |
 | 20 · Pneumatics & hydraulics | ~5–6 h | Units 2, 7, 9, 16 | Worked valve/cylinder and timeout-fault exercises in the unit; no separate lab yet | Daily bank (pneumatics/hydraulics), flashcards Unit 20 section |
 | 21 · Motion & encoders | ~5–6 h | Units 5, 10, 14, 18 | Worked counts/speed/PTO calculations and homing test script in the unit; no separate lab yet — real axes need qualified commissioning | Daily bank (motion/encoders), flashcards Unit 21 section |
+| 22 · SCADA, historian & SQL | ~5–6 h | Units 12, 13, 15, 16 | Worked SQL queries and OEE calculation on a synthetic dataset in the unit; no separate lab yet — production databases are read-only without change control | Daily bank (SCADA/data), flashcards Unit 22 section |
 
 Reference shelf for all units: [glossary](../../reference/glossary.md),
 [Arabic–Danish–English glossary](../../reference/glossary-ar-da.md),

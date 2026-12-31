@@ -1,19 +1,19 @@
 What are the four phases of a PLC scan cycle, in order?
 What is the difference between sourcing (PNP) and sinking (NPN) inputs?
 In TIA Portal, why must the S7-1200 CPU you add to the project match the real (or simulated) CPU's order number and firmware?
-An encoder sends pulses much shorter than the PLC scan time into a normal digital input read in OB1. Why are counts lost, what does a high-speed counter (HSC) do instead, and what input-filter setting can still strangle it?
-In a pneumatic FRL unit, what do the filter, regulator and lubricator each do, in what order do they sit, and why is the lubricator often omitted on modern cylinders and valves?
+The SCADA server freezes mid-shift but the line keeps running. What does SCADA do, what do the PLC and the local HMI do, and why does a frozen SCADA screen not mean the machine has stopped or is safe?
+A SCADA display shows a tank level of 2.50 m that has not changed for an hour, with quality Bad and an old timestamp. Why must nobody trust the number, how should the display and the PLC react, and what do you check first?
 What is the difference between a TON and a TOF timer?
 Why is double-coiling considered a programming bug?
-A filler stops mid-cycle with no obvious alarm. What is the systematic troubleshooting method, and how do half-split and I/O-first stop you guessing?
-IEC 61131-3 once listed five languages. Which four remain current (LD, FBD, ST, SFC), what happened to IL, and which language is best suited for batch sequences?
-What is "scan time" and why does a fast input pulse risk being missed?
-On a Danfoss FC 302, what does AMA (par. 1-29) do, when do you run it, and when must you not run a complete AMA?
+What is a plant historian, how does it differ from an HMI panel log and from a relational database of orders and results, and why is every value stored with a timestamp and a quality instead of logging every PLC scan?
+Yesterday's production count in the database is wrong and a colleague offers to edit the row directly so the report looks right. What is the correct data-integrity procedure, and why does a shared SCADA login destroy it?
+A supervisor wants to raise a temperature limit from the SCADA screen in the office. What authorisation, PLC-side checks, read-back and audit-trail entries make that write-back acceptable, and which limits must never be changed this way?
+The historian trend has a gap from 02:00 to 02:20 although production continued. What are the likely causes, what do store-and-forward and clock synchronisation each fix, and what must you never do to the gap?
 What is the difference between a Cat 0 stop and a Cat 1 stop?
 Why must STOP buttons typically be wired with NC contacts?
 A 15 A pump motor starts direct-on-line, then the same motor is started star-delta. Estimate both starting currents and the star-delta torque, and which loads does star-delta rule out?
 A pump motor nameplate reads 7.5 kW, 400 V, 50 Hz, 14.8 A, 2900 rpm. Which Danfoss FC 302 parameters take these values, and why must they come from the plate, not the drive size?
-An 8-bit signed value holds 1111 1111, and another holds 1000 0000. What decimal values are they in two's complement, and why is there no negative zero?
+Explain this query in plain words and state the safety rules for running it: `SELECT ts, good_count FROM production WHERE line = 'L2' AND ts >= '2027-01-01' AND ts < '2027-01-02' ORDER BY ts;`
 An INT batch total stands at 32767 and one more part is counted. What does the total show next, why, and what is the design fix?
 A CTU counter has PV = 24 and has counted 23 bottles. What are CV and Q, and what happens on the next bottle's rising edge?
 What does startup OB100 do, when does it run, and what must it never do?
@@ -31,9 +31,9 @@ A level channel shows bad quality and you measure 0 mA in the loop. How do you d
 Before a planned change, online/offline comparison shows three blocks different with no log entry. What do you do, in what order, and what do you refuse?
 A double-acting cylinder is driven by a 5/2 valve. What is the difference between a bistable (memory) valve and a single-solenoid spring-return valve when PLC power or air is lost mid-stroke?
 Which variables deserve the Retain setting in an optimized DB — a batch total, a pump Run_Command, a recipe setpoint, a motor start counter — and why?
-A C16 MCB feeds a small motor circuit. Between what currents does its magnetic release trip instantly, what does the thermal release guarantee at 1.13 and 1.45 times rating, and why does a D curve demand a lower earth-fault loop impedance?
+A line has 500 min planned production time, runs 400 min, ideal rate 2 parts/min, makes 720 parts of which 684 are good. Calculate availability, performance, quality and OEE, and name the loss behind each factor.
 Why is cylinder speed normally controlled meter-out (throttling the exhaust) rather than meter-in, and what goes wrong with meter-in on a vertical or overrunning load?
-An incremental encoder is 1024 PPR with A/B quadrature signals. How does the PLC know direction, how many counts per revolution does x4 evaluation give, and at 1500 rpm what are the channel frequency and the x4 count rate?
+Place these on the ISA-95 levels 0–4: temperature transmitter, PLC, SCADA/HMI, MES, ERP — and why must an ERP order never write directly to PLC outputs?
 Why does a reusable motor belong in an FB rather than an FC, and what must each of two pump calls have of its own?
 Before measuring in a 400 V motor starter with a multimeter, what CAT rating and prove checks apply, and what must you never do?
 A 1024 PPR encoder with x4 evaluation sits on a motor shaft before a 10:1 reduction (motor turns 10 times per output revolution) driving a 100 mm diameter wheel. What is the linear resolution in mm per count, how many counts is 500 mm of travel, and why is that resolution not accuracy?
@@ -111,7 +111,7 @@ Parts entering a buffer must leave in the same order, with their recipe numbers 
 A self-resetting TON with PT = T#1s drives a lamp directly (IN := NOT Q). How often does the lamp flash, how long is each flash, and is it a 50% square wave?
 The drawing shows a high-level limit of 4.2 m, the HMI shows 4.6 m, and the parameter list is missing. What principle is broken, what documents should agree, and what Danish terms name two of them?
 What is the difference between software limits, hardware limit switches and mechanical end stops on a motion axis, and why is STO neither a normal stop nor electrical isolation?
-Why simulate a new program in PLCSIM before connecting real outputs, and what can simulation never prove?
+The office wants a live dashboard and IT proposes connecting office PCs straight to the PLC and historian database. What do you refuse, what do you offer instead, and why is a small reporting delay acceptable?
 Air and PLC power both fail with a pneumatic gripper holding a part over a conveyor. What decides whether the part drops, stays held or is driven somewhere, and how is that decided in design rather than discovered?
 In ST, a CASE statement selects recipe steps by a State variable. What must the ELSE branch do, and why?
 A contractor wants PUT/GET enabled so a PC tool can read any DB it needs, on one flat network with office PCs. What do you refuse, and what do you offer instead?
