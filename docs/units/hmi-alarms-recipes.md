@@ -694,6 +694,8 @@ pending native review, as in the other units.
 | connection | forbindelse | اتصال |
 | acquisition cycle | opdateringscyklus | دورة التحديث |
 
+Above the panel sits the plant layer: [Unit 22 · SCADA, historian and SQL](scada-historian-and-sql.md) covers SCADA versus HMI, historian history and production reports.
+
 ## Optional further reading
 
 The following is optional:

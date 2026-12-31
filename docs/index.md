@@ -1,12 +1,12 @@
 ---
 title: PLC-FastTrack — start here
 description: >-
-  Twenty-one self-contained PLC units in English and Arabic — scan cycle, ladder/FBD,
+  Twenty-two self-contained PLC units in English and Arabic — scan cycle, ladder/FBD,
   I/O wiring, timers, counters, Structured Text, SFC/GRAPH, analog/PID, safety, TIA
   Portal with PLCSIM, program structure and data, HMI/alarms/recipes, PROFINET
   and industrial communications, motors, drives and sensors, professional practice, systematic troubleshooting, Danfoss VLT commissioning
   number systems and data, electrical and control panel fundamentals, and
-  pneumatics and hydraulics, and motion and encoders.
+  pneumatics and hydraulics, motion and encoders, and SCADA, historian and SQL.
   No textbook needed; in-browser simulators and auto-graded labs support the units.
 hide:
   - navigation
@@ -15,11 +15,11 @@ hide:
 <div class="plc-hero" markdown="0">
   <div class="plc-hero__inner">
     <span class="plc-hero__eyebrow"><span class="plc-dot"></span> RUN MODE · LIVE COURSE</span>
-    <h1>PLC fundamentals in <span class="plc-hero__accent">twenty-one units</span>, English and Arabic.</h1>
-    <p>Twenty-one self-contained lessons teach PLC from zero — scan cycle, ladder and FBD, I/O wiring, timers, counters, Structured Text, SFC and GRAPH, analog scaling/PID, safety with honest limits, hands-on TIA Portal with PLCSIM, program structure and data, HMI with alarms and recipes, PROFINET and industrial communications, motors, drives and sensors, professional practice (backup, change management, cybersecurity, commissioning), systematic troubleshooting (method, half-split, worked fault cases, drill bank), Danfoss VLT drive commissioning (FC 302 parameters, AMA, STO, backup and replace-drive), and number systems and data (binary/hex, two's complement, INT overflow, bit masks, shift registers, FIFO, byte order and legacy BCD), electrical and control panel fundamentals (reading the tavle, schematics, protection devices, earthing and 24 V distribution — awareness, not panel building), pneumatics and hydraulics (air preparation, 5/2 valves, cylinders, flow control, position sensing, timeout faults and safe stored energy), and motion and encoders (quadrature counting, HSC, PTO steppers, servo technology objects, homing, following error and backlash). No textbook and no GitHub account needed. In-browser simulators, auto-graded labs, a 122-question bank and flashcards support the units; the older Bolton sprints remain as an optional companion.</p>
+    <h1>PLC fundamentals in <span class="plc-hero__accent">twenty-two units</span>, English and Arabic.</h1>
+    <p>Twenty-two self-contained lessons teach PLC from zero — scan cycle, ladder and FBD, I/O wiring, timers, counters, Structured Text, SFC and GRAPH, analog scaling/PID, safety with honest limits, hands-on TIA Portal with PLCSIM, program structure and data, HMI with alarms and recipes, PROFINET and industrial communications, motors, drives and sensors, professional practice (backup, change management, cybersecurity, commissioning), systematic troubleshooting (method, half-split, worked fault cases, drill bank), Danfoss VLT drive commissioning (FC 302 parameters, AMA, STO, backup and replace-drive), and number systems and data (binary/hex, two's complement, INT overflow, bit masks, shift registers, FIFO, byte order and legacy BCD), electrical and control panel fundamentals (reading the tavle, schematics, protection devices, earthing and 24 V distribution — awareness, not panel building), pneumatics and hydraulics (air preparation, 5/2 valves, cylinders, flow control, position sensing, timeout faults and safe stored energy), motion and encoders (quadrature counting, HSC, PTO steppers, servo technology objects, homing, following error and backlash), and SCADA, historian and SQL (ISA-95 levels, tag databases, deadband and compression, store-and-forward history, worked SQL reports, OEE and audit trails). No textbook and no GitHub account needed. In-browser simulators, auto-graded labs, a 122-question bank and flashcards support the units; the older Bolton sprints remain as an optional companion.</p>
     <div class="plc-hero__actions">
       <a class="plc-btn plc-btn--primary" href="units/plc-basics-scan-cycle/">▶ Start Unit 1</a>
-      <a class="plc-btn plc-btn--ghost" href="ar/">🌍 بالعربية — الدروس الواحدة والعشرون</a>
+      <a class="plc-btn plc-btn--ghost" href="ar/">🌍 بالعربية — الدروس الاثنان والعشرون</a>
       <a class="plc-btn plc-btn--ghost" href="../interactive-tools/car-factory-simulator/index.html">🚗 Try the factory sim</a>
     </div>
   </div>
@@ -27,7 +27,7 @@ hide:
 
 <div class="plc-stats plc-reveal" markdown="0">
   <div class="plc-stat plc-stat--blue">
-    <span class="plc-stat__num" data-count="21">0</span>
+    <span class="plc-stat__num" data-count="22">0</span>
     <span class="plc-stat__label">Units · English + Arabic</span>
   </div>
   <div class="plc-stat plc-stat--amber">
@@ -44,9 +44,9 @@ hide:
   </div>
 </div>
 
-<h2 class="plc-section-title">The twenty-one units — main path</h2>
+<h2 class="plc-section-title">The twenty-two units — main path</h2>
 <div class="plc-rail" markdown="0"><span class="plc-rail__fill"></span></div>
-<small class="plc-rail__label">21 units · tick one off as you finish it</small>
+<small class="plc-rail__label">22 units · tick one off as you finish it</small>
 
 <div class="plc-roadmap plc-reveal" markdown="0">
   <a class="plc-step" data-sprint-id="u1" href="units/plc-basics-scan-cycle/">
@@ -132,6 +132,10 @@ hide:
   <a class="plc-step" data-sprint-id="u21" href="units/motion-and-encoders/">
     <span class="plc-step__title">21 · Motion &amp; encoders</span>
     <span class="plc-step__meta">Quadrature · HSC · PTO · homing</span>
+  </a>
+  <a class="plc-step" data-sprint-id="u22" href="units/scada-historian-and-sql/">
+    <span class="plc-step__title">22 · SCADA, historian &amp; SQL</span>
+    <span class="plc-step__meta">ISA-95 · historian · reports · OEE</span>
   </a>
 </div>
 
@@ -271,9 +275,10 @@ flowchart LR
     U18 --> U19[Unit 19<br/>Electrical & panel]
     U19 --> U20[Unit 20<br/>Pneumatics & hydraulics]
     U20 --> U21[Unit 21<br/>Motion & encoders]
+    U21 --> U22[Unit 22<br/>SCADA, historian & SQL]
 
     classDef unit fill:#fef3c7,stroke:#1e3a8a,stroke-width:1.5px,color:#0f172a;
-    class U1,U2,U3,U4,U5,U6,U7,U8,U9,U10,U11,U12,U13,U14,U15,U16,U17,U18,U19,U20,U21 unit;
+    class U1,U2,U3,U4,U5,U6,U7,U8,U9,U10,U11,U12,U13,U14,U15,U16,U17,U18,U19,U20,U21,U22 unit;
 ```
 
 <h2 class="plc-section-title">📦 What's in the box</h2>
@@ -310,7 +315,7 @@ flowchart LR
 
 ---
 
-> **Optional source text** · Bolton, W. (2009). *Programmable Logic Controllers* (5th ed.). Newnes / Elsevier. ISBN 978-1-85617-751-1. Only the sprint companion follows it; the twenty-one units need no book, and nothing here reproduces it.
+> **Optional source text** · Bolton, W. (2009). *Programmable Logic Controllers* (5th ed.). Newnes / Elsevier. ISBN 978-1-85617-751-1. Only the sprint companion follows it; the twenty-two units need no book, and nothing here reproduces it.
 >
 > **Contributing** · Issues & PRs welcome on [GitHub](https://github.com/gaferto612/PLC-Course). See [CONTRIBUTING.md](../CONTRIBUTING.md). MIT licensed.
 
@@ -319,5 +324,5 @@ flowchart LR
 If you already own Bolton's *Programmable Logic Controllers* (5th edition),
 the older [sprint pages](../sprints/00-orientation/README.md) walk its
 chapters with cheat sheets and a burner capstone. They are a companion, not
-a requirement: the twenty-one units above are the main, corrected path, in
+a requirement: the twenty-two units above are the main, corrected path, in
 [English](units/index.md) and [Arabic](ar/index.md).

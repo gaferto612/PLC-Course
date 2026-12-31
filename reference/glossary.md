@@ -6,9 +6,9 @@ description: >-
 ---
 # Glossary
 
-> Vocabulary for the [twenty-one self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
+> Vocabulary for the [twenty-two self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
 
-A working glossary for PLC-FastTrack: the vocabulary of the twenty-one self-contained units and the optional Bolton sprints.
+A working glossary for PLC-FastTrack: the vocabulary of the twenty-two self-contained units and the optional Bolton sprints.
 
 ## A
 
@@ -194,7 +194,7 @@ A working glossary for PLC-FastTrack: the vocabulary of the twenty-one self-cont
 
 **Word** — 16-bit value. Double word = 32 bit.
 
-## Unit vocabulary (Units 1–15)
+## Unit vocabulary (Units 1–22)
 
 **Anti-windup** — PID feature that stops the integral term accumulating while the output is saturated, preventing a large overshoot when the process finally responds.
 
@@ -332,3 +332,11 @@ A working glossary for PLC-FastTrack: the vocabulary of the twenty-one self-cont
 | Following error | Commanded minus actual position; normal lag in motion (about v/Kv without feedforward), a fault only past tolerance — diagnose jam, brake, profile, torque limit, tuning and feedback before widening the window (Unit 21) |
 | Backlash / coupling slip | Lost motion in gears/couplings on reversal or under torque; a motor-shaft encoder cannot see it downstream, so correct counts can still mean wrong load position (Unit 21) |
 | Software vs hardware limits | Software limits live in the technology object and are only as true as homing; hardware limit switches near travel ends brake with emergency deceleration and protect when software position is wrong; mechanical stops are damage-last-resort, and STO removes torque without being electrical isolation (Unit 21) |
+| SCADA | Supervisory layer above the PLC: plant-wide visualisation, alarms, trends and operator requests; real-time control and interlocks stay in the PLC, and SCADA is never the safety path (Unit 22) |
+| Historian | Time-series store for process values — value, timestamp and quality, compressed by deadband/exception so months of trends stay queryable; a panel log is not a historian (Unit 22) |
+| ISA-95 levels | 0 process, 1 control (PLC), 2 supervision (SCADA/HMI), 3 operations (MES), 4 business (ERP); orders descend as validated jobs, counts and status ascend, ERP never writes PLC outputs (Unit 22) |
+| OEE | Overall Equipment Effectiveness = availability × performance × quality; unplanned stops, slow running/minor stops, scrap/rework — comparable only under identical definitions (Unit 22) |
+| SQL query | Read request naming columns and row filters (`SELECT … WHERE … ORDER BY …`); production data is read with a read-only account, never edited with UPDATE/DELETE to fix a report (Unit 22) |
+| Audit trail | Record of who changed what, when, old and new value and reason; originals are corrected by linked new entries, never overwritten, and shared logins destroy attribution (Unit 22) |
+| Data quality | Flag travelling with a value (good/uncertain/bad) plus its timestamp; a frozen value with bad quality is a memory, not a measurement, and must be displayed and reacted to as such (Unit 22) |
+| Store-and-forward | Buffering collected data at source or collector during a network/server outage and backfilling the historian afterwards with original source timestamps; gaps that cannot be backfilled stay marked missing (Unit 22) |

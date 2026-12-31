@@ -355,6 +355,8 @@ Office / IT network ---- firewall / router ---- Plant / cell network
 | cable | kabel | كابل |
 | switch | switch | مبدّل شبكة |
 
+أين تذهب البيانات بعد الشبكة: [الدرس 22 · SCADA والمؤرّخ وSQL](scada-historian-and-sql.md) يشرح جسر OPC UA إلى SCADA والمؤرّخ.
+
 ## قراءة إضافية اختيارية
 
 التالي اختياري:

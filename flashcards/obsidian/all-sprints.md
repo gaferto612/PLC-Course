@@ -2,13 +2,14 @@
 title: Flashcard bundle — all sprints
 description: >-
   The complete PLC-FastTrack spaced-repetition deck covering all six sprints plus the
-  self-contained units (TIA Portal/PLCSIM, program structure/data, HMI, PROFINET/comms, PID, counters, systematic troubleshooting, Danfoss VLT, number systems and data, electrical and control panel, pneumatics and hydraulics, motion and encoders), in Obsidian
-  Spaced Repetition format. This file is the current source (160 cards), and the prebuilt Anki .apkg
-  matches it at 160 cards.
+  self-contained units (TIA Portal/PLCSIM, program structure/data, HMI, PROFINET/comms, PID, counters, systematic troubleshooting, Danfoss VLT, number systems and data, electrical and control panel, pneumatics and hydraulics, motion and encoders, SCADA/historian/SQL), in Obsidian
+  Spaced Repetition format. This file is the current source (168 cards); the prebuilt Anki .apkg
+  still holds 160 cards — the binary lags this source by the 8 Unit 22
+  cards until it is rebuilt.
 ---
 # PLC-FastTrack Flashcard Bundle (Obsidian Spaced-Repetition format)
 
-A consolidated set of flashcards covering all six sprints plus units sections (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET/industrial comms, motors/drives/sensors, professional practice, PID, CTUD, systematic troubleshooting, Danfoss VLT commissioning, number systems and data, electrical and control panel, pneumatics and hydraulics, motion and encoders) for the [twenty-one self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current at 160 cards (56 sprint + 104 units), and the prebuilt Anki `.apkg` matches it at 160 cards; see the [Anki README](../anki/README.md).
+A consolidated set of flashcards covering all six sprints plus units sections (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET/industrial comms, motors/drives/sensors, professional practice, PID, CTUD, systematic troubleshooting, Danfoss VLT commissioning, number systems and data, electrical and control panel, pneumatics and hydraulics, motion and encoders, SCADA/historian/SQL) for the [twenty-two self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current at 168 cards (56 sprint + 112 units), while the prebuilt Anki `.apkg` still holds 160 cards — the binary lags this source by the 8 Unit 22 cards until rebuilt; see the [Anki README](../anki/README.md).
 
 Tags: `#plc-fasttrack`. Per-sprint tag e.g. `#sprint-1`.
 
@@ -734,3 +735,40 @@ MC_Power Enable held TRUE (level) → wait Status → MC_Home → wait Done/Homi
 Following error: definition, expected lag at 200 mm/s with Kv = 50 /s, and first checks on a fault?
 ?
 Commanded minus actual position; some lag in motion is normal, a fault means the tolerance was exceeded. No feedforward: e ≈ v/Kv = 200/50 = 4 mm steady lag; velocity feedforward removes most cruise lag. Trend command, actual/error, velocity and torque/current; check binding/jam, brake not releasing, profile vs torque/current limit, payload/tuning, feedback cable/coupling/scaling/direction. Do not widen tolerance to silence it — set it from measured normal error plus margin once mechanics/profile are healthy. An open-loop stepper has no following-error signal at all.
+
+## Unit 22 — SCADA, historian and production data
+
+SCADA versus PLC versus local HMI — who does what, and what does a frozen SCADA screen mean?
+?
+The PLC does real-time control and interlocks and keeps running without any screen. SCADA supervises plant-wide (visualisation, alarms, trends, operator requests); the HMI is the local panel. A frozen SCADA screen is lost visibility, not a stopped or safe machine — and neither SCADA nor the standard PLC is the safety path: e-stop stays hardwired/safety-rated, Cat 0 or 1, never Cat 2.
+
+ISA-95 levels 0–4 in one breath, and the rule for orders travelling down?
+?
+0 process (sensors/actuators), 1 control (PLC), 2 supervision (SCADA/HMI), 3 operations (MES: orders, recipes, traceability), 4 business (ERP). Orders come down as validated jobs via MES and a designed interface; counts/status go up. ERP/office never writes PLC outputs or setpoints directly.
+
+Historian versus panel log versus relational database?
+?
+Historian: time-series store for process values — value + timestamp + quality, deadband/compression, months of trends. Panel log: small, local, short-lived. Relational database: transactional rows (orders, batches, results). Logging every scan floods storage and network; timestamp + quality proves when a value was true and whether it was trustworthy.
+
+Trend gap while production continued — causes, store-and-forward, clocks?
+?
+Usually collection failed (network, server, collector service, clock jump), not production. Store-and-forward buffers at source/collector and backfills with original source timestamps; NTP keeps PLC, SCADA and historian clocks agreeing. The gap stays marked missing/bad quality — never interpolate or invent values to complete a report.
+
+Reading production data with SQL — what do SELECT/WHERE/ORDER BY do, and the safety rules?
+?
+SELECT picks columns, WHERE filters rows (line, time range), ORDER BY sorts. Use a read-only account/view, keep WHERE tight so the query does not scan/load the whole production database, prove it on a reporting copy where one exists, and never UPDATE/DELETE/DROP production rows to fix a report.
+
+OEE — formula, the three losses, and the comparability trap?
+?
+OEE = availability × performance × quality. Availability: unplanned stops vs planned production time. Performance: actual count vs ideal rate over run time (slow running, minor stops). Quality: good parts vs total parts. The percentage only compares fairly with identical definitions of planned time, ideal rate and counting — always report the three factors beside it.
+
+SCADA write-back of a limit — what makes it acceptable?
+?
+Named authorised user; value staged and range-checked in the PLC; applied only in an allowed process state; read back and displayed; audit trail with who, when, old value, new value, reason. SCADA sends a request, PLC interlocks still decide — safety limits and the e-stop are never operated or changed from SCADA or the standard PLC.
+
+Frozen value, Bad quality, old timestamp — display, PLC reaction, first checks?
+?
+Value + timestamp + quality is one triple: Bad/stale means a frozen memory, not a measurement. Display flags it visibly and alarms; PLC logic needs a designed reaction (hold, substitute, controlled stop), never silent trust in the last good value. Check transmitter, network, OPC UA session and clocks from the field upward.
+```
+
+---

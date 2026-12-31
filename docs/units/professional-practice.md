@@ -795,6 +795,8 @@ pending native review, as in the other units.
 | change log | ændringslog | سجل التغييرات |
 | remote access | fjernadgang | الوصول عن بُعد |
 
+The data layer above the PLC — historian backup, audit trails and network segmentation in practice — is [Unit 22 · SCADA, historian and SQL](scada-historian-and-sql.md).
+
 ## Optional further reading
 
 The following is optional:

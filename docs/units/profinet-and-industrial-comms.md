@@ -738,6 +738,8 @@ pending native review, as in the other units.
 | cable | kabel | كابل |
 | switch | switch | مبدّل شبكة |
 
+Where the data goes after the network: [Unit 22 · SCADA, historian and SQL](scada-historian-and-sql.md) covers the OPC UA bridge to SCADA and the historian.
+
 ## Optional further reading
 
 The following is optional:

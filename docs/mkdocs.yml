@@ -1,5 +1,5 @@
 site_name: PLC-FastTrack
-site_description: Twenty-one self-contained PLC units in English and Arabic (scan cycle to HMI, PROFINET, motors, drives, sensors, professional practice, systematic troubleshooting, Danfoss VLT commissioning, number systems and data, electrical and control panel fundamentals, and pneumatics and hydraulics, and motion and encoders), with simulators, labs, a 122-question bank and flashcards. No textbook needed; Bolton sprints are an optional companion.
+site_description: Twenty-two self-contained PLC units in English and Arabic (scan cycle to HMI, PROFINET, motors, drives, sensors, professional practice, systematic troubleshooting, Danfoss VLT commissioning, number systems and data, electrical and control panel fundamentals, and pneumatics and hydraulics, and motion and encoders, and SCADA, historian and SQL), with simulators, labs, a 122-question bank and flashcards. No textbook needed; Bolton sprints are an optional companion.
 site_url: https://gaferto612.github.io/PLC-Course/
 repo_url: https://github.com/gaferto612/PLC-Course
 repo_name: gaferto612/PLC-Course
@@ -153,8 +153,9 @@ nav:
       - "Unit 19 · Electrical & control panel": docs/units/electrical-and-control-panel.md
       - "Unit 20 · Pneumatics & hydraulics": docs/units/pneumatics-and-hydraulics.md
       - "Unit 21 · Motion & encoders": docs/units/motion-and-encoders.md
+      - "Unit 22 · SCADA, historian & SQL": docs/units/scada-historian-and-sql.md
       - Daily questions — answer key (122): docs/units/daily-questions-answer-key.md
-  - بالعربية — الدروس الواحدة والعشرون:
+  - بالعربية — الدروس الاثنان والعشرون:
       - الصفحة العربية: docs/ar/index.md
       - "الدرس 1 · أساسيات PLC ودورة المسح": docs/ar/plc-basics-scan-cycle.md
       - "الدرس 2 · Ladder من الصفر": docs/ar/ladder-logic-from-zero.md
@@ -177,6 +178,7 @@ nav:
       - "الدرس 19 · الكهرباء ولوحة التحكم": docs/ar/electrical-and-control-panel.md
       - "الدرس 20 · الهواء المضغوط والهيدروليك": docs/ar/pneumatics-and-hydraulics.md
       - "الدرس 21 · الحركة والمشفّرات": docs/ar/motion-and-encoders.md
+      - "الدرس 22 · SCADA والمؤرّخ وSQL": docs/ar/scada-historian-and-sql.md
       - قاموس عربي–دنماركي–إنجليزي: reference/glossary-ar-da.md
       - المختبرات العملية — دليل عربي: docs/ar/challenge-labs.md
       - مختبر TIA/PLCSIM العملي: docs/ar/tia-plcsim-practice-lab.md
