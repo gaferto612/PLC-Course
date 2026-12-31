@@ -808,3 +808,5 @@ Danfoss facts were checked against these primary sources, December
   [Safety with honest limits](safety-honest-limits.md).
 
 Companion: [Electrical and control panel fundamentals](electrical-and-control-panel.md) (Unit 19) reads the panel these circuits live in — protection, earthing and 24 V distribution, with honest limits.
+
+Companion: [Motion and encoders](motion-and-encoders.md) (Unit 21) explains the encoder behind closed-loop speed (1-00) and why a VFD with feedback is still not a positioning servo.

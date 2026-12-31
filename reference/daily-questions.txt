@@ -1,7 +1,7 @@
 What are the four phases of a PLC scan cycle, in order?
 What is the difference between sourcing (PNP) and sinking (NPN) inputs?
 In TIA Portal, why must the S7-1200 CPU you add to the project match the real (or simulated) CPU's order number and firmware?
-A status byte reads 16#2F in hex. What is it in binary and in decimal, and why does one hex digit map exactly onto four bits?
+An encoder sends pulses much shorter than the PLC scan time into a normal digital input read in OB1. Why are counts lost, what does a high-speed counter (HSC) do instead, and what input-filter setting can still strangle it?
 In a pneumatic FRL unit, what do the filter, regulator and lubricator each do, in what order do they sit, and why is the lubricator often omitted on modern cylinders and valves?
 What is the difference between a TON and a TOF timer?
 Why is double-coiling considered a programming bug?
@@ -33,10 +33,10 @@ A double-acting cylinder is driven by a 5/2 valve. What is the difference betwee
 Which variables deserve the Retain setting in an optimized DB — a batch total, a pump Run_Command, a recipe setpoint, a motor start counter — and why?
 A C16 MCB feeds a small motor circuit. Between what currents does its magnetic release trip instantly, what does the thermal release guarantee at 1.13 and 1.45 times rating, and why does a D curve demand a lower earth-fault loop impedance?
 Why is cylinder speed normally controlled meter-out (throttling the exhaust) rather than meter-in, and what goes wrong with meter-in on a vertical or overrunning load?
-In a European panel you find green/yellow, blue, brown, black and grey conductors. Which function does each colour identify, and why is colour identification never proof that a conductor is dead or correctly connected?
+An incremental encoder is 1024 PPR with A/B quadrature signals. How does the PLC know direction, how many counts per revolution does x4 evaluation give, and at 1500 rpm what are the channel frequency and the x4 count rate?
 Why does a reusable motor belong in an FB rather than an FC, and what must each of two pump calls have of its own?
 Before measuring in a 400 V motor starter with a multimeter, what CAT rating and prove checks apply, and what must you never do?
-A pneumatic cylinder has a 50 mm bore and 6 bar gauge pressure on the cap end. Estimate the theoretical push force, and name two reasons the usable force is less.
+A 1024 PPR encoder with x4 evaluation sits on a motor shaft before a 10:1 reduction (motor turns 10 times per output revolution) driving a 100 mm diameter wheel. What is the linear resolution in mm per count, how many counts is 500 mm of travel, and why is that resolution not accuracy?
 What is the difference between a gG fuse and an aM fuse, and why does an aM fuse on a motor circuit still need an overload relay beside it?
 What five questions must a change to a running PLC system answer before it happens, and when is the change finished?
 How does a reed switch on a pneumatic cylinder report end position to the PLC, what must be true of the cylinder for it to work, and what are its typical failure modes?
@@ -48,7 +48,7 @@ What does a retentive timer do across a power cycle, and when is that dangerous?
 A three-phase Danfoss drive needs residual-current protection. Why can a Type AC RCD be blind on that circuit, which RCD type detects smooth DC residual current, and whose manual decides?
 Write the seal-in rung for a motor: START (NO), STOP (NC field contact), MOTOR coil. Which instruction symbol does STOP get, and why?
 In IEC 62443 language, what are a zone, a conduit and a security level, and why does reachability equal permission for classic PLC protocols?
-A schematic designates a contactor -K3 in location +A1 under function =PUMP1. What do the =, + and - prefixes mean in IEC 81346, and how do cross-references and the terminal plan let you find the same device on another page?
+What is the difference between HTL, TTL and differential (RS-422) encoder outputs, which suits a long noisy run near a VFD, and what happens if 24 V HTL is wired into a 5 V-only TTL input?
 A batch counter must keep its count through a power failure. What decides whether CV survives, and what must you verify before trusting it?
 A pushbutton is held down for five seconds in front of an IEC CTU counter. How many counts does it add, why is no separate one-shot needed, and what actually causes double counting?
 A conveyor must remember which of the last 16 pockets held a faulty part, so a reject gate 16 pockets downstream can fire. How does a shift register do this, and what decides when it shifts?
@@ -59,22 +59,22 @@ What is a UDT (PLC data type), how does it differ from an inline STRUCT, and how
 In SFC, what is the difference between the N, S, and P action qualifiers?
 An SFC step must run a pump for exactly 10 seconds even if the step exits early. Which qualifier pattern do you need?
 What makes SFC better than a ladder state machine for a batch recipe with parallel branches?
-On a Danfoss drive, what is the difference between a warning, an alarm (trip) and trip lock, and where do you read the history?
-Why is a small compressed-air leak an energy problem, not just a noise problem, and how do you hunt leaks without creating a hazard?
+After a power loss, why does an incremental-encoder axis need homing before absolute moves while an absolute-encoder axis may not, and what conditions can still make the absolute position wrong?
+A PTO-driven open-loop stepper axis ends a move short with no alarm and the PLC position looks correct. How can that happen, why does microstepping not prevent it, and what must happen before absolute moves are trusted again?
 In GRAPH, what is the difference between an interlock and a supervision on a step, and which one can halt advancement?
 A Siemens PLC must control a Danfoss FC 302 over PROFINET. Which option card, which parameter chooses the control profile, and what must be designed for comms loss?
 In ST, why must a TON timer instance be called on every scan, and what goes wrong if you call it only inside an IF that is sometimes false?
 An S7-1500 accesses outside a DB at runtime with no OB121 loaded. What happens, what changes if an empty OB121 is loaded, and how does an S7-1200 differ?
 The fill valve and level switches sit on a remote ET 200 station that dies mid-fill. What must happen to inputs, outputs, sequence and restart — and why is that still not a safety function?
 What does it mean when a safety relay's feedback loop (EDM) refuses to reset?
-Why does Danfoss demand a shielded motor cable with the shield clamped at both ends, and what goes wrong with a pigtail?
+What is the correct MC_* sequence to enable, home and move an axis to an absolute position, which handshake does each step wait for, and why does dropping Execute not stop a move already started?
 PROFINET communication to a running VFD is lost. What designed behaviour and HMI display are required, and what interface discipline prevents private dialects?
 A motor will not start: Start is pressed, no fault is shown. How do you walk the permissive chain to find the blocker?
 You have isolated a Danfoss FC 302 to change the motor cable. How long before you may touch the terminals, and how do you prove it?
 A fault clears itself before you arrive, twice a shift. How do you hunt an intermittent fault without destroying the evidence?
 A hydraulic hose shows a fine mist leak at high pressure. Why must you never check it with your hand, and what is the correct response?
 An E-stop is pressed while the machine is merely Ready, not running. What must the standard PLC do with its power-permit coordination signal, why — and why can that signal never be part of the safety path itself?
-What belongs in a fault report or shift handover so the next person can act without re-diagnosing from zero?
+A servo axis faults on following error during a fast move. What is following error, how much steady lag is expected at 200 mm/s with a position-loop gain Kv of 50 /s and no feedforward, and what do you check before widening the tolerance?
 What is NIS2 in Denmark at awareness level: which law, in force when, who is in scope, and what is an operator/technician's part?
 A sensor changes just after the input image is read. Why can the worst-case response time approach twice the cycle time, plus input and output delays?
 FAT versus SAT: where does each happen, with what signals, proving what — and what makes a test step a real test step?
@@ -93,7 +93,7 @@ PID_Compact on S7-1200/S7-1500: where is it called from, what do modes 0–4 mea
 An HMI button sets a Start bit in the PLC. Why must the PLC logic not trust that bit as a maintained command, and how do you make it safe?
 What does a hydraulic accumulator store, why does it stay dangerous after the pump stops, and what must happen before hydraulic work starts?
 What is IO-Link, what does an IODD file do, and why is IO-Link not a fieldbus replacement?
-An old thumbwheel switch wired to an input byte reads 16#25. The operator set 25 — so why must the program not treat the byte as the number 37, and what value would prove the wiring or switch faulty?
+A motor encoder reports the commanded position exactly, yet the load stops short after every direction reversal. How do backlash and coupling wind-up or slip explain this, and why can a motor-shaft encoder not see it?
 What is prospective short-circuit current at a panel, what does SCCR/Icw rating prove, and why can a correctly sized MCB still be the wrong device if its breaking capacity is too low?
 A recipe download from the HMI writes setpoints straight into the running DB. What staging pattern makes it safe?
 Why can a standard CPU and standard program never be the safety path for an emergency stop, however well the logic is written?
@@ -110,7 +110,7 @@ TIA Portal flags blocks as different in online/offline comparison. Give two caus
 Parts entering a buffer must leave in the same order, with their recipe numbers attached. Why is a FIFO queue the right structure, and what must the program handle at its ends?
 A self-resetting TON with PT = T#1s drives a lamp directly (IN := NOT Q). How often does the lamp flash, how long is each flash, and is it a 50% square wave?
 The drawing shows a high-level limit of 4.2 m, the HMI shows 4.6 m, and the parameter list is missing. What principle is broken, what documents should agree, and what Danish terms name two of them?
-Before downloading from TIA Portal, the load dialogue shows a target and a PG/PC interface. Why do you read both aloud, every time?
+What is the difference between software limits, hardware limit switches and mechanical end stops on a motion axis, and why is STO neither a normal stop nor electrical isolation?
 Why simulate a new program in PLCSIM before connecting real outputs, and what can simulation never prove?
 Air and PLC power both fail with a pneumatic gripper holding a part over a conveyor. What decides whether the part drops, stays held or is driven somewhere, and how is that decided in design rather than discovered?
 In ST, a CASE statement selects recipe steps by a State variable. What must the ELSE branch do, and why?

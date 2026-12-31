@@ -2,28 +2,28 @@
 title: Anki deck
 description: >-
   Download the prebuilt PLC-FastTrack Anki deck — 112 cards (56 sprint
-  cards plus 56 units cards; the Obsidian source is at 152 cards and the
-  binary lags it by 40 cards until rebuilt) — or rebuild it with the included script.
+  cards plus 56 units cards; the Obsidian source is at 160 cards and the
+  binary lags it by 48 cards until rebuilt) — or rebuild it with the included script.
 ---
 # 🃏 Anki Deck
 
 The deck ships prebuilt: **[`plc-fasttrack.apkg`](plc-fasttrack.apkg)** — 112 cards:
 56 covering all six sprints, tagged `plc-fasttrack` plus `sprint-1` … `sprint-6`,
-and 56 units cards supporting the twenty self-contained units. The
-Obsidian source is at **152 cards** (56 sprint + 96 units, including
+and 56 units cards supporting the twenty-one self-contained units. The
+Obsidian source is at **160 cards** (56 sprint + 104 units, including
 8 each for Unit 16 troubleshooting, Unit 17 Danfoss, Unit 18 number/data,
-Unit 19 electrical/panel and Unit 20 pneumatics/hydraulics);
-this prebuilt binary lags the source by those 40 cards until rebuilt.
+Unit 19 electrical/panel, Unit 20 pneumatics/hydraulics and Unit 21 motion/encoders);
+this prebuilt binary lags the source by those 48 cards until rebuilt.
 
 > The prebuilt `.apkg` holds 112 cards; the
-> [Obsidian source](../obsidian/all-sprints.md) is at 152 cards, so the
-> binary lags it by the 40 Unit 16–20 cards, and also on the
+> [Obsidian source](../obsidian/all-sprints.md) is at 160 cards, so the
+> binary lags it by the 48 Unit 16–21 cards, and also on the
 > PID_Compact card's Unit 8 classification and the IEC language note
 > until rebuilt (112 cards:
 > the 56 sprint cards plus 56 units cards on TIA Portal/PLCSIM,
 > program structure/data, HMI/alarms/recipes, PROFINET/industrial
 > communications, motors/drives/sensors, professional practice, PID and CTUD, supporting the
-> [twenty self-contained units](../../docs/units/index.md)).
+> [twenty-one self-contained units](../../docs/units/index.md)).
 
 ## 📥 Import it
 

@@ -1,6 +1,6 @@
 # 🎛️ PLC-FastTrack
 
-> **Twenty self-contained PLC units in English and Arabic** — scan cycle, ladder
+> **Twenty-one self-contained PLC units in English and Arabic** — scan cycle, ladder
 > (including FBD and compare/move/math), I/O wiring, timers, counters,
 > Structured Text, SFC (including GRAPH), analog scaling/PID, safety with
 > honest limits, hands-on TIA Portal with PLCSIM, program structure and
@@ -13,13 +13,14 @@
 > shift registers, FIFO, byte order, legacy BCD), electrical and control
 > panel fundamentals (reading the tavle, protection, earthing, 24 V), and
 > pneumatics and hydraulics (valves, cylinders, air preparation, safe stored
-> energy).
+> energy), and motion and encoders (quadrature, HSC, PTO, servo technology
+> objects, homing and following error).
 >
 > No textbook and no GitHub account are needed for the units. Each unit
 > teaches from zero with factory examples, worked exercises with solutions,
 > a self-check and a trilingual (English/Danish/Arabic) glossary.
 >
-> 🌍 **بالعربية:** الدروس العشرون كاملة بالعربية، لا Sprint 0 فقط —
+> 🌍 **بالعربية:** الدروس الواحدة والعشرون كاملة بالعربية، لا Sprint 0 فقط —
 > [PLC-FastTrack بالعربية](https://gaferto612.github.io/PLC-Course/docs/ar/)
 
 **Honest scope:** this is a solid conceptual foundation for relearning PLC
@@ -30,10 +31,10 @@ or a recognised vocational qualification — especially for safety functions.
 
 ---
 
-## ▶️ Start here: the twenty units (main path)
+## ▶️ Start here: the twenty-one units (main path)
 
 Suggested pace if you study beside a job: one unit a week, exercises solved
-before reading the solutions — about twenty weeks for the twenty units.
+before reading the solutions — about twenty-one weeks for the twenty-one units.
 
 | # | Unit (English) | بالعربية |
 |---|---|---|
@@ -57,8 +58,9 @@ before reading the solutions — about twenty weeks for the twenty units.
 | 18 | [Number systems and data — bits, types, overflow and honest arithmetic](docs/units/number-systems-and-data.md) | [أنظمة الأعداد والبيانات في PLC — من البت إلى المجمّع الذي لا يفيض](docs/ar/number-systems-and-data.md) |
 | 19 | [Electrical and control panel fundamentals — reading the tavle without pretending to build it](docs/units/electrical-and-control-panel.md) | [أساسيات الكهرباء ولوحة التحكم — قراءة اللوحة دون تجاوز حدّك](docs/ar/electrical-and-control-panel.md) |
 | 20 | [Pneumatics and hydraulics — valves, cylinders and safe stored energy](docs/units/pneumatics-and-hydraulics.md) | [الهواء المضغوط والهيدروليك — الصمامات والأسطوانات والطاقة المخزنة بأمان](docs/ar/pneumatics-and-hydraulics.md) |
+| 21 | [Motion and encoders — counting fast, moving precisely](docs/units/motion-and-encoders.md) | [الحركة والمشفّرات — عدّ سريع وحركة دقيقة](docs/ar/motion-and-encoders.md) |
 
-Units 10–19 are the practical ones: following them hands-on needs Siemens
+Units 10–19 and 21 are the practical ones: following them hands-on needs Siemens
 TIA Portal (21-day trial) on a Windows PC; reading them needs nothing. The
 [units index](docs/units/index.md) maps each unit to its supporting lab,
 tool, workbook and question set — including where no practical support
@@ -93,9 +95,9 @@ Daily practice: the [122-question bank](reference/daily-questions.txt) with a
   templates for I/O mapping, number systems, ladder translation, ST vs
   legacy IL, timer state machines and a safety FMEA.
 - **Flashcards** — [Obsidian source](flashcards/obsidian/all-sprints.md)
-  (the current deck, 152 cards) and a prebuilt
+  (the current deck, 160 cards) and a prebuilt
   [Anki package](flashcards/anki/README.md) (112 cards — the binary lags
-  the source by the 40 Unit 16–20 cards until rebuilt).
+  the source by the 48 Unit 16–21 cards until rebuilt).
 - **Reference** — [glossary](reference/glossary.md),
   [Arabic–Danish–English glossary](reference/glossary-ar-da.md) (Danish
   equivalents pending native review),
@@ -109,7 +111,7 @@ Daily practice: the [122-question bank](reference/daily-questions.txt) with a
 
 The older sprint pages remain as an **optional study companion** to
 W. Bolton, *Programmable Logic Controllers*, 5th edition (Newnes, 2009) —
-useful if you already own the book, **not required** for the twenty units, and
+useful if you already own the book, **not required** for the twenty-one units, and
 not the main path. Where the sprints and the units differ, the units are the
 corrected, current version (for example: IL was deprecated in 2013 and
 removed in IEC 61131-3:2025, leaving LD, FBD, ST and SFC as the current
@@ -130,7 +132,7 @@ Each sprint page links back to the unit(s) that teach the same material
 self-containedly. Arabic readers: the short companion page
 [المراحل المرافقة لكتاب Bolton](docs/ar/sprints-companion.md) explains in
 Arabic what each sprint (0–6 and the Capstone) covers, its Bolton chapters,
-and which of the twenty Arabic units teaches the same material without the
+and which of the twenty-one Arabic units teaches the same material without the
 book.
 
 ---
@@ -162,7 +164,7 @@ manufacturer translations, and bug fixes in the auto-grader.
 
 Bolton, W. (2009). *Programmable Logic Controllers* (5th ed.). Newnes /
 Elsevier. ISBN: 978-1-85617-751-1. The sprint pages are a study companion to
-this book and do not reproduce it; the twenty units need no book at all.
+this book and do not reproduce it; the twenty-one units need no book at all.
 
 ## ⚖️ License
 

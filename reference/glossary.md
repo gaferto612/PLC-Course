@@ -6,9 +6,9 @@ description: >-
 ---
 # Glossary
 
-> Vocabulary for the [twenty self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
+> Vocabulary for the [twenty-one self-contained units](../docs/units/index.md) and the optional Bolton sprints. Arabic–Danish–English version: [glossary-ar-da.md](glossary-ar-da.md) (Danish pending native review). Further reading: [further-reading.md](further-reading.md).
 
-A working glossary for PLC-FastTrack: the vocabulary of the twenty self-contained units and the optional Bolton sprints.
+A working glossary for PLC-FastTrack: the vocabulary of the twenty-one self-contained units and the optional Bolton sprints.
 
 ## A
 
@@ -323,3 +323,12 @@ A working glossary for PLC-FastTrack: the vocabulary of the twenty self-containe
 | Timeout supervision | Step timer that faults a sequence when an expected sensor never arrives, instead of waiting silently or advancing anyway (Unit 20) |
 | Hydraulic injection injury | Pinhole jet forcing oil through skin — pinprick look, surgical emergency; never check a hydraulic leak by hand (Unit 20) |
 | Hydraulic accumulator | Pressurised oil stored against a nitrogen charge; stays dangerous after pump stop until bled and proved at zero pressure (Unit 20) |
+
+| Encoder (incremental / absolute) | Incremental sends A/B/Z pulses and position is counted relative until homed; absolute outputs a unique position word in its range, available at power-up if preset, coupling and range are still valid — interface (HTL/TTL/differential, SSI, PROFINET) must match the receiver (Unit 21) |
+| High-speed counter (HSC) | Hardware/firmware edge counting independent of the OB1 scan, read as count/frequency by the program; a long input filter (often 6.4 ms default on classic S7-1200) can still strangle it, and limits are CPU/input/mode dependent (Unit 21) |
+| Quadrature / x4 evaluation | A/B square waves 90° apart — the leading channel gives direction; x4 counts all four edges, so counts/rev = 4 × PPR while wire frequency stays PPR × rpm / 60 (Unit 21) |
+| Homing (reference search) | Proving machine zero by switch/index capture, active search or deliberate preset; required for incremental axes after power/enable loss, and active homing is itself a guarded motion, not a reset side-effect (Unit 21) |
+| PTO / lost steps | Pulse-train output to a stepper/servo driver: the PLC counts pulses sent, so an open-loop stepper that stalls or loses steps under overload does so silently until re-homed; microstepping is smoothness, not feedback (Unit 21) |
+| Following error | Commanded minus actual position; normal lag in motion (about v/Kv without feedforward), a fault only past tolerance — diagnose jam, brake, profile, torque limit, tuning and feedback before widening the window (Unit 21) |
+| Backlash / coupling slip | Lost motion in gears/couplings on reversal or under torque; a motor-shaft encoder cannot see it downstream, so correct counts can still mean wrong load position (Unit 21) |
+| Software vs hardware limits | Software limits live in the technology object and are only as true as homing; hardware limit switches near travel ends brake with emergency deceleration and protect when software position is wrong; mechanical stops are damage-last-resort, and STO removes torque without being electrical isolation (Unit 21) |

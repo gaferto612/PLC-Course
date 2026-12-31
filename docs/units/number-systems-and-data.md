@@ -807,3 +807,5 @@ version and prove with simulation test values.
 - Practice: [Lab 09, analog scaling](../../challenge-labs/lab-09-analog-scaling/README.md);
   [number converter](../../interactive-tools/number-converter/index.html)
   to check conversions after attempting them.
+
+Companion: [Motion and encoders](motion-and-encoders.md) (Unit 21) puts the DINT totaliser arithmetic to work on encoder counts, quadrature decoding and counts-to-millimetres.
