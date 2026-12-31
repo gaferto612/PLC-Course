@@ -684,3 +684,5 @@ Optional only:
   it at any point.
 
 Next: [Timers TON, TOF and TP](timers-ton-tof-tp.md), [PLC basics and the scan cycle](plc-basics-scan-cycle.md). Arabic: [العدّادات CTU وCTD وCTUD](../ar/counters-ctu-ctd-ctud.md).
+
+Companion: [Motion and encoders](motion-and-encoders.md) (Unit 21) — when pulses arrive faster than the scan, a software counter is the wrong tool; high-speed counters and quadrature encoders take over.

@@ -2,14 +2,14 @@
 title: Flashcard bundle — all sprints
 description: >-
   The complete PLC-FastTrack spaced-repetition deck covering all six sprints plus the
-  self-contained units (TIA Portal/PLCSIM, program structure/data, HMI, PROFINET/comms, PID, counters, systematic troubleshooting, Danfoss VLT, number systems and data, electrical and control panel, pneumatics and hydraulics), in Obsidian
-  Spaced Repetition format. This file is the current source (152 cards); the prebuilt Anki .apkg
-  still holds 112 cards — the binary lags this source by 40 cards (PID_Compact card's Unit 8 classification,
-  the IEC language note and the Unit 16–20 cards) until it is rebuilt.
+  self-contained units (TIA Portal/PLCSIM, program structure/data, HMI, PROFINET/comms, PID, counters, systematic troubleshooting, Danfoss VLT, number systems and data, electrical and control panel, pneumatics and hydraulics, motion and encoders), in Obsidian
+  Spaced Repetition format. This file is the current source (160 cards); the prebuilt Anki .apkg
+  still holds 112 cards — the binary lags this source by 48 cards (PID_Compact card's Unit 8 classification,
+  the IEC language note and the Unit 16–21 cards) until it is rebuilt.
 ---
 # PLC-FastTrack Flashcard Bundle (Obsidian Spaced-Repetition format)
 
-A consolidated set of flashcards covering all six sprints plus units sections (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET/industrial comms, motors/drives/sensors, professional practice, PID, CTUD, systematic troubleshooting, Danfoss VLT commissioning, number systems and data, electrical and control panel, pneumatics and hydraulics) for the [twenty self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current at 152 cards (56 sprint + 96 units), while the prebuilt Anki `.apkg` still holds 112 cards — the binary lags this source by 40 cards, on the PID_Compact card's Unit 8 classification, the IEC language note below and the Unit 16–20 cards, until rebuilt; see the [Anki README](../anki/README.md).
+A consolidated set of flashcards covering all six sprints plus units sections (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET/industrial comms, motors/drives/sensors, professional practice, PID, CTUD, systematic troubleshooting, Danfoss VLT commissioning, number systems and data, electrical and control panel, pneumatics and hydraulics, motion and encoders) for the [twenty-one self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current at 160 cards (56 sprint + 104 units), while the prebuilt Anki `.apkg` still holds 112 cards — the binary lags this source by 48 cards, on the PID_Compact card's Unit 8 classification, the IEC language note below and the Unit 16–21 cards, until rebuilt; see the [Anki README](../anki/README.md).
 
 Tags: `#plc-fasttrack`. Per-sprint tag e.g. `#sprint-1`.
 
@@ -701,3 +701,37 @@ Compressor replaces leaked air continuously — a few mm hole at 6–7 bar waste
 Hydraulic injection and accumulator: the two stored-energy rules?
 ?
 Never check a hydraulic leak with a hand — a pinhole jet injects oil through skin; use cardboard at distance, and any suspected injection is a hospital emergency. Accumulators stay pressurised after pump stop: isolate, bleed to tank per maker, prove zero pressure before work.
+
+## Unit 21 — Motion and encoders
+
+Why does a normal OB1 input lose encoder pulses, and what two things make an HSC count correctly?
+?
+The input image is sampled once per scan, so a pulse that starts and ends between reads is never seen. An HSC counts edges in hardware/firmware independently of the scan and the program reads the count/frequency value. It still needs a short enough input filter (a default around 6.4 ms on classic S7-1200 limits counting to tens of Hz) and an input/mode whose specified limit — channel frequency or count frequency — fits the signal; exact limits are CPU/input/version dependent.
+
+1024 PPR quadrature encoder, x4 evaluation, 1500 rpm — direction, counts/rev, wire frequency, count rate?
+?
+A and B are 90° apart; whichever leads gives direction. x4 counts all four A/B edges: 1024 × 4 = 4096 counts/rev (≈0.088°/count). Wire frequency per channel = 1024 × 1500 / 60 = 25.6 kHz; x4 count rate = 102,400 counts/s. x4 raises resolution/count rate, not the frequency on the wire.
+
+Counts to millimetres: 1024 PPR x4 on the motor, 10:1 reduction, 100 mm wheel — mm/count and counts for 500 mm?
+?
+4096 counts/motor rev × 10 = 40,960 counts/output rev. Circumference π × 100 ≈ 314.16 mm, so ≈0.0077 mm/count and 500 mm ≈ 65,190 counts. Resolution is not accuracy: backlash, coupling wind-up/slip, wheel slip and eccentricity dominate, and a motor-shaft encoder cannot see downstream lost motion — load short after reversals points at backlash/coupling first.
+
+HTL versus TTL versus differential RS-422 encoder outputs?
+?
+HTL: typically 10–30 V (often 24 V) push-pull, usually single-ended — matches 24 V PLC inputs, larger noise margin, shared-ground coupling remains. TTL: 5 V, small margin, ground offset/cable capacitance matter. Differential RS-422: complementary pairs (A/A̅, B/B̅, Z/Z̅) on twisted pairs, common-mode noise cancels — best for long/high-frequency/VFD-noise runs, but needs a differential receiver. Match output type, receiver and supply as a set; 24 V HTL into a 5 V-only input can destroy it.
+
+Incremental versus absolute encoder after power loss?
+?
+Incremental sends pulses only; position is counted and relative until referenced, so power loss (especially with shaft movement) means re-home before absolute moves. Absolute outputs a unique position word in its measuring range, available at power-up without a homing move — if preset/adjustment still matches machine zero, coupling has not slipped, nothing was replaced without re-adjustment, and travel stays in range. Absolute is not automatically more accurate; SSI/PROFINET absolute feedback does not wire into HSC pulse inputs.
+
+PTO open-loop stepper ends short, no alarm, PLC position 'correct' — why, and what next?
+?
+PTO counts pulses sent, not motion achieved. Overload, too-aggressive acceleration or resonance loses steps/stalls silently — stepper torque falls steeply with speed and there is no following-error signal. Microstepping smooths and subdivides command increments; it is not feedback or accuracy. Fix cause (profile, current, mechanics, pulse frequency vs PTO output and driver limits, transistor outputs), then re-home before trusting absolute moves.
+
+MC_* enable–home–move sequence and handshakes?
+?
+MC_Power Enable held TRUE (level) → wait Status → MC_Home → wait Done/HomingDone → MC_MoveAbsolute (enabled + homed required, else error) → MC_Halt for a normal controlled stop. Execute blocks start on a rising edge (Busy → Done/CommandAborted/Error); dropping Execute does not stop a started job, and a new command aborting the old one is normal override. Fault/limit/enable loss: diagnose, MC_Reset only when the cause is gone, re-home if HomingDone was lost. Active homing moves the axis — guarded explicit state. Software limits need true homing; hardware limits protect when software position is wrong; STO removes torque (Cat 0 coast) and is not isolation.
+
+Following error: definition, expected lag at 200 mm/s with Kv = 50 /s, and first checks on a fault?
+?
+Commanded minus actual position; some lag in motion is normal, a fault means the tolerance was exceeded. No feedforward: e ≈ v/Kv = 200/50 = 4 mm steady lag; velocity feedforward removes most cruise lag. Trend command, actual/error, velocity and torque/current; check binding/jam, brake not releasing, profile vs torque/current limit, payload/tuning, feedback cable/coupling/scaling/direction. Do not widen tolerance to silence it — set it from measured normal error plus margin once mechanics/profile are healthy. An open-loop stepper has no following-error signal at all.

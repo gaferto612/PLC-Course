@@ -869,3 +869,5 @@ needs at 03:00. Mark every value you could not verify. Arabic:
 [المحركات ومحوّلات التردد والحساسات](../ar/motors-drives-and-sensors.md).
 
 Companion: [Electrical and control panel fundamentals](electrical-and-control-panel.md) (Unit 19) reads the panel these circuits live in — protection, earthing and 24 V distribution, with honest limits.
+
+Companion: [Motion and encoders](motion-and-encoders.md) (Unit 21) closes the loop this unit opens — encoder feedback, homing, following error and backlash.

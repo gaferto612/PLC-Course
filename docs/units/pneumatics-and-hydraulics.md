@@ -777,3 +777,5 @@ rules and manufacturer instructions for your exact equipment.
   [Systematic troubleshooting](systematic-troubleshooting.md) (Unit 16),
   [Electrical and control panel fundamentals](electrical-and-control-panel.md)
   (Unit 19).
+
+Companion: [Motion and encoders](motion-and-encoders.md) (Unit 21) is the electric counterpart: precise, feedback-controlled motion where air gives force and simplicity.

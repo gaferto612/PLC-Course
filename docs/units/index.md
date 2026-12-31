@@ -1,13 +1,13 @@
 ---
 title: Self-contained units — no textbook needed
 description: >-
-  Twenty complete PLC lessons that teach from zero with factory examples and
+  Twenty-one complete PLC lessons that teach from zero with factory examples and
   worked exercises. No Bolton textbook and no GitHub account required.
 ---
 
 # Self-contained units — no textbook needed
 
-These twenty lessons are the rebuilt core of PLC-FastTrack. Each one teaches its
+These twenty-one lessons are the rebuilt core of PLC-FastTrack. Each one teaches its
 topic from zero — diagrams, ladder and Structured Text, worked examples with
 numbers, common beginner errors, exercises with full solutions, and a
 self-check — so you can learn without owning any textbook. The older sprint
@@ -37,6 +37,7 @@ Suggested order:
 18. [Number systems and data — bits, types, overflow and honest arithmetic](number-systems-and-data.md) — binary and hex, two's complement, INT/DINT/REAL overflow and comparison, bit masks, shift registers, FIFO queues, byte order and SWAP, legacy BCD, and scaling arithmetic in the right order.
 19. [Electrical and control panel fundamentals — reading the tavle without pretending to build it](electrical-and-control-panel.md) — standards map (EN 60204-1 vs IEC 61439), panel anatomy, schematics and IEC 81346, conductor colours, fuses/MCBs/RCDs, cable and voltage-drop awareness, earthing/EMC, 24 V distribution, FAT checks and Danish as-built documentation. Reading and verification, not panel building.
 20. [Pneumatics and hydraulics — valves, cylinders and safe stored energy](pneumatics-and-hydraulics.md) — air preparation (FRL), 5/2 memory versus spring-return valves, meter-out flow control, cylinder force, reed position sensing, timeout faults, leak energy, hydraulic injection and accumulator safety, and designing the safe state on air or power loss.
+21. [Motion and encoders — counting fast, moving precisely](motion-and-encoders.md) — why the scan misses pulses, incremental quadrature and absolute encoders, HSC and speed measurement, counts-to-millimetres, stepper PTO, servo technology objects and MC instructions, homing, following error, backlash and coupling-slip troubleshooting.
 
 Practising with the daily challenge? The [daily questions answer key](daily-questions-answer-key.md) gives the answer and a short explanation for all 122 questions, in bank order.
 
@@ -69,6 +70,7 @@ where the exercises inside the unit are currently the only practice.
 | 18 · Number systems & data | ~5–6 h | Units 2, 6, 8, 11 | [Number-base converter](../../interactive-tools/number-converter/index.html) (binary/hex/BCD bit toggling); [Workbook 02](../../workbooks/README.md) (number systems); Sprint 2 companion | Daily bank (number/data), flashcards Unit 18 section |
 | 19 · Electrical & control panel | ~5–6 h | Units 3, 14, 16, 17 | Worked read-a-panel exercise in the unit; no separate lab yet | Daily bank (electrical/panel), flashcards Unit 19 section |
 | 20 · Pneumatics & hydraulics | ~5–6 h | Units 2, 7, 9, 16 | Worked valve/cylinder and timeout-fault exercises in the unit; no separate lab yet | Daily bank (pneumatics/hydraulics), flashcards Unit 20 section |
+| 21 · Motion & encoders | ~5–6 h | Units 5, 10, 14, 18 | Worked counts/speed/PTO calculations and homing test script in the unit; no separate lab yet — real axes need qualified commissioning | Daily bank (motion/encoders), flashcards Unit 21 section |
 
 Reference shelf for all units: [glossary](../../reference/glossary.md),
 [Arabic–Danish–English glossary](../../reference/glossary-ar-da.md),

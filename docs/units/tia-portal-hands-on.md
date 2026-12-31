@@ -699,3 +699,5 @@ Next: repeat the mini-project from a blank project without looking, then
 continue to [Program structure and data in TIA Portal](program-structure-and-data.md),
 which restructures this tank-and-pump program into FB, global DB and UDT
 form. Arabic: [TIA Portal عملياً مع PLCSIM](../ar/tia-portal-hands-on.md).
+
+Companion: [Motion and encoders](motion-and-encoders.md) (Unit 21) configures HSC, PTO and servo technology objects in this same TIA Portal hardware view.

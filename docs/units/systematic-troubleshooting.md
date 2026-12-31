@@ -815,3 +815,5 @@ The following is optional:
 Companion: [Electrical and control panel fundamentals](electrical-and-control-panel.md) (Unit 19) reads the panel these circuits live in — protection, earthing and 24 V distribution, with honest limits.
 
 Companion: [Pneumatics and hydraulics](pneumatics-and-hydraulics.md) (Unit 20) applies this method to air: FRL and pressure first, valve and sensor evidence next, and stored-energy safety before any hose is touched.
+
+Companion: [Motion and encoders](motion-and-encoders.md) (Unit 21) applies this method to axes: A/B/Z signal evidence, counts versus real movement, coupling slip and backlash.

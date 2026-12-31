@@ -1,6 +1,6 @@
 # 🎛️ Scan Cycle Visualizer
 
-> **Supports [Unit 1 · PLC basics & scan cycle](../../docs/units/plc-basics-scan-cycle.md)** of the twenty self-contained units (the main path).
+> **Supports [Unit 1 · PLC basics & scan cycle](../../docs/units/plc-basics-scan-cycle.md)** of the twenty-one self-contained units (the main path).
 
 A browser-based timing-diagram simulator that shows you why a 5 ms input pulse
 can be invisible to a PLC with a 50 ms scan time. Open
