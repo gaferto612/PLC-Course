@@ -96,8 +96,8 @@ Daily practice: the [122-question bank](reference/daily-questions.txt) with a
   legacy IL, timer state machines and a safety FMEA.
 - **Flashcards** — [Obsidian source](flashcards/obsidian/all-sprints.md)
   (the current deck, 160 cards) and a prebuilt
-  [Anki package](flashcards/anki/README.md) (112 cards — the binary lags
-  the source by the 48 Unit 16–21 cards until rebuilt).
+  [Anki package](flashcards/anki/README.md) (160 cards, matching the
+  source).
 - **Reference** — [glossary](reference/glossary.md),
   [Arabic–Danish–English glossary](reference/glossary-ar-da.md) (Danish
   equivalents pending native review),

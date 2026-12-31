@@ -1,29 +1,30 @@
 ---
 title: Anki deck
 description: >-
-  Download the prebuilt PLC-FastTrack Anki deck — 112 cards (56 sprint
-  cards plus 56 units cards; the Obsidian source is at 160 cards and the
-  binary lags it by 48 cards until rebuilt) — or rebuild it with the included script.
+  Download the prebuilt PLC-FastTrack Anki deck — 160 cards (56 sprint
+  cards plus 104 units cards, matching the Obsidian source) — or rebuild
+  it with the included script.
 ---
 # 🃏 Anki Deck
 
-The deck ships prebuilt: **[`plc-fasttrack.apkg`](plc-fasttrack.apkg)** — 112 cards:
+The deck ships prebuilt: **[`plc-fasttrack.apkg`](plc-fasttrack.apkg)** — 160 cards:
 56 covering all six sprints, tagged `plc-fasttrack` plus `sprint-1` … `sprint-6`,
-and 56 units cards supporting the twenty-one self-contained units. The
-Obsidian source is at **160 cards** (56 sprint + 104 units, including
-8 each for Unit 16 troubleshooting, Unit 17 Danfoss, Unit 18 number/data,
-Unit 19 electrical/panel, Unit 20 pneumatics/hydraulics and Unit 21 motion/encoders);
-this prebuilt binary lags the source by those 48 cards until rebuilt.
+and 104 units cards supporting the twenty-one self-contained units,
+including 8 each for Unit 16 troubleshooting, Unit 17 Danfoss, Unit 18
+number/data, Unit 19 electrical/panel, Unit 20 pneumatics/hydraulics and
+Unit 21 motion/encoders. The prebuilt binary matches the
+[Obsidian source](../obsidian/all-sprints.md) at **160 cards**
+(56 sprint + 104 units).
 
-> The prebuilt `.apkg` holds 112 cards; the
-> [Obsidian source](../obsidian/all-sprints.md) is at 160 cards, so the
-> binary lags it by the 48 Unit 16–21 cards, and also on the
-> PID_Compact card's Unit 8 classification and the IEC language note
-> until rebuilt (112 cards:
-> the 56 sprint cards plus 56 units cards on TIA Portal/PLCSIM,
-> program structure/data, HMI/alarms/recipes, PROFINET/industrial
-> communications, motors/drives/sensors, professional practice, PID and CTUD, supporting the
-> [twenty-one self-contained units](../../docs/units/index.md)).
+> The prebuilt `.apkg` holds 160 cards, matching the
+> [Obsidian source](../obsidian/all-sprints.md): the 56 sprint cards plus
+> 104 units cards on TIA Portal/PLCSIM, program structure/data,
+> HMI/alarms/recipes, PROFINET/industrial communications,
+> motors/drives/sensors, professional practice, PID, CTUD, systematic
+> troubleshooting, Danfoss VLT commissioning, number systems and data,
+> electrical and control panel, pneumatics and hydraulics, and motion and
+> encoders, supporting the
+> [twenty-one self-contained units](../../docs/units/index.md).
 
 ## 📥 Import it
 
