@@ -3,13 +3,12 @@ title: Flashcard bundle — all sprints
 description: >-
   The complete PLC-FastTrack spaced-repetition deck covering all six sprints plus the
   self-contained units (TIA Portal/PLCSIM, program structure/data, HMI, PROFINET/comms, PID, counters, systematic troubleshooting, Danfoss VLT, number systems and data, electrical and control panel, pneumatics and hydraulics, motion and encoders), in Obsidian
-  Spaced Repetition format. This file is the current source (160 cards); the prebuilt Anki .apkg
-  still holds 112 cards — the binary lags this source by 48 cards (PID_Compact card's Unit 8 classification,
-  the IEC language note and the Unit 16–21 cards) until it is rebuilt.
+  Spaced Repetition format. This file is the current source (160 cards), and the prebuilt Anki .apkg
+  matches it at 160 cards.
 ---
 # PLC-FastTrack Flashcard Bundle (Obsidian Spaced-Repetition format)
 
-A consolidated set of flashcards covering all six sprints plus units sections (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET/industrial comms, motors/drives/sensors, professional practice, PID, CTUD, systematic troubleshooting, Danfoss VLT commissioning, number systems and data, electrical and control panel, pneumatics and hydraulics, motion and encoders) for the [twenty-one self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current at 160 cards (56 sprint + 104 units), while the prebuilt Anki `.apkg` still holds 112 cards — the binary lags this source by 48 cards, on the PID_Compact card's Unit 8 classification, the IEC language note below and the Unit 16–21 cards, until rebuilt; see the [Anki README](../anki/README.md).
+A consolidated set of flashcards covering all six sprints plus units sections (TIA Portal/PLCSIM, program structure/data, HMI/alarms/recipes, PROFINET/industrial comms, motors/drives/sensors, professional practice, PID, CTUD, systematic troubleshooting, Danfoss VLT commissioning, number systems and data, electrical and control panel, pneumatics and hydraulics, motion and encoders) for the [twenty-one self-contained units](../../docs/units/index.md). Import into Obsidian with the [Spaced Repetition plugin](https://github.com/st3v3nmw/obsidian-spaced-repetition), or copy the Q/A pairs into Anki. **Note:** this source is current at 160 cards (56 sprint + 104 units), and the prebuilt Anki `.apkg` matches it at 160 cards; see the [Anki README](../anki/README.md).
 
 Tags: `#plc-fasttrack`. Per-sprint tag e.g. `#sprint-1`.
 
