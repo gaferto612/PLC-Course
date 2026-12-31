@@ -62,7 +62,6 @@ before reading the solutions — about twenty-two weeks for the twenty-two units
 | 20 | [Pneumatics and hydraulics — valves, cylinders and safe stored energy](docs/units/pneumatics-and-hydraulics.md) | [الهواء المضغوط والهيدروليك — الصمامات والأسطوانات والطاقة المخزنة بأمان](docs/ar/pneumatics-and-hydraulics.md) |
 | 21 | [Motion and encoders — counting fast, moving precisely](docs/units/motion-and-encoders.md) | [الحركة والمشفّرات — عدّ سريع وحركة دقيقة](docs/ar/motion-and-encoders.md) |
 | 22 | [SCADA, historian and SQL — where the data goes](docs/units/scada-historian-and-sql.md) | [SCADA والمؤرّخ وSQL — أين تذهب البيانات](docs/ar/scada-historian-and-sql.md) |
-| 22 | [SCADA, historian and SQL — where the data goes](docs/units/scada-historian-and-sql.md) | [SCADA والمؤرّخ وSQL — أين تذهب البيانات](docs/ar/scada-historian-and-sql.md) |
 
 Units 10–19 and 21 are the practical ones: following them hands-on needs Siemens
 TIA Portal (21-day trial) on a Windows PC; reading them needs nothing. The
